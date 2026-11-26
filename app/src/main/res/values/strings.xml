@@ -3,7 +3,7 @@
   Textos de MediTag en castellano (idioma original).
   Las traducciones NO se escriben aquí: están en i18n/XX.po (gettext) y se convierten
   en values-XX/strings.xml al compilar. Ver «Idiomas y traducciones» en el README.
-  Los comentarios <!-- … --> encima de cada texto son notas para quien traduce.
+  Los comentarios encima de cada texto son notas para quien traduce.
   %1$s, %1$d… son huecos que la app rellena (nombre, hora, número…): hay que dejarlos.
 -->
 <resources>
