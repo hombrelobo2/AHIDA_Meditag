@@ -1,4 +1,9 @@
-# MediTag — control de medicación con etiquetas NFC (NTAG215)
+# MediTag · AHIDA — control de medicación con etiquetas NFC (NTAG215)
+
+Versión de **MediTag** (code by Hombrelobo) para **AHIDA, Asociación de personas con TDAH de Bizkaia** (Bizkaiko AGNH duten pertsonen elkartea).
+Diferencias con la original: paquete propio `org.ahida.meditag` (las dos apps pueden convivir en el mismo móvil), nombre «MediTag · AHIDA», logo y colores de AHIDA en *Acerca de* (con un segundo bloque con el manual y un código QR para instalar la app en otro móvil), y actualizaciones desde este repositorio.
+
+📥 **Descargar la última versión:** [Releases](https://github.com/hombrelobo2/Meditag_AHIDA/releases/latest)
 
 App Android (Kotlin + Jetpack Compose) que obliga a registrar cada toma acercando
 al móvil la pegatina NFC pegada al medicamento. Solo se usa el **UID** de la
@@ -42,7 +47,7 @@ etiqueta, no hace falta grabar nada en ella.
 - **Probar alarma** (en 🔔 Alarma): hace sonar la alarma con los ajustes elegidos sin tocar ninguna toma; se para con «Detener prueba» o con cualquier pegatina (sirve para comprobar el lector NFC).
 
 ## Idiomas y traducciones
-La app está en **castellano, euskera e inglés**. Por defecto usa el idioma del móvil; se puede cambiar en la propia app (**🌐 Idioma**, abajo en la pantalla principal) o, en Android 13+, en *Ajustes → Aplicaciones → MediTag → Idioma*.
+La app está en **castellano, euskera e inglés**. Por defecto usa el idioma del móvil; se puede cambiar en la propia app (**🌐 Idioma**, abajo en la pantalla principal) o, en Android 13+, en *Ajustes → Aplicaciones → MediTag · AHIDA → Idioma*.
 
 Las traducciones están en `i18n/`, en formato **gettext (.po)**, el mismo que usa Flask-Babel (igual que en Lee tu agenda):
 
@@ -96,8 +101,8 @@ todos; en Xiaomi/Huawei/Samsung conviene además permitir el *inicio automático
 ## Instalar en el móvil sin Android Studio
 Cada subida a `main` compila el APK firmado automáticamente (pestaña **Actions**) y lo publica en **Releases**:
 
-- **`vX.Y.Z`**: una publicación por versión con `MediTag-vX.Y.Z.apk` (historial de versiones; la más reciente aparece como *Latest*).
-- **`ultima`**: enlace fijo a la última versión con `MediTag-vX.Y.Z.apk`, `MediTag.apk` (misma versión con nombre fijo, solo para el código QR de la guía impresa) y `version.json` (lo consulta la app; incluye el enlace al APK con número, que es el que descargan *Buscar actualizaciones* y el aviso semanal).
+- **`vX.Y.Z`**: una publicación por versión con `MediTag-AHIDA-vX.Y.Z.apk` (historial de versiones; la más reciente aparece como *Latest*).
+- **`ultima`**: enlace fijo a la última versión con `MediTag-AHIDA-vX.Y.Z.apk`, `MediTag-AHIDA.apk` (misma versión con nombre fijo, para el código QR de *Acerca de* y de la guía impresa) y `version.json` (lo consulta la app; incluye el enlace al APK con número, que es el que descargan *Buscar actualizaciones* y el aviso semanal).
 
 Ábrelo desde el navegador del móvil, descarga el APK y permite "instalar apps de origen desconocido" cuando lo pida.
 La versión se define en `app/build.gradle.kts` (`versionName` / `versionCode`).

@@ -39,7 +39,7 @@ import kotlin.concurrent.thread
 class AlarmService : Service() {
 
     companion object {
-        private const val ACTION_START = "com.meditag.START_ALARM"
+        private const val ACTION_START = "org.ahida.meditag.START_ALARM"
         private val _ringing = MutableStateFlow<Set<Int>>(emptySet())
         /** Tomas cuya alarma está sonando, como claves [Occ.key] (medicamento, toma). */
         val ringing: StateFlow<Set<Int>> = _ringing.asStateFlow()

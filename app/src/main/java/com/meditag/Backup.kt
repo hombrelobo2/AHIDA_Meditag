@@ -8,6 +8,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -42,13 +45,13 @@ import org.json.JSONObject
 import java.time.LocalDate
 import java.time.LocalDateTime
 
-const val REPO_URL = "https://github.com/hombrelobo2/meditag"
+const val REPO_URL = "https://github.com/hombrelobo2/Meditag_AHIDA"
 /** Manual de uso en PDF (siempre la última versión publicada en el repositorio). */
 const val MANUAL_URL = "$REPO_URL/raw/main/docs/MediTag-Guia-de-uso.pdf"
-const val APK_URL = "$REPO_URL/releases/download/ultima/MediTag.apk"
+const val APK_URL = "$REPO_URL/releases/download/ultima/MediTag-AHIDA.apk"
 
-/** Enlace al APK de una versión concreta, con su número en el nombre (MediTag-vX.Y.Z.apk). */
-fun versionedApkUrl(version: String) = "$REPO_URL/releases/download/v$version/MediTag-v$version.apk"
+/** Enlace al APK de una versión concreta, con su número en el nombre (MediTag-AHIDA-vX.Y.Z.apk). */
+fun versionedApkUrl(version: String) = "$REPO_URL/releases/download/v$version/MediTag-AHIDA-v$version.apk"
 private const val VERSION_URL = "$REPO_URL/releases/download/ultima/version.json"
 
 /** Comprueba en GitHub la última versión publicada. Solo descarga un archivo pequeño; no envía datos. */
@@ -155,6 +158,15 @@ object Backup {
     }
 }
 
+/** Naranja de AHIDA (fondo del logo). */
+private val AhidaOrange = androidx.compose.ui.graphics.Color(0xFFED6436)
+/** Naranja AHIDA oscurecido para textos y botones sobre fondo claro: contraste 4,9:1 con el blanco. */
+private val AhidaOrangeText = androidx.compose.ui.graphics.Color(0xFFC24A20)
+
+/** Color AHIDA para textos y botones: en modo oscuro, el naranja del logo (se lee mejor sobre fondo oscuro). */
+@Composable
+private fun ahidaColor() = if (androidx.compose.foundation.isSystemInDarkTheme()) AhidaOrange else AhidaOrangeText
+
 @Composable
 fun AboutDialog(act: MainActivity, onDismiss: () -> Unit) {
     val scope = rememberCoroutineScope()
@@ -162,17 +174,33 @@ fun AboutDialog(act: MainActivity, onDismiss: () -> Unit) {
     var result by remember { mutableStateOf<UpdateCheck.Result?>(null) }
     var auto by remember { mutableStateOf(AutoUpdate.enabled(act)) }
     var lastCheck by remember { mutableStateOf(AutoUpdate.lastCheckText(act)) }
+    val orange = ahidaColor()
+    val orangeButton = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = orange, contentColor = androidx.compose.ui.graphics.Color.White)
+    val orangeText = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = orange)
+    val orangeOutlined = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = orange)
+    val orangeBorder = androidx.compose.foundation.BorderStroke(1.dp, orange)
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(act.getString(R.string.about_title)) },
+        title = { Text(act.getString(R.string.about_title), color = orange) },
         text = {
             Column(
                 Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
+                // ---- Bloque 1: AHIDA, la app y su autor ----
+                androidx.compose.foundation.Image(
+                    painter = androidx.compose.ui.res.painterResource(R.drawable.ahida_logo),
+                    contentDescription = act.getString(R.string.ahida_logo_desc),
+                    contentScale = androidx.compose.ui.layout.ContentScale.FillWidth,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+                        .background(AhidaOrange)
+                )
                 Text(act.getString(R.string.version_x, BuildConfig.VERSION_NAME), fontWeight = FontWeight.SemiBold)
+                Text(act.getString(R.string.ahida_text), fontWeight = FontWeight.Bold, color = orange)
                 Text(act.getString(R.string.about_intro))
-                Text(act.getString(R.string.about_features_title), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+                Text(act.getString(R.string.about_features_title), fontWeight = FontWeight.SemiBold, color = orange)
                 Text(
                     listOf(
                         R.string.feat_1, R.string.feat_2, R.string.feat_3, R.string.feat_4, R.string.feat_5, R.string.feat_6,
@@ -181,10 +209,53 @@ fun AboutDialog(act: MainActivity, onDismiss: () -> Unit) {
                     style = MaterialTheme.typography.bodySmall
                 )
                 Text(act.getString(R.string.about_license), style = MaterialTheme.typography.bodySmall)
+                Text(
+                    act.getString(R.string.code_by),
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                // ---- Bloque 2: manual y QR para instalar la app en otro móvil ----
+                androidx.compose.material3.OutlinedCard(
+                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+                    border = orangeBorder
+                ) {
+                    Column(
+                        Modifier.fillMaxWidth().padding(12.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Button(
+                            onClick = { runCatching { act.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(MANUAL_URL))) } },
+                            colors = orangeButton,
+                            modifier = Modifier.fillMaxWidth()
+                        ) { Text(act.getString(R.string.manual)) }
+                        Text(act.getString(R.string.qr_title), fontWeight = FontWeight.SemiBold, color = orange)
+                        // El QR lleva su propio fondo blanco: se lee también en modo oscuro
+                        androidx.compose.foundation.Image(
+                            painter = androidx.compose.ui.res.painterResource(R.drawable.qr_apk),
+                            contentDescription = act.getString(R.string.qr_desc),
+                            modifier = Modifier.size(200.dp)
+                        )
+                        Text(
+                            act.getString(R.string.qr_hint),
+                            style = MaterialTheme.typography.bodySmall,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                        )
+                    }
+                }
+
+                // ---- Actualizaciones y enlaces ----
                 Spacer(Modifier.height(4.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(act.getString(R.string.auto_update_switch), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                    androidx.compose.material3.Switch(checked = auto, onCheckedChange = { auto = it; AutoUpdate.setEnabled(act, it) })
+                    androidx.compose.material3.Switch(
+                        checked = auto,
+                        onCheckedChange = { auto = it; AutoUpdate.setEnabled(act, it) },
+                        colors = androidx.compose.material3.SwitchDefaults.colors(checkedTrackColor = orange)
+                    )
                 }
                 Text(
                     (if (auto) act.getString(R.string.auto_update_on) else "") +
@@ -193,6 +264,8 @@ fun AboutDialog(act: MainActivity, onDismiss: () -> Unit) {
                 )
                 OutlinedButton(
                     enabled = !checking,
+                    colors = orangeOutlined,
+                    border = orangeBorder,
                     onClick = {
                         checking = true; result = null
                         scope.launch {
@@ -203,14 +276,14 @@ fun AboutDialog(act: MainActivity, onDismiss: () -> Unit) {
                     }
                 ) { Text(act.getString(if (checking) R.string.checking else R.string.check_updates)) }
                 when (val r = result) {
-                    is UpdateCheck.UpToDate -> Text(act.getString(R.string.up_to_date, r.name), color = MaterialTheme.colorScheme.primary)
+                    is UpdateCheck.UpToDate -> Text(act.getString(R.string.up_to_date, r.name), color = orange)
                     is UpdateCheck.Available -> {
-                        Text(act.getString(R.string.new_version, r.name), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+                        Text(act.getString(R.string.new_version, r.name), fontWeight = FontWeight.SemiBold, color = orange)
                         Text(
                             act.getString(R.string.new_version_hint),
                             style = MaterialTheme.typography.bodySmall
                         )
-                        Button(onClick = {
+                        Button(colors = orangeButton, onClick = {
                             runCatching { act.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(r.url))) }
                         }) { Text(act.getString(R.string.download_x, r.name)) }
                     }
@@ -220,18 +293,15 @@ fun AboutDialog(act: MainActivity, onDismiss: () -> Unit) {
                     )
                     null -> {}
                 }
-                TextButton(onClick = {
-                    runCatching { act.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(MANUAL_URL))) }
-                }) { Text(act.getString(R.string.manual)) }
-                TextButton(onClick = {
+                TextButton(colors = orangeText, onClick = {
                     runCatching { act.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(REPO_URL))) }
                 }) { Text(act.getString(R.string.source_code)) }
-                TextButton(onClick = {
+                TextButton(colors = orangeText, onClick = {
                     runCatching { act.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("$REPO_URL/issues"))) }
                 }) { Text(act.getString(R.string.report_issue)) }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(act.getString(R.string.close)) } }
+        confirmButton = { TextButton(colors = orangeText, onClick = onDismiss) { Text(act.getString(R.string.close)) } }
     )
 }
 

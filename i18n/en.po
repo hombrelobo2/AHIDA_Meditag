@@ -10,7 +10,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: MediTag\n"
-"POT-Creation-Date: 2026-11-26 17:40\n"
+"POT-Creation-Date: 2026-11-26 20:55\n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -2026,6 +2026,36 @@ msgstr "💾 Backup and new-version notices"
 msgctxt "feat_11"
 msgid "🌐 En castellano, euskera e inglés"
 msgstr "🌐 In Spanish, Basque and English"
+
+#. Descripción del logo para lectores de pantalla (TalkBack)
+#: app/src/main/res/values/strings.xml:ahida_logo_desc
+msgctxt "ahida_logo_desc"
+msgid "Logo de AHIDA"
+msgstr "AHIDA logo"
+
+#. Línea bajo el logo en «Acerca de». AHIDA es un nombre propio: no se traduce
+#: app/src/main/res/values/strings.xml:ahida_text
+msgctxt "ahida_text"
+msgid "Una app de AHIDA, Asociación de personas con TDAH de Bizkaia."
+msgstr "An app by AHIDA, the association of people with ADHD in Bizkaia."
+
+#. Título sobre el código QR de «Acerca de»
+#: app/src/main/res/values/strings.xml:qr_title
+msgctxt "qr_title"
+msgid "📲 Instalar en otro móvil"
+msgstr "📲 Install on another phone"
+
+#. Descripción del código QR para lectores de pantalla (TalkBack)
+#: app/src/main/res/values/strings.xml:qr_desc
+msgctxt "qr_desc"
+msgid "Código QR para descargar la app"
+msgstr "QR code to download the app"
+
+#. Texto bajo el código QR
+#: app/src/main/res/values/strings.xml:qr_hint
+msgctxt "qr_hint"
+msgid "Enfoca este código con la cámara de otro móvil Android para descargar MediTag · AHIDA."
+msgstr "Point another Android phone's camera at this code to download MediTag · AHIDA."
 
 #: app/src/main/res/values/strings.xml:about_license
 msgctxt "about_license"

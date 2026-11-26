@@ -7,7 +7,7 @@
   %1$s, %1$d… son huecos que la app rellena (nombre, hora, número…): hay que dejarlos.
 -->
 <resources>
-    <string name="app_name" translatable="false">MediTag</string>
+    <string name="app_name" translatable="false">MediTag · AHIDA</string>
     <!-- Nombres de los idiomas: cada uno en su propio idioma, no se traducen -->
     <string name="lang_es" translatable="false">Español</string>
     <string name="lang_en" translatable="false">English</string>
@@ -675,6 +675,18 @@
     <string name="feat_10">💾 Copia de seguridad y avisos de versiones nuevas</string>
     <!-- Lista de funciones -->
     <string name="feat_11">🌐 En castellano, euskera e inglés</string>
+    <!-- Descripción del logo para lectores de pantalla (TalkBack) -->
+    <string name="ahida_logo_desc">Logo de AHIDA</string>
+    <!-- Línea bajo el logo en «Acerca de». AHIDA es un nombre propio: no se traduce -->
+    <string name="ahida_text">Una app de AHIDA, Asociación de personas con TDAH de Bizkaia.</string>
+    <!-- Firma del autor del código en «Acerca de»: no se traduce -->
+    <string name="code_by" translatable="false">code by Hombrelobo</string>
+    <!-- Título sobre el código QR de «Acerca de» -->
+    <string name="qr_title">📲 Instalar en otro móvil</string>
+    <!-- Descripción del código QR para lectores de pantalla (TalkBack) -->
+    <string name="qr_desc">Código QR para descargar la app</string>
+    <!-- Texto bajo el código QR -->
+    <string name="qr_hint">Enfoca este código con la cámara de otro móvil Android para descargar MediTag · AHIDA.</string>
     <string name="about_license">Software libre bajo licencia GNU GPL v3. Sin anuncios; tus datos se quedan en tu móvil.</string>
     <!-- Interruptor -->
     <string name="auto_update_switch">Comprobar actualizaciones cada semana</string>

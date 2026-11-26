@@ -15,8 +15,8 @@ import java.time.ZoneId
  *  - la ALARMA al final de la franja, que solo se ejecuta si no se ha tomado/cancelado
  */
 object AlarmScheduler {
-    const val ACTION_REMIND = "com.meditag.REMIND"
-    const val ACTION_ALARM = "com.meditag.ALARM"
+    const val ACTION_REMIND = "org.ahida.meditag.REMIND"
+    const val ACTION_ALARM = "org.ahida.meditag.ALARM"
     const val EXTRA_ID = "med_id"
     const val EXTRA_SLOT = "slot"
     const val EXTRA_KEY = "occ_key"

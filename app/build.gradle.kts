@@ -9,11 +9,12 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.meditag"
+        // Paquete propio: convive en el móvil con la app original MediTag (com.meditag)
+        applicationId = "org.ahida.meditag"
         minSdk = 26
         targetSdk = 35
-        versionCode = 26
-        versionName = "1.12"
+        versionCode = 27
+        versionName = "1.13"
     }
 
     // Firma de publicación: la clave privada NO está en el repositorio. En GitHub Actions
@@ -23,9 +24,10 @@ android {
         if (releaseKeystore != null) {
             create("release") {
                 storeFile = file(releaseKeystore)
-                storePassword = System.getenv("SIGNING_STORE_PASSWORD")
-                keyAlias = System.getenv("SIGNING_KEY_ALIAS")
-                keyPassword = System.getenv("SIGNING_KEY_PASSWORD")
+                // trim(): al pegar un secreto en GitHub es fácil que se cuele un espacio o un salto de línea.
+                storePassword = System.getenv("SIGNING_STORE_PASSWORD")?.trim()
+                keyAlias = System.getenv("SIGNING_KEY_ALIAS")?.trim()
+                keyPassword = System.getenv("SIGNING_KEY_PASSWORD")?.trim()
             }
         }
     }
