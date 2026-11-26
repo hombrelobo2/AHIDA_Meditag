@@ -743,7 +743,7 @@
     <!-- Fecha de la copia (empieza con espacio). %1$s = fecha -->
     <string name="import_of_date"> del %1$s</string>
     <!-- Botón -->
-    <string name="import">Importar</string>
+    <string name="btn_import">Importar</string>
 
     <!-- ===== Informes: pantalla y Excel ===== -->
     <!-- Periodo del informe -->

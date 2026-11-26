@@ -339,7 +339,7 @@ fun ImportConfirmDialog(p: Backup.Pending, onConfirm: () -> Unit, onDismiss: () 
                 )
             )
         },
-        confirmButton = { TextButton(onClick = onConfirm) { Text(ctx.getString(R.string.import)) } },
+        confirmButton = { TextButton(onClick = onConfirm) { Text(ctx.getString(R.string.btn_import)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(ctx.getString(R.string.cancel)) } }
     )
 }

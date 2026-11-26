@@ -11,7 +11,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: MediTag\n"
-"POT-Creation-Date: 2026-11-26 17:39\n"
+"POT-Creation-Date: 2026-11-26 17:40\n"
 "Language: eu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -2250,8 +2250,8 @@ msgid " del %1$s"
 msgstr " (%1$s)"
 
 #. Botón
-#: app/src/main/res/values/strings.xml:import
-msgctxt "import"
+#: app/src/main/res/values/strings.xml:btn_import
+msgctxt "btn_import"
 msgid "Importar"
 msgstr "Inportatu"
 
