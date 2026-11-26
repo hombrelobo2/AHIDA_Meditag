@@ -3,7 +3,7 @@
 Versión de **MediTag** (code by Hombrelobo) para **AHIDA, Asociación de personas con TDAH de Bizkaia** (Bizkaiko AGNH duten pertsonen elkartea).
 Diferencias con la original: paquete propio `org.ahida.meditag` (las dos apps pueden convivir en el mismo móvil), nombre «MediTag · AHIDA», logo y colores de AHIDA en *Acerca de* (con un segundo bloque con el manual y un código QR para instalar la app en otro móvil), y actualizaciones desde este repositorio.
 
-📥 **Descargar la última versión:** [Releases](https://github.com/hombrelobo2/Meditag_AHIDA/releases/latest)
+📥 **Descargar la última versión:** [Releases](https://github.com/hombrelobo2/AHIDA_Meditag/releases/latest)
 
 App Android (Kotlin + Jetpack Compose) que obliga a registrar cada toma acercando
 al móvil la pegatina NFC pegada al medicamento. Solo se usa el **UID** de la

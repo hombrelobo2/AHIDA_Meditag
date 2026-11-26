@@ -45,7 +45,7 @@ import org.json.JSONObject
 import java.time.LocalDate
 import java.time.LocalDateTime
 
-const val REPO_URL = "https://github.com/hombrelobo2/Meditag_AHIDA"
+const val REPO_URL = "https://github.com/hombrelobo2/AHIDA_Meditag"
 /** Manual de uso en PDF (siempre la última versión publicada en el repositorio). */
 const val MANUAL_URL = "$REPO_URL/raw/main/docs/MediTag-Guia-de-uso.pdf"
 const val APK_URL = "$REPO_URL/releases/download/ultima/MediTag-AHIDA.apk"
