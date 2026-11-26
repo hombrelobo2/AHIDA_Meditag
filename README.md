@@ -66,7 +66,7 @@ Las traducciones están en `i18n/`, en formato **gettext (.po)**, el mismo que u
 El manual de uso (PDF) está solo en castellano.
 
 ## Guía para usuarios
-📄 **[Guía de instalación y uso (PDF)](docs/MediTag-Guia-de-uso.pdf)**: explicada paso a paso para personas
+📄 **[Guía de instalación y uso (PDF)](docs/MediTag-Guia-de-uso.pdf)**, con la imagen de AHIDA (se genera con `python3 docs/guia/render.py`): explicada paso a paso para personas
 poco habituadas al móvil, con código QR de descarga. Se puede imprimir y repartir libremente.
 La fuente está en `docs/guia/`: `portada.html` (portada para imprimir) y `guia.html` (la guía). El PDF oficial es la portada seguida de la guía, cada una impresa con Chromium y unidas en un solo archivo.
 

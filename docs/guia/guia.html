@@ -2,12 +2,13 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>MediTag · Guía de instalación y uso</title>
+<title>MediTag · AHIDA · Guía de instalación y uso</title>
 <style>
   @page { size: A4; margin: 0; }
   :root{
-    --teal:#00695C; --teal2:#00897B; --tealbg:#E0F2F1; --ink:#1d2421; --muted:#5b6662;
-    --red:#C62828; --redbg:#FDECEA; --amber:#FFF4D6; --amberline:#E0A800; --line:#d9e2df;
+    /* Colores de AHIDA: --teal = naranja oscuro legible sobre blanco; --teal2 = naranja del logo */
+    --teal:#C24A20; --teal2:#ED6436; --tealbg:#FFF3EE; --ink:#1B1D29; --muted:#555B70;
+    --red:#C62828; --redbg:#FDECEA; --amber:#FFF4D6; --amberline:#E0A800; --line:#EADCD5;
   }
   *{box-sizing:border-box}
   body{margin:0;font-family:"Inter",sans-serif;font-size:10.5pt;line-height:1.5;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -16,12 +17,12 @@
   .foot{position:absolute;left:17mm;right:17mm;bottom:8mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--muted);border-top:1px solid var(--line);padding-top:2mm}
   h1{font-size:26pt;line-height:1.1;margin:0 0 3mm;letter-spacing:-.5px}
   h2{font-size:16pt;margin:0 0 4mm;color:var(--teal);display:flex;align-items:center;gap:3mm}
-  h2 .n{display:inline-flex;align-items:center;justify-content:center;width:9mm;height:9mm;border-radius:50%;background:var(--teal);color:#fff;font-size:12pt;flex:none}
+  h2 .n{display:inline-flex;align-items:center;justify-content:center;width:9mm;height:9mm;border-radius:50%;background:var(--teal2);color:#fff;font-size:12pt;flex:none}
   h3{font-size:11.5pt;margin:5mm 0 2mm}
   p{margin:0 0 2.5mm}
   .lead{font-size:11.5pt;color:var(--muted)}
   b,strong{font-weight:650}
-  .ui{display:inline-block;padding:0 1.6mm;border:1px solid #9fb8b2;border-radius:1.5mm;background:#f4f8f7;font-weight:600;font-size:9.5pt;white-space:nowrap}
+  .ui{display:inline-block;padding:0 1.6mm;border:1px solid #E5B9A6;border-radius:1.5mm;background:#FFF7F3;font-weight:600;font-size:9.5pt;white-space:nowrap}
   .steps{list-style:none;margin:0;padding:0;counter-reset:s}
   .steps li{position:relative;padding:0 0 3mm 10mm;counter-increment:s}
   .steps li::before{content:counter(s);position:absolute;left:0;top:.2mm;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--tealbg);color:var(--teal);font-weight:700;font-size:9.5pt;display:flex;align-items:center;justify-content:center}
@@ -92,11 +93,11 @@
   .cap{font-size:8.5pt;color:var(--muted);text-align:center;margin-top:2mm}
 
   /* --- Portada --- */
-  .cover{background:linear-gradient(160deg,#00695C 0%,#00897B 55%,#26A69A 100%);color:#fff;padding:22mm 20mm}
-  .cover h1{font-size:34pt;margin-top:8mm}
+  .cover{background:#ED6436;color:#fff;padding:14mm 20mm 22mm}
+  .cover h1{font-size:34pt;margin-top:4mm}
   .cover .sub{font-size:14pt;opacity:.92;margin-bottom:10mm}
   .cover .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin:6mm 0 10mm}
-  .cover .flow div{background:rgba(255,255,255,.13);border-radius:4mm;padding:5mm 4mm;text-align:center}
+  .cover .flow div{background:rgba(255,255,255,.16);border-radius:4mm;padding:5mm 4mm;text-align:center}
   .cover .flow svg{display:block;margin:0 auto 3mm}
   .cover .flow b{display:block;font-size:12pt;margin-bottom:1mm}
   .cover .flow span{font-size:9.5pt;opacity:.92}
@@ -104,7 +105,12 @@
   .cover .qr{width:34mm;height:34mm;flex:none}
   .cover .qr svg{width:100%;height:100%}
   .cover .foot{color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.35)}
-  .logo{display:flex;align-items:center;gap:3mm;font-weight:700;font-size:13pt}
+  .logo{display:flex;align-items:center;gap:5mm;font-weight:700;font-size:14pt;line-height:1.3}
+  .logo img{height:22mm;display:block;margin-left:-2mm}
+  .logo small{display:block;font-weight:500;font-size:10pt;opacity:.95}
+  .credit{display:flex;gap:4mm;align-items:center;margin-top:0;padding-top:2mm;border-top:1px solid var(--line);font-size:8.5pt;line-height:1.4;color:var(--muted)}
+  .credit img{height:13mm;border-radius:2mm;flex:none}
+  .foot b{color:var(--teal)}
   .url{font-family:"DejaVu Sans Mono",monospace;font-size:8.3pt;word-break:break-all;color:var(--teal)}
 </style>
 </head>
@@ -113,15 +119,15 @@
 <!-- ============ PORTADA ============ -->
 <section class="page cover">
   <div class="logo">
-    <svg width="34" height="34" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#fff"/><path fill="#00796B" d="M17.6,30.4l8.5,-8.5l-4.2,-4.2a6,6 0,0 0,-8.5 8.5z"/><path fill="#FFB74D" d="M26.1,21.9l-8.5,8.5l4.2,4.2a6,6 0,0 0,8.5 -8.5z"/><path stroke="#00796B" stroke-width="2" stroke-linecap="round" fill="none" d="M31,14a5,5 0,0 1,3 3M32,10a10,10 0,0 1,6 6"/></svg>
-    MediTag
+    <img src="__LOGO__" alt="AHIDA">
+    <div>MediTag · AHIDA<small>Una app de AHIDA, Asociación de personas con TDAH de Bizkaia</small></div>
   </div>
   <h1>Guía de instalación<br>y uso</h1>
   <div class="sub">Una app gratuita para Android que te ayuda a no olvidar la medicación, los complementos, tus mediciones (tensión, glucemia, peso…) y tus hábitos… y a comprobar que de verdad lo has hecho.</div>
 
   <div class="flow">
     <div>
-      <svg width="64" height="54" viewBox="0 0 64 54"><rect x="6" y="10" width="52" height="36" rx="4" fill="#fff"/><rect x="6" y="10" width="52" height="9" fill="#B2DFDB"/><circle cx="32" cy="32" r="8" fill="#FFB74D"/><path d="M28 32h8M32 28v8" stroke="#fff" stroke-width="2"/></svg>
+      <svg width="64" height="54" viewBox="0 0 64 54"><rect x="6" y="10" width="52" height="36" rx="4" fill="#fff"/><rect x="6" y="10" width="52" height="9" fill="#FFD3C2"/><circle cx="32" cy="32" r="8" fill="#FFB74D"/><path d="M28 32h8M32 28v8" stroke="#fff" stroke-width="2"/></svg>
       <b>1. Pega</b><span>una pegatina NFC en cada medicamento, aparato o sitio.</span>
     </div>
     <div>
@@ -135,11 +141,11 @@
   </div>
 
   <div class="qrrow">
-    <div class="qr">{{QR}}</div>
+    <div class="qr">__QR__</div>
     <div>
       <div style="font-weight:700;font-size:12pt;margin-bottom:1.5mm">Descarga la app</div>
       <p style="margin-bottom:2mm">Apunta con la cámara del móvil a este código y toca el enlace que aparece. Si no puedes, escribe esta dirección en el navegador:</p>
-      <div class="url">github.com/hombrelobo2/meditag/releases</div>
+      <div class="url">github.com/hombrelobo2/Meditag_AHIDA/releases/download/ultima/MediTag-AHIDA.apk</div>
     </div>
   </div>
 
@@ -157,7 +163,7 @@
     <div>10 · Vista compacta ……… 8</div><div></div>
   </div>
 
-  <div class="foot"><span>MediTag es gratuita, sin anuncios y de código abierto (licencia GPL v3).</span><span>Guía para la versión 1.11 · noviembre 2026</span></div>
+  <div class="foot"><span>MediTag · AHIDA es gratuita, sin anuncios y de código abierto (licencia GPL v3).</span><span>Guía para la versión __VERSION__ · __FECHA__</span></div>
 </section>
 
 <!-- ============ ANTES DE EMPEZAR ============ -->
@@ -189,7 +195,7 @@
   <div class="box warn"><span class="t">Importante</span>
     <p>MediTag es una ayuda para acordarte, <b>no sustituye lo que te diga tu médico</b>. Las dosis y los horarios los decide tu médico o farmacéutico.</p>
   </div>
-  <div class="foot"><span>MediTag · Guía de instalación y uso</span><span>2</span></div>
+  <div class="foot"><span><b>AHIDA</b> · MediTag · Guía de instalación y uso</span><span>2</span></div>
 </section>
 
 <!-- ============ INSTALAR ============ -->
@@ -200,20 +206,20 @@
   <div class="cols">
     <div>
       <ol class="steps">
-        <li>Abre la <b>cámara</b> del móvil y apunta al <b>código QR</b> de la portada. Toca el enlace que aparece en la pantalla.<br><span style="color:var(--muted)">Si tu cámara no lee códigos QR, abre el navegador (Chrome) y escribe la dirección de la portada. Allí toca <b>MediTag.apk</b>.</span></li>
-        <li>Se descargará un archivo llamado <b>MediTag.apk</b> (las actualizaciones posteriores llevan el número de versión, por ejemplo <b>MediTag-v1.10.1.apk</b>). Si el móvil pregunta si quieres descargarlo, toca <span class="ui">Descargar</span>.</li>
-        <li>Cuando termine, toca <span class="ui">Abrir</span> en el aviso de descarga.<br><span style="color:var(--muted)">Si se te escapa, abre la app <b>Archivos</b> → <b>Descargas</b> y toca MediTag.apk.</span></li>
+        <li>Abre la <b>cámara</b> del móvil y apunta al <b>código QR</b> de la portada. Toca el enlace que aparece en la pantalla.<br><span style="color:var(--muted)">Si tu cámara no lee códigos QR, abre el navegador (Chrome) y escribe la dirección de la portada. Allí toca <b>MediTag-AHIDA.apk</b>.</span></li>
+        <li>Se descargará un archivo llamado <b>MediTag-AHIDA.apk</b> (las actualizaciones posteriores llevan el número de versión, por ejemplo <b>MediTag-AHIDA-v1.14.apk</b>). Si el móvil pregunta si quieres descargarlo, toca <span class="ui">Descargar</span>.</li>
+        <li>Cuando termine, toca <span class="ui">Abrir</span> en el aviso de descarga.<br><span style="color:var(--muted)">Si se te escapa, abre la app <b>Archivos</b> → <b>Descargas</b> y toca MediTag-AHIDA.apk.</span></li>
         <li>El móvil dirá que, por seguridad, no puede instalar apps de esta fuente. Toca <span class="ui">Ajustes</span> y activa <b>«Permitir de esta fuente»</b>. Vuelve atrás con la flecha.</li>
         <li>Toca <span class="ui">Instalar</span>.</li>
         <li>Si aparece un aviso de <b>Google Play Protect</b> diciendo que la app no es conocida, toca <span class="ui">Más detalles</span> y luego <span class="ui">Instalar de todos modos</span>.</li>
-        <li>Al terminar, toca <span class="ui">Abrir</span>. Verás el icono de MediTag (una cápsula verde) en tus aplicaciones.</li>
+        <li>Al terminar, toca <span class="ui">Abrir</span>. Verás el icono de <b>MediTag · AHIDA</b> (una cápsula verde) en tus aplicaciones.</li>
       </ol>
     </div>
     <div>
       <div class="phone"><div class="bar"><span>10:15</span><span>▮▮▮ ◔</span></div>
         <div class="scr" style="background:#fff;color:#222;min-height:80mm">
           <div style="font-size:9pt;font-weight:700;margin:6mm 0 3mm">¿Quieres instalar esta aplicación?</div>
-          <div style="display:flex;gap:2mm;align-items:center;margin-bottom:6mm"><svg width="22" height="22" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#00796B"/><path fill="#fff" d="M17.6,30.4l8.5,-8.5l-4.2,-4.2a6,6 0,0 0,-8.5 8.5z"/><path fill="#FFCC80" d="M26.1,21.9l-8.5,8.5l4.2,4.2a6,6 0,0 0,8.5 -8.5z"/></svg><b>MediTag</b></div>
+          <div style="display:flex;gap:2mm;align-items:center;margin-bottom:6mm"><svg width="22" height="22" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#00796B"/><path fill="#fff" d="M17.6,30.4l8.5,-8.5l-4.2,-4.2a6,6 0,0 0,-8.5 8.5z"/><path fill="#FFCC80" d="M26.1,21.9l-8.5,8.5l4.2,4.2a6,6 0,0 0,8.5 -8.5z"/></svg><b>MediTag · AHIDA</b></div>
           <div style="text-align:right;color:#00796B;font-weight:700;font-size:8pt">CANCELAR &nbsp;&nbsp; <span style="border:1.5px solid #c62828;border-radius:2mm;padding:.5mm 1.5mm;color:#00796B">INSTALAR</span></div>
         </div>
       </div>
@@ -224,7 +230,7 @@
   <div class="box tip"><span class="t">¿Es seguro?</span>
     <p>Sí. El aviso sale con cualquier app que no venga de la Play Store. MediTag no tiene anuncios, no pide datos personales y no envía nada a internet: todo se queda en tu móvil. Solo se conecta para mirar si hay versiones nuevas (una vez por semana, se puede desactivar en «Acerca de») o cuando pulsas «Buscar actualizaciones».</p>
   </div>
-  <div class="foot"><span>MediTag · Guía de instalación y uso</span><span>3</span></div>
+  <div class="foot"><span><b>AHIDA</b> · MediTag · Guía de instalación y uso</span><span>3</span></div>
 </section>
 
 <!-- ============ PRIMERA VEZ: PERMISOS ============ -->
@@ -245,7 +251,7 @@
         <p>El aviso <b>«Quita la optimización de batería»</b> es el que más importa. Si no lo aceptas, el móvil puede «dormir» la app para ahorrar batería y la alarma no sonará. Cuando te pregunte, elige <b>Permitir</b> o <b>Sin restricciones</b>.</p>
       </div>
       <div class="box warn"><span class="t">Móviles Xiaomi, Redmi, Huawei, Oppo, Realme o Samsung</span>
-        <p>Estas marcas cierran apps por su cuenta. En <b>Ajustes → Aplicaciones → MediTag</b> busca <b>«Inicio automático»</b> y actívalo, y en <b>Batería</b> elige <b>«Sin restricciones»</b>. Si no lo encuentras, pide ayuda: merece la pena.</p>
+        <p>Estas marcas cierran apps por su cuenta. En <b>Ajustes → Aplicaciones → MediTag · AHIDA</b> busca <b>«Inicio automático»</b> y actívalo, y en <b>Batería</b> elige <b>«Sin restricciones»</b>. Si no lo encuentras, pide ayuda: merece la pena.</p>
       </div>
     </div>
     <div>
@@ -262,7 +268,7 @@
       <div class="cap">Los avisos rojos desaparecen cuando das cada permiso.</div>
     </div>
   </div>
-  <div class="foot"><span>MediTag · Guía de instalación y uso</span><span>4</span></div>
+  <div class="foot"><span><b>AHIDA</b> · MediTag · Guía de instalación y uso</span><span>4</span></div>
 </section>
 
 <!-- ============ AÑADIR MEDICAMENTO ============ -->
@@ -308,7 +314,7 @@
       <div class="cap">Pantalla para añadir un elemento.</div>
     </div>
   </div>
-  <div class="foot"><span>MediTag · Guía de instalación y uso</span><span>5</span></div>
+  <div class="foot"><span><b>AHIDA</b> · MediTag · Guía de instalación y uso</span><span>5</span></div>
 </section>
 
 <!-- ============ TIPOS + PAUTA ============ -->
@@ -359,7 +365,7 @@
       <div class="cap">«Cada 2 días»: los días con toma salen marcados.</div>
     </div>
   </div>
-  <div class="foot"><span>MediTag · Guía de instalación y uso</span><span>6</span></div>
+  <div class="foot"><span><b>AHIDA</b> · MediTag · Guía de instalación y uso</span><span>6</span></div>
 </section>
 
 <!-- ============ VARIAS TOMAS + FIJAR ============ -->
@@ -415,7 +421,7 @@
       </div>
     </div>
   </div>
-  <div class="foot"><span>MediTag · Guía de instalación y uso</span><span>7</span></div>
+  <div class="foot"><span><b>AHIDA</b> · MediTag · Guía de instalación y uso</span><span>7</span></div>
 </section>
 
 <!-- ============ DÍA A DÍA ============ -->
@@ -481,7 +487,7 @@
       <div class="cap">Vista compacta: una línea por elemento.</div>
     </div>
   </div>
-  <div class="foot"><span>MediTag · Guía de instalación y uso</span><span>8</span></div>
+  <div class="foot"><span><b>AHIDA</b> · MediTag · Guía de instalación y uso</span><span>8</span></div>
 </section>
 
 
@@ -534,7 +540,7 @@
       <div class="cap">Aviso de toma no realizada.</div>
     </div>
   </div>
-  <div class="foot"><span>MediTag · Guía de instalación y uso</span><span>9</span></div>
+  <div class="foot"><span><b>AHIDA</b> · MediTag · Guía de instalación y uso</span><span>9</span></div>
 </section>
 
 <!-- ============ AJUSTES, COPIA, ACTUALIZAR ============ -->
@@ -557,7 +563,7 @@
     <li><span class="ui">Importar desde archivo…</span> los recupera, por ejemplo en un móvil nuevo. <b>Sustituye</b> lo que haya en la app.</li>
   </ul>
   <p>Las pegatinas siguen sirviendo en el móvil nuevo. Los ajustes de la alarma (sonido, minutos…) hay que volver a ponerlos. Para que se haga <b>sola</b>, mira la página siguiente.</p>
-  <div class="foot"><span>MediTag · Guía de instalación y uso</span><span>10</span></div>
+  <div class="foot"><span><b>AHIDA</b> · MediTag · Guía de instalación y uso</span><span>10</span></div>
 </section>
 
 <!-- ============ COPIA AUTOMÁTICA ============ -->
@@ -610,7 +616,7 @@
       </ul>
     </div>
   </div>
-  <div class="foot"><span>MediTag · Guía de instalación y uso</span><span>11</span></div>
+  <div class="foot"><span><b>AHIDA</b> · MediTag · Guía de instalación y uso</span><span>11</span></div>
 </section>
 
 <!-- ============ MEDICIONES ============ -->
@@ -661,7 +667,7 @@
   <div class="box alert"><span class="t">La tensión, como la marca el aparato: 120 y 80, no 12 y 8</span>
     <p>Aunque se diga «tengo 12 y 8», el tensiómetro marca <b>120</b> y <b>80</b> (mmHg). Escribe esos números. Si escribes un valor muy raro, la app te pregunta si está bien escrito, pero <b>no te dice si tu tensión o tu azúcar están bien o mal</b>: eso lo valora tu médico.</p>
   </div>
-  <div class="foot"><span>MediTag · Guía de instalación y uso</span><span>12</span></div>
+  <div class="foot"><span><b>AHIDA</b> · MediTag · Guía de instalación y uso</span><span>12</span></div>
 </section>
 
 <!-- ============ INFORMES ============ -->
@@ -711,7 +717,7 @@
       </ul>
     </div>
   </div>
-  <div class="foot"><span>MediTag · Guía de instalación y uso</span><span>13</span></div>
+  <div class="foot"><span><b>AHIDA</b> · MediTag · Guía de instalación y uso</span><span>13</span></div>
 </section>
 
 <!-- ============ ACTUALIZACIONES ============ -->
@@ -722,7 +728,7 @@
       <h3 style="margin-top:0">Aviso automático cada semana</h3>
       <p>Una vez por semana, si hay internet, MediTag mira si existe una <b>versión nueva</b>. Si la hay, te llega una <b>notificación</b>:</p>
       <ol class="steps">
-        <li>Toca la notificación «Hay una versión nueva de MediTag». Se descarga un archivo como <b>MediTag-v1.10.2.apk</b> (lleva el número de versión).</li>
+        <li>Toca la notificación «Hay una versión nueva de MediTag». Se descarga un archivo como <b>MediTag-AHIDA-v1.14.apk</b> (lleva el número de versión).</li>
         <li>Ábrelo y toca <span class="ui">Actualizar</span> o <span class="ui">Instalar</span>. Se instala <b>encima</b>: no pierdes medicamentos, mediciones ni historial.</li>
       </ol>
       <p>Solo avisa una vez por cada versión. Para comprobarlo cuando quieras: <span class="ui">Acerca de</span> → <span class="ui">Buscar actualizaciones</span> → <span class="ui">Descargar</span>.</p>
@@ -739,10 +745,10 @@
     <div>
       <div class="phone"><div class="bar"><span>10:00</span><span>▮▮▮ ◔</span></div>
         <div class="scr" style="background:#1d2420;min-height:0">
-          <div class="notif"><div class="sm">MediTag · ahora</div><b>Hay una versión nueva de MediTag: 1.10.2</b><div class="sm" style="color:#ccd">Toca para descargarla e instálala encima (no se pierde nada).</div></div>
+          <div class="notif"><div class="sm">MediTag · AHIDA · ahora</div><b>Hay una versión nueva de MediTag: 1.14</b><div class="sm" style="color:#ccd">Toca para descargarla e instálala encima (no se pierde nada).</div></div>
           <div style="margin-top:4mm;background:#2a302c;border-radius:3mm;padding:3mm">
-            <b style="font-size:9pt">Acerca de MediTag</b>
-            <div style="margin:1.5mm 0">Versión 1.10.1</div>
+            <b style="font-size:9pt;color:#ED6436">Acerca de MediTag</b>
+            <div style="margin:1.5mm 0">Versión 1.13</div>
             <div class="sm" style="margin-bottom:2mm">💊🌿🩺✅ Medicamentos, complementos, mediciones y hábitos · 📊 Informes en Excel o PDF · 📌 Fijar arriba…</div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2mm"><span>Comprobar actualizaciones cada semana</span><span class="sw"></span></div>
             <span class="btn">Buscar actualizaciones</span>
@@ -752,7 +758,7 @@
       <div class="cap">Aviso de versión nueva y «Acerca de».</div>
     </div>
   </div>
-  <div class="foot"><span>MediTag · Guía de instalación y uso</span><span>14</span></div>
+  <div class="foot"><span><b>AHIDA</b> · MediTag · Guía de instalación y uso</span><span>14</span></div>
 </section>
 
 <!-- ============ PROBLEMAS ============ -->
@@ -782,8 +788,8 @@
     <p>MediTag es una herramienta de apoyo. No da consejos médicos ni avisa a nadie si no te tomas la medicación. Ante cualquier duda sobre tu tratamiento, consulta a tu médico o farmacéutico.</p>
   </div>
 
-  <p style="margin-top:7mm;font-size:9pt;color:var(--muted)">MediTag es software libre y gratuito (licencia GNU GPL v3). Código fuente, novedades y avisos de errores en <span class="url">github.com/hombrelobo2/meditag</span>. Esta guía se puede copiar y repartir libremente.</p>
-  <div class="foot"><span>MediTag · Guía de instalación y uso</span><span>15</span></div>
+  <div class="credit"><img src="__LOGO__" alt="AHIDA"><div><b style="color:var(--ink)">MediTag · AHIDA</b> es una app de AHIDA, Asociación de personas con TDAH de Bizkaia. Software libre y gratuito (GNU GPL v3). Esta guía se puede copiar y repartir libremente.<br>Código y novedades: <span class="url">github.com/hombrelobo2/Meditag_AHIDA</span> · code by Hombrelobo</div></div>
+  <div class="foot"><span><b>AHIDA</b> · MediTag · Guía de instalación y uso</span><span>15</span></div>
 </section>
 
 </body>
