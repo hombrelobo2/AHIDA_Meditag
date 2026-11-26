@@ -60,11 +60,11 @@ import java.time.YearMonth
 import java.time.format.TextStyle
 
 private val MODE_LABELS = listOf(
-    Mode.DAILY to "Cada día",
-    Mode.WEEKDAYS to "Días de la semana",
-    Mode.INTERVAL to "Cada N días",
-    Mode.DATES to "Fechas concretas",
-    Mode.ON_DEMAND to "A demanda",
+    Mode.DAILY to R.string.mode_daily,
+    Mode.WEEKDAYS to R.string.mode_weekdays,
+    Mode.INTERVAL to R.string.mode_interval,
+    Mode.DATES to R.string.mode_dates,
+    Mode.ON_DEMAND to R.string.mode_on_demand,
 )
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -103,15 +103,15 @@ fun EditorDialog(initial: Medication?, act: MainActivity, onDismiss: () -> Unit)
         val sorted = slots.sortedBy { it.start }
         val overlap = (1 until sorted.size).firstOrNull { sorted[it].start < sorted[it - 1].end }
         error = when {
-            name.isBlank() -> "Escribe el nombre"
-            kind == Kind.MEASUREMENT && measures.isEmpty() -> "Elige qué se mide"
-            tag.isBlank() -> "Escanea la pegatina NFC"
+            name.isBlank() -> ctx.getString(R.string.err_name)
+            kind == Kind.MEASUREMENT && measures.isEmpty() -> ctx.getString(R.string.err_measures)
+            tag.isBlank() -> ctx.getString(R.string.err_tag)
             mode != Mode.ON_DEMAND && sorted.any { it.end - it.start < MIN_RANGE } ->
-                "Cada toma debe durar al menos $MIN_RANGE minutos"
+                ctx.getString(R.string.err_min_range, MIN_RANGE)
             mode != Mode.ON_DEMAND && overlap != null ->
-                "Las tomas de ${sorted[overlap - 1].label} y ${sorted[overlap].label} se solapan. Cambia sus horas."
-            mode == Mode.WEEKDAYS && weekdays == 0 -> "Elige al menos un día de la semana"
-            mode == Mode.DATES && dates.none { it >= today.toString() } -> "Marca en el calendario al menos un día (de hoy en adelante)"
+                ctx.getString(R.string.err_overlap, sorted[overlap - 1].label, sorted[overlap].label)
+            mode == Mode.WEEKDAYS && weekdays == 0 -> ctx.getString(R.string.err_weekdays)
+            mode == Mode.DATES && dates.none { it >= today.toString() } -> ctx.getString(R.string.err_dates)
             else -> null
         }
         if (error != null) return
@@ -138,7 +138,7 @@ fun EditorDialog(initial: Medication?, act: MainActivity, onDismiss: () -> Unit)
         )
         // Aviso: otro elemento con la misma pegatina coincide en día y hora (un escaneo marcaría los dos)
         if (!force) {
-            sharedTagConflict(med, MedRepo.all(ctx))?.let { tagWarning = it; return }
+            sharedTagConflict(ctx, med, MedRepo.all(ctx))?.let { tagWarning = it; return }
         }
         MedRepo.upsert(ctx, med)
         // Para las alarmas que ya no correspondan (toma borrada o que ya no cuenta)
@@ -146,7 +146,7 @@ fun EditorDialog(initial: Medication?, act: MainActivity, onDismiss: () -> Unit)
             val st = if (k < med.slots.size) med.slotStatus(k) else null
             if (st != DoseStatus.DUE && st != DoseStatus.OVERDUE) AlarmService.stop(Occ.key(med.id, k))
         }
-        MedRepo.logItem(ctx, if (initial == null) "Añadido" else "Modificado", med, null, med.describe())
+        MedRepo.logItem(ctx, if (initial == null) "Añadido" else "Modificado", med, null, med.describe(ctx))
         AlarmScheduler.schedule(ctx, med)
         onDismiss()
     }
@@ -154,10 +154,10 @@ fun EditorDialog(initial: Medication?, act: MainActivity, onDismiss: () -> Unit)
     tagWarning?.let { w ->
         AlertDialog(
             onDismissRequest = { tagWarning = null },
-            title = { Text("Misma pegatina, mismo momento") },
+            title = { Text(ctx.getString(R.string.shared_tag_title)) },
             text = { Text(w) },
-            confirmButton = { TextButton(onClick = { tagWarning = null; save(force = true) }) { Text("Guardar igualmente") } },
-            dismissButton = { TextButton(onClick = { tagWarning = null }) { Text("Revisar") } }
+            confirmButton = { TextButton(onClick = { tagWarning = null; save(force = true) }) { Text(ctx.getString(R.string.save_anyway)) } },
+            dismissButton = { TextButton(onClick = { tagWarning = null }) { Text(ctx.getString(R.string.review)) } }
         )
     }
 
@@ -165,50 +165,50 @@ fun EditorDialog(initial: Medication?, act: MainActivity, onDismiss: () -> Unit)
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().systemBarsPadding().imePadding()) {
                 Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(onClick = onDismiss) { Text("Cancelar") }
+                    TextButton(onClick = onDismiss) { Text(ctx.getString(R.string.cancel)) }
                     Text(
-                        if (initial == null) "Nuevo: ${kind.label.lowercase()}" else "Editar",
+                        if (initial == null) ctx.getString(R.string.new_kind, ctx.getString(kind.label).lowercase()) else ctx.getString(R.string.edit),
                         Modifier.weight(1f), textAlign = TextAlign.Center,
                         style = MaterialTheme.typography.titleMedium
                     )
-                    Button(onClick = { save() }) { Text("Guardar") }
+                    Button(onClick = { save() }) { Text(ctx.getString(R.string.save)) }
                 }
                 HorizontalDivider()
                 Column(
                     Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
                 ) {
-                    Section("Tipo")
+                    Section(ctx.getString(R.string.sec_type))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Kind.entries.forEach { k ->
-                            FilterChip(selected = kind == k, onClick = { kind = k }, label = { Text("${k.icon} ${k.label}") })
+                            FilterChip(selected = kind == k, onClick = { kind = k }, label = { Text("${k.icon} ${ctx.getString(k.label)}") })
                         }
                     }
                     run {
-                        Section("Aviso")
+                        Section(ctx.getString(R.string.sec_notice))
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            FilterChip(selected = alarm, onClick = { alarm = true }, label = { Text("🔔 Alarma y notificación") })
-                            FilterChip(selected = !alarm, onClick = { alarm = false }, label = { Text("🔕 Solo notificación") })
+                            FilterChip(selected = alarm, onClick = { alarm = true }, label = { Text(ctx.getString(R.string.alarm_and_notif)) })
+                            FilterChip(selected = !alarm, onClick = { alarm = false }, label = { Text(ctx.getString(R.string.notif_only)) })
                         }
                         Hint(
-                            if (alarm) "Te avisa al empezar la franja y, si al acabar no lo has registrado, suena la alarma hasta que acerques la pegatina."
-                            else "Te avisa con una notificación al empezar la franja. Si al acabar no lo has registrado, no suena nada: queda como «no realizado» y te llega otra notificación."
+                            if (alarm) ctx.getString(R.string.hint_alarm)
+                            else ctx.getString(R.string.hint_notif_only)
                         )
                     }
                     if (kind == Kind.MEASUREMENT) {
-                        Section("Qué se mide")
+                        Section(ctx.getString(R.string.sec_measures))
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Measure.entries.forEach { me ->
                                 FilterChip(
                                     selected = me in measures,
                                     onClick = { measures = if (me in measures) measures - me else measures + me },
-                                    label = { Text(me.label) }
+                                    label = { Text(ctx.getString(me.label)) }
                                 )
                             }
                         }
-                        Hint("Al acercar la pegatina se abre un formulario para apuntar los valores. La toma cuenta al guardarlos.")
+                        Hint(ctx.getString(R.string.hint_measure_form))
                         if (Measure.BP in measures) Text(
-                            "ℹ La tensión se apunta en mmHg, tal como la marca el aparato: por ejemplo 120 y 80, no 12 y 8.",
+                            ctx.getString(R.string.hint_bp_units),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.primary
@@ -216,42 +216,42 @@ fun EditorDialog(initial: Medication?, act: MainActivity, onDismiss: () -> Unit)
                     }
                     OutlinedTextField(
                         value = name, onValueChange = { name = it },
-                        label = { Text("Nombre") }, singleLine = true,
+                        label = { Text(ctx.getString(R.string.name)) }, singleLine = true,
                         placeholder = {
                             Text(
                                 when (kind) {
-                                    Kind.MEDICATION -> "p.ej. Ibuprofeno 600"
-                                    Kind.SUPPLEMENT -> "p.ej. Magnesio"
-                                    Kind.MEASUREMENT -> "p.ej. Tensión"
-                                    Kind.HABIT -> "p.ej. Lavarme los dientes"
+                                    Kind.MEDICATION -> ctx.getString(R.string.ph_medication)
+                                    Kind.SUPPLEMENT -> ctx.getString(R.string.ph_supplement)
+                                    Kind.MEASUREMENT -> ctx.getString(R.string.ph_measurement)
+                                    Kind.HABIT -> ctx.getString(R.string.ph_habit)
                                 }
                             )
                         },
                         modifier = Modifier.fillMaxWidth()
                     )
 
-                    Section("Etiqueta NFC")
+                    Section(ctx.getString(R.string.sec_tag))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            if (waiting) "Acerca la pegatina al móvil…" else tag.ifBlank { "Sin asignar" },
+                            if (waiting) ctx.getString(R.string.tag_waiting) else tag.ifBlank { ctx.getString(R.string.tag_none) },
                             Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium
                         )
-                        if (waiting) TextButton(onClick = { act.tagCapture = null }) { Text("Cancelar") }
-                        else Button(onClick = { act.tagCapture = { tag = it } }) { Text("Escanear") }
+                        if (waiting) TextButton(onClick = { act.tagCapture = null }) { Text(ctx.getString(R.string.cancel)) }
+                        else Button(onClick = { act.tagCapture = { tag = it } }) { Text(ctx.getString(R.string.scan)) }
                     }
 
-                    Section("Pauta")
+                    Section(ctx.getString(R.string.sec_schedule))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         MODE_LABELS.forEach { (m, label) ->
-                            FilterChip(selected = mode == m, onClick = { mode = m }, label = { Text(label) })
+                            FilterChip(selected = mode == m, onClick = { mode = m }, label = { Text(ctx.getString(label)) })
                         }
                     }
 
                     when (mode) {
-                        Mode.DAILY -> Hint("Todos los días.")
+                        Mode.DAILY -> Hint(ctx.getString(R.string.hint_daily))
                         Mode.WEEKDAYS -> {
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                WEEKDAY_LETTERS.forEachIndexed { i, l ->
+                                weekdayLetters(ctx).forEachIndexed { i, l ->
                                     val on = weekdays and (1 shl i) != 0
                                     DayBubble(l, on, Modifier.weight(1f)) { weekdays = weekdays xor (1 shl i) }
                                 }
@@ -259,20 +259,17 @@ fun EditorDialog(initial: Medication?, act: MainActivity, onDismiss: () -> Unit)
                         }
                         Mode.INTERVAL -> {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("Cada", Modifier.padding(end = 8.dp))
+                                Text(ctx.getString(R.string.every), Modifier.padding(end = 8.dp))
                                 OutlinedButton(onClick = { if (interval > 2) interval-- }) { Text("−") }
                                 Text("$interval", Modifier.width(40.dp), textAlign = TextAlign.Center,
                                     style = MaterialTheme.typography.titleLarge)
                                 OutlinedButton(onClick = { if (interval < 60) interval++ }) { Text("+") }
-                                Text(if (interval == 2) "días (alternos)" else "días", Modifier.padding(start = 8.dp))
+                                Text(ctx.getString(if (interval == 2) R.string.days_alternate else R.string.days), Modifier.padding(start = 8.dp))
                             }
-                            Hint("Toca en el calendario el día de la primera toma (ahora: ${fmtDay(anchor)}).")
+                            Hint(ctx.getString(R.string.hint_interval, fmtDay(ctx, anchor)))
                         }
-                        Mode.DATES -> Hint("Toca en el calendario los días en los que hay toma (${dates.count { it >= today.toString() }} marcados).")
-                        Mode.ON_DEMAND -> Hint(
-                            "Sin horario ni alarma. Cada vez que lo hagas, escanea la pegatina y quedará registrado " +
-                                "con la hora, para llevar la cuenta."
-                        )
+                        Mode.DATES -> Hint(ctx.getString(R.string.hint_dates, dates.count { it >= today.toString() }))
+                        Mode.ON_DEMAND -> Hint(ctx.getString(R.string.hint_on_demand))
                     }
 
                     if (mode != Mode.ON_DEMAND) {
@@ -290,7 +287,7 @@ fun EditorDialog(initial: Medication?, act: MainActivity, onDismiss: () -> Unit)
                             }
                         )
 
-                        Section(if (slots.size == 1) "Horario de la toma" else "Tomas del día (${slots.size})")
+                        Section(if (slots.size == 1) ctx.getString(R.string.sec_one_slot) else ctx.getString(R.string.sec_slots, slots.size))
                         slots.forEachIndexed { idx, sl ->
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 if (slots.size > 1) Text("${idx + 1}.", fontWeight = FontWeight.Bold, modifier = Modifier.width(22.dp))
@@ -298,28 +295,27 @@ fun EditorDialog(initial: Medication?, act: MainActivity, onDismiss: () -> Unit)
                                     pickTime(ctx, sl.start) { picked ->
                                         val st = picked.coerceAtMost(LAST_START)
                                         val duration = (sl.end - sl.start).coerceAtLeast(60)
-                                        var msg: String? = if (picked > LAST_START) "La hora de inicio máxima es ${fmt(LAST_START)}." else null
+                                        var msg: String? = if (picked > LAST_START) ctx.getString(R.string.err_max_start, fmt(LAST_START)) else null
                                         var en = sl.end
                                         // Si el fin queda antes del inicio, se mueve para mantener la duración.
                                         if (en < st + MIN_RANGE) {
                                             en = (st + duration).coerceAtMost(LAST_MIN)
-                                            msg = (msg?.plus(" ") ?: "") + "Hora de fin ajustada a las ${fmt(en)}."
+                                            msg = (msg?.plus(" ") ?: "") + ctx.getString(R.string.end_adjusted, fmt(en))
                                         }
                                         slots[idx] = Slot(st, en)
                                         timeMsg = msg?.let { idx to it }
                                     }
-                                }, modifier = Modifier.weight(1f)) { Text("Desde ${fmt(sl.start)}") }
+                                }, modifier = Modifier.weight(1f)) { Text(ctx.getString(R.string.from_time, fmt(sl.start))) }
                                 OutlinedButton(onClick = {
                                     pickTime(ctx, sl.end) { picked ->
                                         if (picked < sl.start + MIN_RANGE) {
-                                            timeMsg = idx to ("La hora de fin no puede ser anterior a la de inicio (${fmt(sl.start)}). " +
-                                                "Elige una hora a partir de las ${fmt(sl.start + MIN_RANGE)}.")
+                                            timeMsg = idx to ctx.getString(R.string.err_end_before, fmt(sl.start), fmt(sl.start + MIN_RANGE))
                                         } else {
                                             slots[idx] = Slot(sl.start, picked)
                                             timeMsg = null
                                         }
                                     }
-                                }, modifier = Modifier.weight(1f)) { Text("Hasta ${fmt(sl.end)}") }
+                                }, modifier = Modifier.weight(1f)) { Text(ctx.getString(R.string.to_time, fmt(sl.end))) }
                                 if (slots.size > 1) TextButton(
                                     onClick = { slots.removeAt(idx); timeMsg = null },
                                     modifier = Modifier.width(44.dp)
@@ -334,11 +330,11 @@ fun EditorDialog(initial: Medication?, act: MainActivity, onDismiss: () -> Unit)
                             val st = (last.end + 60).coerceAtMost(LAST_START)
                             slots.add(Slot(st, (st + 60).coerceAtMost(LAST_MIN)))
                             timeMsg = null
-                        }) { Text("+ Añadir toma") }
+                        }) { Text(ctx.getString(R.string.add_slot)) }
                         Hint(
-                            if (!alarm) "Solo notificación: no sonará ninguna alarma."
-                            else if (slots.size == 1) "Si a las ${fmt(slots[0].end)} no has escaneado la pegatina, sonará la alarma."
-                            else "Con la misma pegatina se registra la toma que esté en curso. Cada una tiene su propia alarma al acabar su franja. Las franjas no pueden solaparse."
+                            if (!alarm) ctx.getString(R.string.hint_slot_notif_only)
+                            else if (slots.size == 1) ctx.getString(R.string.hint_slot_one, fmt(slots[0].end))
+                            else ctx.getString(R.string.hint_slots_many)
                         )
                     }
 
@@ -356,7 +352,7 @@ fun EditorDialog(initial: Medication?, act: MainActivity, onDismiss: () -> Unit)
                             }
                         }) {
                             Text(
-                                if (confirmDelete) "Pulsa otra vez para eliminar" else "Eliminar medicamento",
+                                ctx.getString(if (confirmDelete) R.string.delete_again else R.string.delete_item),
                                 color = MaterialTheme.colorScheme.error
                             )
                         }
@@ -397,6 +393,7 @@ fun MonthCalendar(
     onDay: ((LocalDate) -> Unit)?,
 ) {
     val c = MaterialTheme.colorScheme
+    val ctx = LocalContext.current
     val today = LocalDate.now()
     Column(
         Modifier.fillMaxWidth().border(BorderStroke(1.dp, c.outlineVariant), MaterialTheme.shapes.medium).padding(8.dp)
@@ -404,13 +401,13 @@ fun MonthCalendar(
         Row(verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = { onMonth(month.minusMonths(1)) }, enabled = month > YearMonth.now()) { Text("‹", style = MaterialTheme.typography.titleLarge) }
             Text(
-                month.month.getDisplayName(TextStyle.FULL_STANDALONE, ES).replaceFirstChar { it.uppercase() } + " ${month.year}",
+                month.month.getDisplayName(TextStyle.FULL_STANDALONE, Lang.locale(ctx)).replaceFirstChar { it.uppercase() } + " ${month.year}",
                 Modifier.weight(1f), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleSmall
             )
             TextButton(onClick = { onMonth(month.plusMonths(1)) }) { Text("›", style = MaterialTheme.typography.titleLarge) }
         }
         Row {
-            WEEKDAY_LETTERS.forEach {
+            weekdayLetters(ctx).forEach {
                 Text(it, Modifier.weight(1f), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelSmall, color = c.outline)
             }
         }
@@ -461,48 +458,45 @@ fun SoundDialog(act: MainActivity, onDismiss: () -> Unit) {
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Ajustes de la alarma") },
+        title = { Text(act.getString(R.string.alarm_settings)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Section("Sonido")
-                Text("Actual: ${act.soundName}", style = MaterialTheme.typography.bodySmall)
-                SoundOption("Pitido estridente (por defecto)", isDefault) {
+                Section(act.getString(R.string.sec_sound))
+                Text(act.getString(R.string.current_sound, act.soundName), style = MaterialTheme.typography.bodySmall)
+                SoundOption(act.getString(R.string.sound_default), isDefault) {
                     AlarmSound.set(act, null, null); act.refreshSound()
                 }
-                SoundOption("Tono de alarma del móvil…", false) { act.pickRingtone() }
-                SoundOption("Archivo de audio…", false) { act.pickAudioFile() }
+                SoundOption(act.getString(R.string.sound_ringtone), false) { act.pickRingtone() }
+                SoundOption(act.getString(R.string.sound_file), false) { act.pickAudioFile() }
 
                 Spacer(Modifier.height(8.dp))
-                Section("Duración")
-                NumberField(maxMin, { maxMin = num(it) }, "Tiempo máximo sonando", "min")
-                Hint("0 = suena sin límite hasta escanear la pegatina.")
+                Section(act.getString(R.string.sec_duration))
+                NumberField(maxMin, { maxMin = num(it) }, act.getString(R.string.max_ringing), "min")
+                Hint(act.getString(R.string.hint_max))
                 if ((maxMin.toIntOrNull() ?: 0) > 0) {
                     Spacer(Modifier.height(4.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        NumberField(every, { every = num(it) }, "Repetir cada", "min", Modifier.weight(1f))
-                        NumberField(times, { times = num(it) }, "Veces", "", Modifier.weight(1f))
+                        NumberField(every, { every = num(it) }, act.getString(R.string.repeat_every), "min", Modifier.weight(1f))
+                        NumberField(times, { times = num(it) }, act.getString(R.string.times), "", Modifier.weight(1f))
                     }
-                    Hint(
-                        "Si nadie la apaga, vuelve a sonar pasado ese tiempo. Al acabar las repeticiones " +
-                            "la toma queda como «no tomada» (0 = no repetir)."
-                    )
+                    Hint(act.getString(R.string.hint_repeat))
                 }
 
                 Spacer(Modifier.height(8.dp))
-                Section("Probar")
-                Hint("Guarda estos ajustes y hace sonar la alarma. Se para con «Detener prueba» o acercando cualquier pegatina. No afecta a ninguna toma.")
+                Section(act.getString(R.string.sec_test))
+                Hint(act.getString(R.string.hint_test))
                 OutlinedButton(onClick = {
                     AlarmSettings.set(act, maxMin.toIntOrNull() ?: 0, every.toIntOrNull() ?: 0, times.toIntOrNull() ?: 0)
                     onDismiss()
                     AlarmService.startTest(act)
-                }) { Text("🔔 Probar alarma") }
+                }) { Text(act.getString(R.string.test_alarm)) }
 
                 Spacer(Modifier.height(8.dp))
-                Section("No molestar")
-                if (dnd) Hint("✔ La alarma sonará aunque esté activado No molestar.")
+                Section(act.getString(R.string.sec_dnd))
+                if (dnd) Hint(act.getString(R.string.dnd_ok))
                 else {
-                    Hint("Para que suene aunque tengas No molestar con las alarmas bloqueadas, da acceso a MediTag.")
-                    TextButton(onClick = { act.requestDndAccess() }) { Text("Permitir acceso a No molestar") }
+                    Hint(act.getString(R.string.dnd_hint))
+                    TextButton(onClick = { act.requestDndAccess() }) { Text(act.getString(R.string.dnd_allow)) }
                 }
             }
         },
@@ -510,9 +504,9 @@ fun SoundDialog(act: MainActivity, onDismiss: () -> Unit) {
             TextButton(onClick = {
                 AlarmSettings.set(act, maxMin.toIntOrNull() ?: 0, every.toIntOrNull() ?: 0, times.toIntOrNull() ?: 0)
                 onDismiss()
-            }) { Text("Guardar") }
+            }) { Text(act.getString(R.string.save)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text(act.getString(R.string.cancel)) } }
     )
 }
 
@@ -551,7 +545,7 @@ fun pickTime(ctx: Context, current: Int, onPicked: (Int) -> Unit) {
  * Si otro elemento activo usa la misma pegatina y coincide con [med] el mismo día en franjas
  * que se solapan (en los próximos 60 días), devuelve un aviso; si no, null.
  */
-fun sharedTagConflict(med: Medication, all: List<Medication>): String? {
+fun sharedTagConflict(ctx: Context, med: Medication, all: List<Medication>): String? {
     if (med.mode == Mode.ON_DEMAND || med.isMeasurement) return null
     val others = all.filter {
         it.id != med.id && it.enabled && it.mode != Mode.ON_DEMAND && !it.isMeasurement &&
@@ -564,9 +558,7 @@ fun sharedTagConflict(med: Medication, all: List<Medication>): String? {
             if (!med.isScheduledOn(day) || !o.isScheduledOn(day)) continue
             for (a in med.slots) for (b in o.slots) {
                 if (a.start < b.end && b.start < a.end) {
-                    return "«${o.name}» usa la misma pegatina y también toca el ${fmtDay(day)} " +
-                        "(${a.label} y ${b.label}). Al acercar la pegatina se marcarían los dos a la vez.\n\n" +
-                        "Si son turnos distintos, revisa que sus días o sus horas no coincidan."
+                    return ctx.getString(R.string.shared_tag_text, o.name, fmtDay(ctx, day), a.label, b.label)
                 }
             }
         }

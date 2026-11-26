@@ -31,19 +31,20 @@ object DoseManager {
     private const val EARLY_MARGIN_MIN = 30
 
     fun onTagScanned(ctx: Context, tagId: String): ScanResult {
+        val c = Lang.wrap(ctx)
         // Alarma de prueba: cualquier pegatina la detiene y NO se registra ninguna toma.
         if (AlarmService.TEST_ID in AlarmService.ringing.value) {
             AlarmService.stop(AlarmService.TEST_ID)
             if (AlarmService.ringing.value.isEmpty()) {
-                return ScanResult(true, "✔ Prueba superada: pegatina leída ($tagId). No se ha registrado ninguna toma.")
+                return ScanResult(true, c.getString(R.string.scan_test_ok, tagId))
             }
         }
         val all = MedRepo.all(ctx).filter { it.enabled && it.tagId.equals(tagId, ignoreCase = true) }
-        if (all.isEmpty()) return ScanResult(false, "Etiqueta no registrada ($tagId)")
+        if (all.isEmpty()) return ScanResult(false, c.getString(R.string.scan_unknown, tagId))
         // Mediciones: no se registran al escanear, sino al guardar los valores en el formulario.
         all.firstOrNull { it.isMeasurement }?.let { m ->
             val pick = pickSlot(m, LocalDateTime.now())
-            return ScanResult(true, "Introduce los valores de ${m.name}", measureItem = m.id, measureSlot = pick?.first ?: -1)
+            return ScanResult(true, c.getString(R.string.scan_enter_values, m.name), measureItem = m.id, measureSlot = pick?.first ?: -1)
         }
         val meds = all
 
@@ -55,12 +56,12 @@ object DoseManager {
         for (m in meds) {
             if (m.mode == Mode.ON_DEMAND) {
                 markOnDemand(ctx, m)
-                taken += "${m.name} (${m.todayCount() + 1}ª de hoy)"
+                taken += c.getString(R.string.scan_nth_today, m.name, m.todayCount() + 1)
                 continue
             }
             if (!m.isScheduledOn(now.toLocalDate())) {
                 val next = m.nextScheduled(now.toLocalDate().plusDays(1))
-                notYet += "${m.name} (hoy no toca; próxima ${next?.let { fmtDay(it) } ?: "sin fecha"})"
+                notYet += c.getString(R.string.scan_not_today, m.name, next?.let { fmtDay(c, it) } ?: c.getString(R.string.scan_no_date))
                 continue
             }
             val st = m.slots.indices.map { m.slotStatus(it, now) }
@@ -68,20 +69,20 @@ object DoseManager {
             if (pick != null) {
                 val (i, late) = pick
                 markTaken(ctx, m, i, late)
-                taken += m.name + m.slotSuffix(i) + if (late) " con retraso" else ""
+                taken += m.name + m.slotSuffix(i) + if (late) c.getString(R.string.scan_late_suffix) else ""
                 continue
             }
             val nextToday = m.slots.indices.firstOrNull { st[it] == DoseStatus.PENDING }
             when {
-                nextToday != null -> notYet += "${m.name} (próxima toma a las ${fmt(m.slots[nextToday].start)})"
+                nextToday != null -> notYet += c.getString(R.string.scan_next_at, m.name, fmt(m.slots[nextToday].start))
                 else -> already += m.name
             }
         }
         val hhmmNow = now.format(DateTimeFormatter.ofPattern("HH:mm"))
         return when {
-            taken.isNotEmpty() -> ScanResult(true, "✔ Toma registrada: ${taken.joinToString()} a las $hhmmNow")
-            notYet.isEmpty() -> ScanResult(false, "${already.joinToString()}: ya están registradas todas las tomas de hoy")
-            else -> ScanResult(false, "Aún no: ${notYet.joinToString()}")
+            taken.isNotEmpty() -> ScanResult(true, c.getString(R.string.scan_registered, taken.joinToString(), hhmmNow))
+            notYet.isEmpty() -> ScanResult(false, c.getString(R.string.scan_all_done, already.joinToString()))
+            else -> ScanResult(false, c.getString(R.string.scan_not_yet, notYet.joinToString()))
         }
     }
 
@@ -121,14 +122,14 @@ object DoseManager {
         MedRepo.addReading(ctx, r.copy(itemId = fresh.id, itemName = fresh.name, slot = label))
         when (st) {
             DoseStatus.DUE, DoseStatus.OVERDUE, DoseStatus.PENDING ->
-                markTaken(ctx, fresh, slot, late = false, detail = r.summary())
-            DoseStatus.MISSED -> markTaken(ctx, fresh, slot, late = true, detail = r.summary())
+                markTaken(ctx, fresh, slot, late = false, detail = r.summary(Lang.wrap(ctx)))
+            DoseStatus.MISSED -> markTaken(ctx, fresh, slot, late = true, detail = r.summary(Lang.wrap(ctx)))
             else -> {
                 val updated = if (fresh.mode == Mode.ON_DEMAND)
                     fresh.copy(takenAt = r.ts, countDate = LocalDate.now().toString(), count = fresh.todayCount() + 1)
                 else fresh.copy(takenAt = r.ts)
                 MedRepo.upsert(ctx, updated)
-                MedRepo.logItem(ctx, "Medición registrada", fresh, null, r.summary())
+                MedRepo.logItem(ctx, "Medición registrada", fresh, null, r.summary(Lang.wrap(ctx)))
             }
         }
     }
@@ -177,8 +178,8 @@ object DoseManager {
         val updated = fresh.withState(i) { it.copy(missed = true, nextRepeatAt = 0L) }
         MedRepo.upsert(ctx, updated)
         MedRepo.logItem(ctx, "NO realizada (sin alarma)", fresh, i)
-        Notifications.showMissed(ctx, updated, i, if (fresh.isMeasurement) "Se acabó la franja sin medirte. Si te mides ahora, acerca la pegatina y guarda los valores."
-            else "Se acabó la franja sin registrarlo. Si lo haces ahora, acerca la pegatina.", fullScreen = false)
+        Notifications.showMissed(ctx, updated, i, Lang.wrap(ctx).getString(if (fresh.isMeasurement) R.string.missed_body_measure_noalarm
+            else R.string.missed_body_noalarm), fullScreen = false)
         AlarmScheduler.schedule(ctx, updated)
     }
 
@@ -208,12 +209,12 @@ object DoseManager {
         val updated = if (every > 0 && done < AlarmSettings.repeatTimes(ctx) && sameDay) {
             med.withState(i) { it.copy(repeatsDone = done + 1, nextRepeatAt = next) }.also {
                 MedRepo.logItem(ctx, "Alarma sin respuesta", med, i, "volverá a sonar a las ${hhmm(next)}")
-                Notifications.showMissed(ctx, it, i, "Volverá a sonar a las ${hhmm(next)}. Escanea la pegatina cuando la tomes.")
+                Notifications.showMissed(ctx, it, i, Lang.wrap(ctx).getString(R.string.missed_body_repeat, hhmm(next)))
             }
         } else {
             med.withState(i) { it.copy(missed = true, nextRepeatAt = 0L) }.also {
                 MedRepo.logItem(ctx, "NO realizada (alarma sin respuesta)", med, i)
-                Notifications.showMissed(ctx, it, i, "No se registró esta toma. Si la tomas tarde, escanea la pegatina.")
+                Notifications.showMissed(ctx, it, i, Lang.wrap(ctx).getString(R.string.missed_body_final))
             }
         }
         MedRepo.upsert(ctx, updated)

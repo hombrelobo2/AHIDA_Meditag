@@ -1,5 +1,6 @@
 package com.meditag
 
+import androidx.annotation.StringRes
 import android.content.Context
 import android.net.Uri
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,42 +22,59 @@ enum class DoseStatus { PENDING, DUE, OVERDUE, TAKEN, SKIPPED, MISSED, INACTIVE,
 /** Pauta de toma. */
 enum class Mode { DAILY, WEEKDAYS, INTERVAL, DATES, ON_DEMAND }
 
-/** Tipo de elemento. Cambia textos, iconos y cómo se exporta. */
+/**
+ * Tipo de elemento. Cambia textos, iconos y cómo se exporta.
+ * [doneWord] es la clave interna (en castellano) que se guarda en el historial; se traduce al mostrarla.
+ */
 enum class Kind(
-    val label: String,
+    @StringRes val label: Int,
     val icon: String,
-    val alarmTitle: String,
-    val missedTitle: String,
-    val doneWord: String,     // en el historial: "Tomada", "Hecho"…
-    val doneState: String,    // en la tarjeta: "✔ Tomada hoy a las…"
+    @StringRes val alarmTitle: Int,
+    @StringRes val missedTitle: Int,
+    val doneWord: String,          // clave interna del historial: "Tomada", "Hecho"…
+    @StringRes val doneState: Int, // en la tarjeta: "✔ Tomada hoy a las…"
 ) {
-    MEDICATION("Medicamento", "💊", "¡TOMA TU MEDICACIÓN!", "No te has tomado la medicación", "Tomada", "Tomada"),
-    SUPPLEMENT("Complemento", "🌿", "¡TOMA TU COMPLEMENTO!", "No te has tomado el complemento", "Tomado", "Tomado"),
-    MEASUREMENT("Medición", "🩺", "¡HORA DE MEDIRTE!", "No has hecho la medición", "Medición registrada", "Medido"),
-    HABIT("Hábito", "✅", "¡NO LO OLVIDES!", "Tienes algo pendiente", "Hecho", "Hecho");
+    MEDICATION(R.string.kind_medication, "💊", R.string.alarm_title_medication, R.string.missed_title_medication, "Tomada", R.string.done_state_medication),
+    SUPPLEMENT(R.string.kind_supplement, "🌿", R.string.alarm_title_supplement, R.string.missed_title_supplement, "Tomado", R.string.done_state_supplement),
+    MEASUREMENT(R.string.kind_measurement, "🩺", R.string.alarm_title_measurement, R.string.missed_title_measurement, "Medición registrada", R.string.done_state_measurement),
+    HABIT(R.string.kind_habit, "✅", R.string.alarm_title_habit, R.string.missed_title_habit, "Hecho", R.string.done_state_habit);
 
     /** Texto del recordatorio, p.ej. "Hora de tomar Ibuprofeno". */
-    fun reminder(name: String) = when (this) {
-        MEDICATION, SUPPLEMENT -> "Hora de tomar $name"
-        MEASUREMENT -> "Hora de medir: $name"
-        HABIT -> "Hora de: $name"
-    }
+    fun reminder(ctx: Context, name: String) = ctx.getString(
+        when (this) {
+            MEDICATION, SUPPLEMENT -> R.string.reminder_take
+            MEASUREMENT -> R.string.reminder_measure
+            HABIT -> R.string.reminder_habit
+        }, name
+    )
 }
 
 /** Qué se mide en un elemento de tipo Medición. */
-enum class Measure(val label: String) {
-    BP("Tensión y pulso"),
-    SPO2("Saturación de oxígeno"),
-    GLUCOSE("Glucemia"),
-    WEIGHT("Peso"),
-    TEMP("Temperatura"),
+enum class Measure(@StringRes val label: Int) {
+    BP(R.string.measure_bp),
+    SPO2(R.string.measure_spo2),
+    GLUCOSE(R.string.measure_glucose),
+    WEIGHT(R.string.measure_weight),
+    TEMP(R.string.measure_temp),
 }
 
 /** Momento de la glucemia. */
 val GLUCOSE_CONTEXTS = listOf("En ayunas", "Antes de comer", "Después de comer", "Otro momento")
 
+/** Texto del momento de glucemia en el idioma de la app (se guarda siempre la clave en castellano). */
+fun glucoseCtxLabel(ctx: Context, key: String?): String = when (key) {
+    "En ayunas" -> ctx.getString(R.string.gctx_fasting)
+    "Antes de comer" -> ctx.getString(R.string.gctx_before)
+    "Después de comer" -> ctx.getString(R.string.gctx_after)
+    "Otro momento" -> ctx.getString(R.string.gctx_other)
+    else -> key ?: ""
+}
+
 val ES: Locale = Locale.forLanguageTag("es-ES")
-val WEEKDAY_LETTERS = listOf("L", "M", "X", "J", "V", "S", "D")
+/** Iniciales de los días (lunes…domingo) en el idioma de la app. */
+fun weekdayLetters(ctx: Context): List<String> =
+    listOf(R.string.wd_mon, R.string.wd_tue, R.string.wd_wed, R.string.wd_thu, R.string.wd_fri, R.string.wd_sat, R.string.wd_sun)
+        .map { ctx.getString(it) }
 
 /** Máximo de tomas (franjas) por medicamento. */
 const val MAX_SLOTS = 8
@@ -209,17 +227,19 @@ data class Medication(
             .format(DateTimeFormatter.ofPattern("dd/MM HH:mm"))
 
     /** Texto corto de la pauta, p.ej. "L, X, V · 08:00–10:00, 21:00–23:00". */
-    fun describe(): String {
+    fun describe(ctx: Context): String {
         val h = slots.joinToString(", ") { it.label }
         return when (mode) {
-            Mode.DAILY -> "Cada día · $h"
+            Mode.DAILY -> ctx.getString(R.string.sched_daily, h)
             Mode.WEEKDAYS ->
-                if (weekdays == 0b1111111) "Cada día · $h"
-                else WEEKDAY_LETTERS.filterIndexed { i, _ -> weekdays and (1 shl i) != 0 }.joinToString(", ") + " · $h"
-            Mode.INTERVAL -> (if (intervalDays == 2) "Días alternos" else "Cada $intervalDays días") + " · $h"
-            Mode.DATES -> "Según calendario (${dates.size} ${if (dates.size == 1) "día" else "días"}) · $h"
-            Mode.ON_DEMAND -> "A demanda · sin alarma"
-        } + if (!usesAlarm && mode != Mode.ON_DEMAND) " · solo aviso" else ""
+                if (weekdays == 0b1111111) ctx.getString(R.string.sched_daily, h)
+                else weekdayLetters(ctx).filterIndexed { i, _ -> weekdays and (1 shl i) != 0 }.joinToString(", ") + " · $h"
+            Mode.INTERVAL -> if (intervalDays == 2) ctx.getString(R.string.sched_alternate, h)
+                else ctx.getString(R.string.sched_every_n, intervalDays, h)
+            Mode.DATES -> if (dates.size == 1) ctx.getString(R.string.sched_dates_one, h)
+                else ctx.getString(R.string.sched_dates, dates.size, h)
+            Mode.ON_DEMAND -> ctx.getString(R.string.sched_on_demand)
+        } + if (!usesAlarm && mode != Mode.ON_DEMAND) ctx.getString(R.string.sched_notify_only) else ""
     }
 
     fun toJson(): JSONObject = JSONObject()
@@ -301,12 +321,12 @@ data class Medication(
 
 fun fmt(min: Int): String = "%02d:%02d".format(min / 60, min % 60)
 
-fun fmtDay(d: LocalDate): String {
+fun fmtDay(ctx: Context, d: LocalDate): String {
     val today = LocalDate.now()
     return when (d) {
-        today -> "hoy"
-        today.plusDays(1) -> "mañana"
-        else -> d.format(DateTimeFormatter.ofPattern("EEE d MMM", ES))
+        today -> ctx.getString(R.string.today)
+        today.plusDays(1) -> ctx.getString(R.string.tomorrow)
+        else -> d.format(DateTimeFormatter.ofPattern(ctx.getString(R.string.day_pattern), Lang.locale(ctx)))
     }
 }
 
@@ -358,8 +378,9 @@ object MedRepo {
         }
     }
 
-    private fun refreshHistory(ctx: Context) {
-        _history.value = Store.events(ctx, yearAgo()).map { it.display() }
+    fun refreshHistory(ctx: Context) {
+        val c = Lang.wrap(ctx)
+        _history.value = Store.events(ctx, yearAgo()).map { it.display(c) }
     }
 
     /**
@@ -481,13 +502,14 @@ object MedRepo {
 object AlarmSound {
     private const val KEY_URI = "sound_uri"
     private const val KEY_NAME = "sound_name"
-    const val DEFAULT_NAME = "Pitido estridente (por defecto)"
+
 
     fun uri(ctx: Context): Uri? =
         MedRepo.prefs(ctx).getString(KEY_URI, null)?.takeIf { it.isNotBlank() }?.let(Uri::parse)
 
     fun name(ctx: Context): String =
-        if (uri(ctx) == null) DEFAULT_NAME else MedRepo.prefs(ctx).getString(KEY_NAME, null) ?: "Sonido personalizado"
+        if (uri(ctx) == null) ctx.getString(R.string.sound_default)
+        else MedRepo.prefs(ctx).getString(KEY_NAME, null)?.takeIf { it.isNotBlank() } ?: ctx.getString(R.string.sound_custom)
 
     fun set(ctx: Context, uri: Uri?, name: String?) {
         MedRepo.prefs(ctx).edit()
@@ -517,10 +539,12 @@ object AlarmSettings {
 
     fun describe(ctx: Context): String {
         val max = maxMinutes(ctx)
-        if (max == 0) return "Suena hasta que escanees la pegatina o canceles la toma"
+        if (max == 0) return ctx.getString(R.string.alarm_desc_nolimit)
         val every = repeatEvery(ctx); val times = repeatTimes(ctx)
-        val rep = if (every == 0 || times == 0) "y no se repite"
-        else "y vuelve a sonar cada $every min ($times ${if (times == 1) "vez" else "veces"} más)"
-        return "Suena $max min $rep"
+        return when {
+            every == 0 || times == 0 -> ctx.getString(R.string.alarm_desc_norepeat, max)
+            times == 1 -> ctx.getString(R.string.alarm_desc_repeat_one, max, every)
+            else -> ctx.getString(R.string.alarm_desc_repeat, max, every, times)
+        }
     }
 }

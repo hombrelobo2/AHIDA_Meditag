@@ -44,7 +44,17 @@ data class ExportOptions(val days: Int, val kinds: Set<Kind>)
 
 /** Exportación a Excel pensada para entregar al médico: una hoja por tipo. */
 object Export {
-    val PERIODS = listOf(30 to "30 días", 90 to "3 meses", 365 to "12 meses", 0 to "Todo")
+    val PERIODS = listOf(30 to R.string.period_30d, 90 to R.string.period_3m, 365 to R.string.period_12m, 0 to R.string.period_all)
+
+    /** Nombre del grupo de cada tipo en los informes ("Medicación", "Hábitos"…). */
+    fun groupName(ctx: Context, k: Kind): String = ctx.getString(
+        when (k) {
+            Kind.MEDICATION -> R.string.grp_medication
+            Kind.SUPPLEMENT -> R.string.grp_supplements
+            Kind.MEASUREMENT -> R.string.grp_measurements
+            Kind.HABIT -> R.string.grp_habits
+        }
+    )
 
     fun fileName() = "meditag-seguimiento-${LocalDate.now()}.xlsx"
 
@@ -62,20 +72,24 @@ object Export {
     fun since(o: ExportOptions): Long = if (o.days <= 0) 0L
         else LocalDate.now().minusDays(o.days.toLong()).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
 
-    fun write(ctx: Context, uri: Uri, o: ExportOptions): String {
+    fun write(base: Context, uri: Uri, o: ExportOptions): String {
+        val ctx = Lang.wrap(base)
+        fun s(id: Int) = ctx.getString(id)
         val since = since(o)
+        val D = s(R.string.col_date); val T = s(R.string.col_time); val NOTE = s(R.string.col_note); val ITEM = s(R.string.col_item)
+        val logHeader = listOf(D, T, s(R.string.col_event), s(R.string.col_name), s(R.string.col_slot), s(R.string.col_detail))
         val sheets = mutableListOf<Xlsx.Sheet>()
         var total = 0
 
         // Tomas y eventos de medicación, complementos y hábitos (de más antiguo a más reciente)
         val events = Store.events(ctx, since).reversed()
-        listOf(Kind.MEDICATION to "Medicación", Kind.SUPPLEMENT to "Complementos", Kind.HABIT to "Hábitos").forEach { (k, title) ->
+        listOf(Kind.MEDICATION, Kind.SUPPLEMENT, Kind.HABIT).forEach { k ->
             if (k !in o.kinds) return@forEach
             val rows = events.filter { it.kind == k }.map { e ->
-                dt(e.ts) + listOf(Xlsx.Text(e.event), txt(e.itemName), txt(e.slot), txt(e.detail))
+                dt(e.ts) + listOf(Xlsx.Text(eventLabel(ctx, e.event)), txt(e.itemName), txt(e.slot), txt(detailLabel(ctx, e.detail)))
             }
             if (rows.isNotEmpty()) {
-                sheets += Xlsx.Sheet(title, listOf("Fecha", "Hora", "Evento", "Nombre", "Toma", "Detalle"), listOf(12, 7, 30, 26, 13, 40), rows)
+                sheets += Xlsx.Sheet(groupName(ctx, k), logHeader, listOf(12, 7, 30, 26, 13, 40), rows)
                 total += rows.size
             }
         }
@@ -87,45 +101,45 @@ object Export {
                 if (rows.isNotEmpty()) { sheets += Xlsx.Sheet(title, header, widths, rows); total += rows.size }
             }
             add(
-                "Tensión", listOf("Fecha", "Hora", "Sistólica (mmHg)", "Diastólica (mmHg)", "Pulso (lpm)", "Nota", "Elemento"),
+                s(R.string.sh_bp), listOf(D, T, s(R.string.col_sys), s(R.string.col_dia), s(R.string.col_pulse), NOTE, ITEM),
                 listOf(12, 7, 16, 17, 12, 30, 20),
                 rs.filter { it.sys != null || it.dia != null }.map {
                     dt(it.ts) + listOf(num(it.sys), num(it.dia), num(it.pulse), txt(it.note), txt(it.itemName))
                 }
             )
             add(
-                "Saturación", listOf("Fecha", "Hora", "SatO₂ (%)", "Pulso (lpm)", "Nota", "Elemento"),
+                s(R.string.sh_spo2), listOf(D, T, s(R.string.col_spo2), s(R.string.col_pulse), NOTE, ITEM),
                 listOf(12, 7, 11, 12, 30, 20),
                 rs.filter { it.spo2 != null }.map {
                     dt(it.ts) + listOf(num(it.spo2), num(it.pulse), txt(it.note), txt(it.itemName))
                 }
             )
             add(
-                "Glucemia", listOf("Fecha", "Hora", "Glucosa (mg/dL)", "Momento", "Nota", "Elemento"),
+                s(R.string.sh_glucose), listOf(D, T, s(R.string.col_glucose), s(R.string.col_moment), NOTE, ITEM),
                 listOf(12, 7, 15, 18, 30, 20),
                 rs.filter { it.glucose != null }.map {
-                    dt(it.ts) + listOf(num(it.glucose), txt(it.glucoseCtx), txt(it.note), txt(it.itemName))
+                    dt(it.ts) + listOf(num(it.glucose), txt(it.glucoseCtx?.let { c -> glucoseCtxLabel(ctx, c) }), txt(it.note), txt(it.itemName))
                 }
             )
             add(
-                "Peso", listOf("Fecha", "Hora", "Peso (kg)", "Nota", "Elemento"), listOf(12, 7, 11, 30, 20),
+                s(R.string.sh_weight), listOf(D, T, s(R.string.col_weight), NOTE, ITEM), listOf(12, 7, 11, 30, 20),
                 rs.filter { it.weight != null }.map { dt(it.ts) + listOf(num(it.weight), txt(it.note), txt(it.itemName)) }
             )
             add(
-                "Temperatura", listOf("Fecha", "Hora", "Temperatura (°C)", "Nota", "Elemento"), listOf(12, 7, 16, 30, 20),
+                s(R.string.sh_temp), listOf(D, T, s(R.string.col_temp), NOTE, ITEM), listOf(12, 7, 16, 30, 20),
                 rs.filter { it.temp != null }.map { dt(it.ts) + listOf(num(it.temp), txt(it.note), txt(it.itemName)) }
             )
             // Cumplimiento de las mediciones (no realizadas, canceladas…)
             val ev = events.filter { it.kind == Kind.MEASUREMENT && it.event != "Medición registrada" }
-                .map { e -> dt(e.ts) + listOf(Xlsx.Text(e.event), txt(e.itemName), txt(e.slot), txt(e.detail)) }
-            add("Mediciones (registro)", listOf("Fecha", "Hora", "Evento", "Nombre", "Toma", "Detalle"), listOf(12, 7, 30, 20, 13, 40), ev)
+                .map { e -> dt(e.ts) + listOf(Xlsx.Text(eventLabel(ctx, e.event)), txt(e.itemName), txt(e.slot), txt(detailLabel(ctx, e.detail))) }
+            add(s(R.string.sh_measure_log), logHeader, listOf(12, 7, 30, 20, 13, 40), ev)
         }
 
         if (sheets.isEmpty()) {
-            sheets += Xlsx.Sheet("Sin datos", listOf("No hay datos en el periodo elegido"), listOf(40), emptyList())
+            sheets += Xlsx.Sheet(s(R.string.sh_empty), listOf(s(R.string.no_data)), listOf(40), emptyList())
         }
         ctx.contentResolver.openOutputStream(uri, "wt")!!.use { Xlsx.write(it, sheets) }
-        return if (total == 0) "No hay datos en el periodo elegido" else "Exportados $total registros en ${sheets.size} hojas"
+        return if (total == 0) s(R.string.no_data) else ctx.getString(R.string.exported_rows, total, sheets.size)
     }
 }
 
@@ -143,15 +157,16 @@ fun ReportsScreen(
 ) {
     var days by remember { mutableStateOf(90) }
     var kinds by remember { mutableStateOf(Kind.entries.toSet()) }
+    val ctx = androidx.compose.ui.platform.LocalContext.current
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().systemBarsPadding()) {
                 Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "📊 Informes", style = MaterialTheme.typography.titleLarge,
+                        ctx.getString(R.string.reports_title), style = MaterialTheme.typography.titleLarge,
                         modifier = Modifier.weight(1f).padding(start = 8.dp)
                     )
-                    TextButton(onClick = onDismiss) { Text("Cerrar") }
+                    TextButton(onClick = onDismiss) { Text(ctx.getString(R.string.close)) }
                 }
                 HorizontalDivider()
                 LazyColumn(
@@ -160,34 +175,27 @@ fun ReportsScreen(
                 ) {
                     item {
                         Text(
-                            "Crea un informe con tus tomas y mediciones para llevárselo o enviárselo a tu médico.",
+                            ctx.getString(R.string.reports_intro),
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
                     item {
-                        Text("Periodo", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                        Text(ctx.getString(R.string.period), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             Export.PERIODS.forEach { (d, label) ->
-                                FilterChip(selected = days == d, onClick = { days = d }, label = { Text(label) })
+                                FilterChip(selected = days == d, onClick = { days = d }, label = { Text(ctx.getString(label)) })
                             }
                         }
                     }
                     item {
-                        Text("Qué incluir", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                        Text(ctx.getString(R.string.include), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             Kind.entries.forEach { k ->
                                 FilterChip(
                                     selected = k in kinds,
                                     onClick = { kinds = if (k in kinds) kinds - k else kinds + k },
                                     label = {
-                                        Text(
-                                            "${k.icon} " + when (k) {
-                                                Kind.MEDICATION -> "Medicación"
-                                                Kind.SUPPLEMENT -> "Complementos"
-                                                Kind.MEASUREMENT -> "Mediciones"
-                                                Kind.HABIT -> "Hábitos"
-                                            }
-                                        )
+                                        Text("${k.icon} " + Export.groupName(ctx, k))
                                     }
                                 )
                             }
@@ -196,12 +204,12 @@ fun ReportsScreen(
                     item {
                         Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                             ExportCard(
-                                icon = "📗", title = "Excel", subtitle = "Todos los datos, una hoja para cada cosa",
+                                icon = "📗", title = "Excel", subtitle = ctx.getString(R.string.excel_sub),
                                 color = Color(0xFF1E7B45), enabled = kinds.isNotEmpty(),
                                 modifier = Modifier.weight(1f),
                             ) { onExcel(ExportOptions(days, kinds)) }
                             ExportCard(
-                                icon = "📕", title = "PDF", subtitle = "Informe con resumen, gráficas y tablas",
+                                icon = "📕", title = "PDF", subtitle = ctx.getString(R.string.pdf_sub),
                                 color = Color(0xFFB3261E), enabled = kinds.isNotEmpty(),
                                 modifier = Modifier.weight(1f),
                             ) { onPdf(ExportOptions(days, kinds)) }
@@ -210,15 +218,15 @@ fun ReportsScreen(
                     item {
                         HorizontalDivider(Modifier.padding(top = 8.dp))
                         Text(
-                            "Historial (${history.size})", style = MaterialTheme.typography.titleMedium,
+                            ctx.getString(R.string.history_n, history.size), style = MaterialTheme.typography.titleMedium,
                             modifier = Modifier.padding(top = 10.dp)
                         )
                         Text(
-                            "Se guarda el último año; las mediciones se guardan siempre.",
+                            ctx.getString(R.string.history_kept),
                             style = MaterialTheme.typography.bodySmall
                         )
                     }
-                    if (history.isEmpty()) item { Text("Todavía no hay nada registrado.") }
+                    if (history.isEmpty()) item { Text(ctx.getString(R.string.history_empty)) }
                     items(history) { Text(it, style = MaterialTheme.typography.bodyMedium) }
                 }
             }

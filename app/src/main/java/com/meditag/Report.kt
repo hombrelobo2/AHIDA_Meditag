@@ -46,37 +46,32 @@ object Report {
         else -> Cls.OTHER
     }
 
-    fun write(ctx: Context, uri: Uri, o: ExportOptions): String {
+    fun write(base: Context, uri: Uri, o: ExportOptions): String {
+        val ctx = Lang.wrap(base)
+        fun s(id: Int) = ctx.getString(id)
+        val FECHA = s(R.string.col_date); val HORA = s(R.string.col_time); val NOTA = s(R.string.col_note)
         val since = Export.since(o)
         val events = Store.events(ctx, since).reversed()
         val readings = if (Kind.MEASUREMENT in o.kinds) Store.readings(ctx, since).reversed() else emptyList()
         val doc = PdfDocument()
-        val w = PdfWriter(doc)
+        val w = PdfWriter(doc, s(R.string.pdf_footer)) { ctx.getString(R.string.pdf_page, it) }
         w.newPage()
 
         // ---------------------------------------------------------------- portada
-        w.text("Informe de seguimiento", w.title)
+        w.text(s(R.string.pdf_title), w.title)
         w.gap(2f)
-        w.text("Generado con MediTag el ${LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy 'a las' HH:mm"))}", w.small)
-        val periodo = if (o.days <= 0) "Todo el historial disponible"
-        else "Del ${LocalDate.now().minusDays(o.days.toLong()).format(D)} al ${LocalDate.now().format(D)}"
+        val now = LocalDateTime.now()
+        w.text(ctx.getString(R.string.pdf_generated, now.format(D), now.format(T)), w.small)
+        val periodo = if (o.days <= 0) s(R.string.pdf_period_all)
+        else ctx.getString(R.string.pdf_period_range, LocalDate.now().minusDays(o.days.toLong()).format(D), LocalDate.now().format(D))
         w.gap(6f)
-        w.text("Periodo: $periodo", w.bold)
+        w.text(ctx.getString(R.string.pdf_period, periodo), w.bold)
         w.text(
-            "Incluye: " + Kind.entries.filter { it in o.kinds }.joinToString {
-                when (it) {
-                    Kind.MEDICATION -> "medicación"; Kind.SUPPLEMENT -> "complementos"
-                    Kind.MEASUREMENT -> "mediciones"; Kind.HABIT -> "hábitos"
-                }
-            },
+            ctx.getString(R.string.pdf_includes, Kind.entries.filter { it in o.kinds }.joinToString { Export.groupName(ctx, it).lowercase() }),
             w.body
         )
         w.gap(6f)
-        w.note(
-            "Datos introducidos por el propio paciente con la app MediTag. Las tomas se registran al acercar " +
-                "el móvil a una pegatina NFC del envase; las mediciones las teclea el paciente a partir de su aparato. " +
-                "La app no interpreta los valores."
-        )
+        w.note(s(R.string.pdf_disclaimer))
 
         var anything = false
 
@@ -87,40 +82,36 @@ object Report {
             .filterValues { c -> c.keys.any { it != Cls.OTHER } }
         if (groups.isNotEmpty()) {
             anything = true
-            w.h2("Cumplimiento")
+            w.h2(s(R.string.pdf_compliance))
             val rows = groups.entries.sortedWith(compareBy({ it.key.first.ordinal }, { it.key.second })).map { (key, c) ->
                 val done = (c[Cls.DONE] ?: 0) + (c[Cls.LATE] ?: 0)
                 val missed = c[Cls.MISSED] ?: 0
                 val pct = if (done + missed > 0) "${(done * 100.0 / (done + missed)).roundToInt()} %" else "—"
                 listOf(
-                    "${key.first.label}: ${key.second}",
+                    "${s(key.first.label)}: ${key.second}",
                     (done + (c[Cls.ON_DEMAND] ?: 0)).toString(),
                     (c[Cls.LATE] ?: 0).toString(),
                     (c[Cls.CANCELLED] ?: 0).toString(),
                     missed.toString(),
-                    if ((c[Cls.ON_DEMAND] ?: 0) > 0 && done == 0) "a demanda" else pct,
+                    if ((c[Cls.ON_DEMAND] ?: 0) > 0 && done == 0) s(R.string.pdf_on_demand) else pct,
                 )
             }
             w.table(
-                listOf("Elemento", "Hechas", "Con retraso", "Canceladas", "No realizadas", "Cumplimiento"),
+                listOf(s(R.string.col_item), s(R.string.pdf_col_done), s(R.string.pdf_col_late), s(R.string.pdf_col_cancelled), s(R.string.pdf_col_missed), s(R.string.pdf_compliance)),
                 listOf(0.34f, 0.11f, 0.13f, 0.13f, 0.14f, 0.15f), rows,
                 rightFrom = 1
             )
-            w.text(
-                "Cumplimiento = hechas (incluidas con retraso) ÷ (hechas + no realizadas). " +
-                    "Las canceladas por el paciente no cuentan como incumplimiento.",
-                w.small
-            )
+            w.text(s(R.string.pdf_compliance_note), w.small)
 
             val incid = tracked.filter { classify(it).let { c -> c == Cls.MISSED || c == Cls.CANCELLED || c == Cls.LATE } }
             if (incid.isNotEmpty()) {
-                w.h3("Incidencias (no realizadas, canceladas o con retraso)")
+                w.h3(s(R.string.pdf_incidents))
                 w.table(
-                    listOf("Fecha", "Hora", "Elemento", "Toma", "Incidencia"),
+                    listOf(FECHA, HORA, s(R.string.col_item), s(R.string.col_slot), s(R.string.pdf_col_incident)),
                     listOf(0.15f, 0.09f, 0.32f, 0.16f, 0.28f),
                     incid.map {
                         val t = ldt(it.ts)
-                        listOf(t.format(D), t.format(T), it.itemName, it.slot, it.event)
+                        listOf(t.format(D), t.format(T), it.itemName, it.slot, eventLabel(ctx, it.event))
                     }
                 )
             }
@@ -142,100 +133,103 @@ object Report {
         }
 
         fun stats(v: List<Double>, fmt: (Double) -> String) =
-            "media ${fmt(v.average())}, mínimo ${fmt(v.min())}, máximo ${fmt(v.max())}"
+            ctx.getString(R.string.pdf_stats, fmt(v.average()), fmt(v.min()), fmt(v.max()))
         fun i0(d: Double) = d.roundToInt().toString()
         fun pts(rs: List<Reading>, f: (Reading) -> Number?) = rs.mapNotNull { r -> f(r)?.let { r.ts to it.toDouble() } }
 
         val bp = readings.filter { it.sys != null && it.dia != null }
         section(
-            "Tensión arterial", { it.sys != null && it.dia != null },
+            s(R.string.bp_title), { it.sys != null && it.dia != null },
             { rs ->
                 listOfNotNull(
-                    "${rs.size} mediciones · media ${i0(rs.mapNotNull { it.sys?.toDouble() }.average())}/" +
-                        "${i0(rs.mapNotNull { it.dia?.toDouble() }.average())} mmHg",
-                    "Sistólica: ${stats(rs.mapNotNull { it.sys?.toDouble() }, ::i0)} mmHg",
-                    "Diastólica: ${stats(rs.mapNotNull { it.dia?.toDouble() }, ::i0)} mmHg",
-                    rs.mapNotNull { it.pulse?.toDouble() }.takeIf { it.isNotEmpty() }?.let { "Pulso: ${stats(it, ::i0)} lpm" },
+                    ctx.getString(R.string.pdf_bp_summary, rs.size, i0(rs.mapNotNull { it.sys?.toDouble() }.average()),
+                        i0(rs.mapNotNull { it.dia?.toDouble() }.average())),
+                    ctx.getString(R.string.pdf_line, s(R.string.pdf_sys), stats(rs.mapNotNull { it.sys?.toDouble() }, ::i0), "mmHg"),
+                    ctx.getString(R.string.pdf_line, s(R.string.pdf_dia), stats(rs.mapNotNull { it.dia?.toDouble() }, ::i0), "mmHg"),
+                    rs.mapNotNull { it.pulse?.toDouble() }.takeIf { it.isNotEmpty() }?.let {
+                        ctx.getString(R.string.pdf_line, s(R.string.pdf_pulse), stats(it, ::i0), s(R.string.unit_bpm_short))
+                    },
                 )
             },
             listOf(
-                Series("Sistólica", RED, pts(bp) { it.sys }),
-                Series("Diastólica", BLUE, pts(bp) { it.dia }),
-                Series("Pulso", ORANGE, pts(bp) { it.pulse }),
+                Series(s(R.string.pdf_sys), RED, pts(bp) { it.sys }),
+                Series(s(R.string.pdf_dia), BLUE, pts(bp) { it.dia }),
+                Series(s(R.string.pdf_pulse), ORANGE, pts(bp) { it.pulse }),
             ),
-            "mmHg / lpm",
-            listOf("Fecha", "Hora", "Sistólica", "Diastólica", "Pulso", "Nota"),
+            "mmHg / " + s(R.string.unit_bpm_short),
+            listOf(FECHA, HORA, s(R.string.pdf_sys), s(R.string.pdf_dia), s(R.string.pdf_pulse), NOTA),
             listOf(0.15f, 0.09f, 0.12f, 0.12f, 0.1f, 0.42f),
         ) { r -> val t = r.time; listOf(t.format(D), t.format(T), "${r.sys}", "${r.dia}", r.pulse?.toString() ?: "", r.note) }
 
         val sp = readings.filter { it.spo2 != null }
         section(
-            "Saturación de oxígeno", { it.spo2 != null },
-            { rs -> listOf("${rs.size} mediciones · SatO₂: ${stats(rs.mapNotNull { it.spo2?.toDouble() }, ::i0)} %") },
+            s(R.string.measure_spo2), { it.spo2 != null },
+            { rs -> listOf(ctx.getString(R.string.pdf_spo2_summary, rs.size, stats(rs.mapNotNull { it.spo2?.toDouble() }, ::i0))) },
             listOf(Series("SatO₂", TEAL, pts(sp) { it.spo2 })),
             "%",
-            listOf("Fecha", "Hora", "SatO₂ (%)", "Pulso", "Nota"),
+            listOf(FECHA, HORA, s(R.string.col_spo2), s(R.string.pdf_pulse), NOTA),
             listOf(0.15f, 0.09f, 0.13f, 0.1f, 0.53f),
         ) { r -> val t = r.time; listOf(t.format(D), t.format(T), "${r.spo2}", r.pulse?.toString() ?: "", r.note) }
 
         val gl = readings.filter { it.glucose != null }
         section(
-            "Glucemia", { it.glucose != null },
+            s(R.string.measure_glucose), { it.glucose != null },
             { rs ->
-                listOf("${rs.size} mediciones · ${stats(rs.mapNotNull { it.glucose?.toDouble() }, ::i0)} mg/dL") +
-                    rs.groupBy { it.glucoseCtx ?: "Sin indicar" }.map { (c, l) ->
-                        "$c: ${l.size} · media ${i0(l.mapNotNull { it.glucose?.toDouble() }.average())} mg/dL"
+                listOf(ctx.getString(R.string.pdf_n_readings, rs.size, stats(rs.mapNotNull { it.glucose?.toDouble() }, ::i0), "mg/dL")) +
+                    rs.groupBy { it.glucoseCtx }.map { (c, l) ->
+                        ctx.getString(R.string.pdf_gl_ctx, c?.let { glucoseCtxLabel(ctx, it) } ?: s(R.string.pdf_not_stated), l.size,
+                            i0(l.mapNotNull { it.glucose?.toDouble() }.average()))
                     }
             },
-            listOf(Series("Glucosa", BLUE, pts(gl) { it.glucose })),
+            listOf(Series(s(R.string.glucose_field), BLUE, pts(gl) { it.glucose })),
             "mg/dL",
-            listOf("Fecha", "Hora", "mg/dL", "Momento", "Nota"),
+            listOf(FECHA, HORA, "mg/dL", s(R.string.col_moment), NOTA),
             listOf(0.15f, 0.09f, 0.1f, 0.22f, 0.44f),
-        ) { r -> val t = r.time; listOf(t.format(D), t.format(T), "${r.glucose}", r.glucoseCtx ?: "", r.note) }
+        ) { r -> val t = r.time; listOf(t.format(D), t.format(T), "${r.glucose}", r.glucoseCtx?.let { glucoseCtxLabel(ctx, it) } ?: "", r.note) }
 
         val wt = readings.filter { it.weight != null }
         section(
-            "Peso", { it.weight != null },
+            s(R.string.measure_weight), { it.weight != null },
             { rs ->
                 val first = rs.first().weight!!; val last = rs.last().weight!!
                 val diff = last - first
                 listOf(
-                    "${rs.size} mediciones · primera ${dec(first)} kg, última ${dec(last)} kg " +
-                        "(${if (diff >= 0) "+" else "−"}${dec(kotlin.math.abs(diff))} kg)"
+                    ctx.getString(R.string.pdf_weight_summary, rs.size, dec(first), dec(last),
+                        (if (diff >= 0) "+" else "−") + dec(kotlin.math.abs(diff)))
                 )
             },
-            listOf(Series("Peso", TEAL, pts(wt) { it.weight })),
+            listOf(Series(s(R.string.measure_weight), TEAL, pts(wt) { it.weight })),
             "kg",
-            listOf("Fecha", "Hora", "Peso (kg)", "Nota"),
+            listOf(FECHA, HORA, s(R.string.col_weight), NOTA),
             listOf(0.15f, 0.09f, 0.13f, 0.63f),
         ) { r -> val t = r.time; listOf(t.format(D), t.format(T), dec(r.weight!!), r.note) }
 
         val tp = readings.filter { it.temp != null }
         section(
-            "Temperatura", { it.temp != null },
-            { rs -> listOf("${rs.size} mediciones · ${stats(rs.mapNotNull { it.temp }, ::dec)} °C") },
-            listOf(Series("Temperatura", RED, pts(tp) { it.temp })),
+            s(R.string.measure_temp), { it.temp != null },
+            { rs -> listOf(ctx.getString(R.string.pdf_n_readings, rs.size, stats(rs.mapNotNull { it.temp }, ::dec), "°C")) },
+            listOf(Series(s(R.string.measure_temp), RED, pts(tp) { it.temp })),
             "°C",
-            listOf("Fecha", "Hora", "°C", "Nota"),
+            listOf(FECHA, HORA, "°C", NOTA),
             listOf(0.15f, 0.09f, 0.1f, 0.66f),
         ) { r -> val t = r.time; listOf(t.format(D), t.format(T), dec(r.temp!!), r.note) }
 
         if (!anything) {
             w.gap(10f)
-            w.text("No hay datos en el periodo elegido.", w.bold)
+            w.text(s(R.string.pdf_no_data), w.bold)
         }
 
         w.finish()
         ctx.contentResolver.openOutputStream(uri, "wt")!!.use { doc.writeTo(it) }
         doc.close()
-        return if (anything) "Informe PDF creado (${w.pages} ${if (w.pages == 1) "página" else "páginas"})"
-        else "Informe creado, pero no hay datos en el periodo elegido"
+        return if (!anything) s(R.string.pdf_created_empty)
+        else if (w.pages == 1) s(R.string.pdf_created_one) else ctx.getString(R.string.pdf_created, w.pages)
     }
 
     class Series(val name: String, val color: Int, val points: List<Pair<Long, Double>>)
 
     /** Escritura secuencial en páginas A4 con salto automático. */
-    private class PdfWriter(private val doc: PdfDocument) {
+    private class PdfWriter(private val doc: PdfDocument, private val footer: String, private val pageLabel: (Int) -> String) {
         val PW = 595f; val PH = 842f; val M = 42f
         val contentW = PW - 2 * M
         var pages = 0
@@ -265,8 +259,8 @@ object Report {
             page = p; c = p.canvas
             // pie de página
             c.drawLine(M, PH - 30f, PW - M, PH - 30f, line)
-            c.drawText("MediTag · Informe de seguimiento", M, PH - 18f, small)
-            val pn = "Página $pages"
+            c.drawText(footer, M, PH - 18f, small)
+            val pn = pageLabel(pages)
             c.drawText(pn, PW - M - small.measureText(pn), PH - 18f, small)
             y = M
         }

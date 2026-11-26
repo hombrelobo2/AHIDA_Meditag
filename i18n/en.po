@@ -1,0 +1,2697 @@
+# Traducción de «MediTag» — English
+# Copyright (C) MediTag — Licencia GPL-3.0
+#
+# Para el traductor: rellena cada msgstr con la traducción del msgid.
+# - msgctxt es solo un identificador interno: no lo cambies.
+# - Mantén igual los marcadores %1$d, %1$s, %2$d… (se sustituyen por números o textos).
+# - Los emojis (💊, 🩺, 📌, ✔…) pueden quedarse igual.
+# - Si dejas un msgstr vacío, la app mostrará ese texto en castellano.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MediTag\n"
+"POT-Creation-Date: 2026-11-26 17:37\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Tipo de elemento
+#: app/src/main/res/values/strings.xml:kind_medication
+msgctxt "kind_medication"
+msgid "Medicamento"
+msgstr "Medication"
+
+#. Tipo de elemento: complemento alimenticio (vitaminas, magnesio…)
+#: app/src/main/res/values/strings.xml:kind_supplement
+msgctxt "kind_supplement"
+msgid "Complemento"
+msgstr "Supplement"
+
+#. Tipo de elemento: medición de salud (tensión, glucemia, peso…)
+#: app/src/main/res/values/strings.xml:kind_measurement
+msgctxt "kind_measurement"
+msgid "Medición"
+msgstr "Measurement"
+
+#. Tipo de elemento: hábito (p. ej. lavarse los dientes)
+#: app/src/main/res/values/strings.xml:kind_habit
+msgctxt "kind_habit"
+msgid "Hábito"
+msgstr "Habit"
+
+#. Título grande de la pantalla de alarma (en mayúsculas)
+#: app/src/main/res/values/strings.xml:alarm_title_medication
+msgctxt "alarm_title_medication"
+msgid "¡TOMA TU MEDICACIÓN!"
+msgstr "TAKE YOUR MEDICATION!"
+
+#. Título grande de la pantalla de alarma (en mayúsculas)
+#: app/src/main/res/values/strings.xml:alarm_title_supplement
+msgctxt "alarm_title_supplement"
+msgid "¡TOMA TU COMPLEMENTO!"
+msgstr "TAKE YOUR SUPPLEMENT!"
+
+#. Título grande de la pantalla de alarma (en mayúsculas)
+#: app/src/main/res/values/strings.xml:alarm_title_measurement
+msgctxt "alarm_title_measurement"
+msgid "¡HORA DE MEDIRTE!"
+msgstr "TIME TO MEASURE!"
+
+#. Título grande de la pantalla de alarma (en mayúsculas)
+#: app/src/main/res/values/strings.xml:alarm_title_habit
+msgctxt "alarm_title_habit"
+msgid "¡NO LO OLVIDES!"
+msgstr "DON'T FORGET!"
+
+#. Título de la pantalla de toma no realizada
+#: app/src/main/res/values/strings.xml:missed_title_medication
+msgctxt "missed_title_medication"
+msgid "No te has tomado la medicación"
+msgstr "You haven't taken your medication"
+
+#. Título de la pantalla de toma no realizada
+#: app/src/main/res/values/strings.xml:missed_title_supplement
+msgctxt "missed_title_supplement"
+msgid "No te has tomado el complemento"
+msgstr "You haven't taken your supplement"
+
+#. Título de la pantalla de toma no realizada
+#: app/src/main/res/values/strings.xml:missed_title_measurement
+msgctxt "missed_title_measurement"
+msgid "No has hecho la medición"
+msgstr "You haven't taken the measurement"
+
+#. Título de la pantalla de toma no realizada
+#: app/src/main/res/values/strings.xml:missed_title_habit
+msgctxt "missed_title_habit"
+msgid "Tienes algo pendiente"
+msgstr "You have something pending"
+
+#. Estado en la tarjeta: «✔ Tomada hoy a las 08:42»
+#: app/src/main/res/values/strings.xml:done_state_medication
+msgctxt "done_state_medication"
+msgid "Tomada"
+msgstr "Taken"
+
+#. Estado en la tarjeta: «✔ Tomado hoy a las 08:42»
+#: app/src/main/res/values/strings.xml:done_state_supplement
+msgctxt "done_state_supplement"
+msgid "Tomado"
+msgstr "Taken"
+
+#. Estado en la tarjeta: «✔ Medido hoy a las 08:42»
+#: app/src/main/res/values/strings.xml:done_state_measurement
+msgctxt "done_state_measurement"
+msgid "Medido"
+msgstr "Measured"
+
+#. Estado en la tarjeta: «✔ Hecho hoy a las 08:42»
+#: app/src/main/res/values/strings.xml:done_state_habit
+msgctxt "done_state_habit"
+msgid "Hecho"
+msgstr "Done"
+
+#. Título de la notificación al empezar la franja. %1$s = nombre
+#: app/src/main/res/values/strings.xml:reminder_take
+msgctxt "reminder_take"
+msgid "Hora de tomar %1$s"
+msgstr "Time to take %1$s"
+
+#. Título de la notificación al empezar la franja. %1$s = nombre
+#: app/src/main/res/values/strings.xml:reminder_measure
+msgctxt "reminder_measure"
+msgid "Hora de medir: %1$s"
+msgstr "Time to measure: %1$s"
+
+#. Título de la notificación al empezar la franja. %1$s = nombre
+#: app/src/main/res/values/strings.xml:reminder_habit
+msgctxt "reminder_habit"
+msgid "Hora de: %1$s"
+msgstr "Time for: %1$s"
+
+#. Tipo de medida que se puede elegir
+#: app/src/main/res/values/strings.xml:measure_bp
+msgctxt "measure_bp"
+msgid "Tensión y pulso"
+msgstr "Blood pressure and pulse"
+
+#. Tipo de medida que se puede elegir
+#: app/src/main/res/values/strings.xml:measure_spo2
+msgctxt "measure_spo2"
+msgid "Saturación de oxígeno"
+msgstr "Oxygen saturation"
+
+#. Tipo de medida que se puede elegir
+#: app/src/main/res/values/strings.xml:measure_glucose
+msgctxt "measure_glucose"
+msgid "Glucemia"
+msgstr "Blood glucose"
+
+#. Tipo de medida que se puede elegir
+#: app/src/main/res/values/strings.xml:measure_weight
+msgctxt "measure_weight"
+msgid "Peso"
+msgstr "Weight"
+
+#. Tipo de medida que se puede elegir
+#: app/src/main/res/values/strings.xml:measure_temp
+msgctxt "measure_temp"
+msgid "Temperatura"
+msgstr "Temperature"
+
+#. Momento de la medición de glucemia
+#: app/src/main/res/values/strings.xml:gctx_fasting
+msgctxt "gctx_fasting"
+msgid "En ayunas"
+msgstr "Fasting"
+
+#. Momento de la medición de glucemia
+#: app/src/main/res/values/strings.xml:gctx_before
+msgctxt "gctx_before"
+msgid "Antes de comer"
+msgstr "Before a meal"
+
+#. Momento de la medición de glucemia
+#: app/src/main/res/values/strings.xml:gctx_after
+msgctxt "gctx_after"
+msgid "Después de comer"
+msgstr "After a meal"
+
+#. Momento de la medición de glucemia
+#: app/src/main/res/values/strings.xml:gctx_other
+msgctxt "gctx_other"
+msgid "Otro momento"
+msgstr "Other time"
+
+#. Inicial del día de la semana (lunes…domingo), una o dos letras
+#: app/src/main/res/values/strings.xml:wd_mon
+msgctxt "wd_mon"
+msgid "L"
+msgstr "M"
+
+#: app/src/main/res/values/strings.xml:wd_tue
+msgctxt "wd_tue"
+msgid "M"
+msgstr "T"
+
+#: app/src/main/res/values/strings.xml:wd_wed
+msgctxt "wd_wed"
+msgid "X"
+msgstr "W"
+
+#: app/src/main/res/values/strings.xml:wd_thu
+msgctxt "wd_thu"
+msgid "J"
+msgstr "T"
+
+#: app/src/main/res/values/strings.xml:wd_fri
+msgctxt "wd_fri"
+msgid "V"
+msgstr "F"
+
+#: app/src/main/res/values/strings.xml:wd_sat
+msgctxt "wd_sat"
+msgid "S"
+msgstr "S"
+
+#: app/src/main/res/values/strings.xml:wd_sun
+msgctxt "wd_sun"
+msgid "D"
+msgstr "S"
+
+#. «Próxima: hoy»
+#: app/src/main/res/values/strings.xml:today
+msgctxt "today"
+msgid "hoy"
+msgstr "today"
+
+#. «Próxima: mañana»
+#: app/src/main/res/values/strings.xml:tomorrow
+msgctxt "tomorrow"
+msgid "mañana"
+msgstr "tomorrow"
+
+#. Formato de fecha corta (Java DateTimeFormatter): día de la semana abreviado, día y mes. Solo cambiar si en tu idioma se escribe en otro orden
+#: app/src/main/res/values/strings.xml:day_pattern
+msgctxt "day_pattern"
+msgid "EEE d MMM"
+msgstr "EEE, MMM d"
+
+#. Pauta. %1$s = horas, p. ej. «08:00–10:00, 21:00–23:00»
+#: app/src/main/res/values/strings.xml:sched_daily
+msgctxt "sched_daily"
+msgid "Cada día · %1$s"
+msgstr "Every day · %1$s"
+
+#. Pauta. %1$s = horas
+#: app/src/main/res/values/strings.xml:sched_alternate
+msgctxt "sched_alternate"
+msgid "Días alternos · %1$s"
+msgstr "Every other day · %1$s"
+
+#. Pauta. %1$d = número de días; %2$s = horas
+#: app/src/main/res/values/strings.xml:sched_every_n
+msgctxt "sched_every_n"
+msgid "Cada %1$d días · %2$s"
+msgstr "Every %1$d days · %2$s"
+
+#. Pauta con fechas concretas. %1$s = horas
+#: app/src/main/res/values/strings.xml:sched_dates_one
+msgctxt "sched_dates_one"
+msgid "Según calendario (1 día) · %1$s"
+msgstr "By calendar (1 day) · %1$s"
+
+#. Pauta con fechas concretas. %1$d = número de días; %2$s = horas
+#: app/src/main/res/values/strings.xml:sched_dates
+msgctxt "sched_dates"
+msgid "Según calendario (%1$d días) · %2$s"
+msgstr "By calendar (%1$d days) · %2$s"
+
+#. Pauta «a demanda»
+#: app/src/main/res/values/strings.xml:sched_on_demand
+msgctxt "sched_on_demand"
+msgid "A demanda · sin alarma"
+msgstr "On demand · no alarm"
+
+#. Se añade al final de la pauta cuando el elemento no tiene alarma (empieza con espacio)
+#: app/src/main/res/values/strings.xml:sched_notify_only
+msgctxt "sched_notify_only"
+msgid " · solo aviso"
+msgstr " · notification only"
+
+#. Sonido de alarma por defecto
+#: app/src/main/res/values/strings.xml:sound_default
+msgctxt "sound_default"
+msgid "Pitido estridente (por defecto)"
+msgstr "Shrill beep (default)"
+
+#. Sonido de alarma elegido por el usuario sin nombre
+#: app/src/main/res/values/strings.xml:sound_custom
+msgctxt "sound_custom"
+msgid "Sonido personalizado"
+msgstr "Custom sound"
+
+#. Resumen de la duración de la alarma
+#: app/src/main/res/values/strings.xml:alarm_desc_nolimit
+msgctxt "alarm_desc_nolimit"
+msgid "Suena hasta que escanees la pegatina o canceles la toma"
+msgstr "Rings until you scan the sticker or cancel the dose"
+
+#. Resumen de la duración. %1$d = minutos
+#: app/src/main/res/values/strings.xml:alarm_desc_norepeat
+msgctxt "alarm_desc_norepeat"
+msgid "Suena %1$d min y no se repite"
+msgstr "Rings for %1$d min and does not repeat"
+
+#. Resumen. %1$d = minutos sonando, %2$d = cada cuántos minutos
+#: app/src/main/res/values/strings.xml:alarm_desc_repeat_one
+msgctxt "alarm_desc_repeat_one"
+msgid "Suena %1$d min y vuelve a sonar cada %2$d min (1 vez más)"
+msgstr "Rings for %1$d min and rings again every %2$d min (1 more time)"
+
+#. Resumen. %1$d = minutos sonando, %2$d = cada cuántos minutos, %3$d = veces
+#: app/src/main/res/values/strings.xml:alarm_desc_repeat
+msgctxt "alarm_desc_repeat"
+msgid "Suena %1$d min y vuelve a sonar cada %2$d min (%3$d veces más)"
+msgstr "Rings for %1$d min and rings again every %2$d min (%3$d more times)"
+
+#. Historial: toma de medicamento hecha
+#: app/src/main/res/values/strings.xml:ev_taken_f
+msgctxt "ev_taken_f"
+msgid "Tomada"
+msgstr "Taken"
+
+#. Historial: complemento tomado
+#: app/src/main/res/values/strings.xml:ev_taken_m
+msgctxt "ev_taken_m"
+msgid "Tomado"
+msgstr "Taken"
+
+#. Historial: hábito hecho
+#: app/src/main/res/values/strings.xml:ev_done
+msgctxt "ev_done"
+msgid "Hecho"
+msgstr "Done"
+
+#. Historial: medición guardada
+#: app/src/main/res/values/strings.xml:ev_measured
+msgctxt "ev_measured"
+msgid "Medición registrada"
+msgstr "Measurement recorded"
+
+#. Historial: %1$s = «Tomada», «Hecho»… hecho después de la alarma
+#: app/src/main/res/values/strings.xml:ev_late
+msgctxt "ev_late"
+msgid "%1$s con retraso"
+msgstr "%1$s late"
+
+#. Historial: %1$s = «Tomada»… en un elemento a demanda
+#: app/src/main/res/values/strings.xml:ev_on_demand
+msgctxt "ev_on_demand"
+msgid "%1$s (a demanda)"
+msgstr "%1$s (on demand)"
+
+#. Historial
+#: app/src/main/res/values/strings.xml:ev_cancelled
+msgctxt "ev_cancelled"
+msgid "Toma cancelada"
+msgstr "Dose cancelled"
+
+#. Historial: nadie paró la alarma
+#: app/src/main/res/values/strings.xml:ev_missed_alarm
+msgctxt "ev_missed_alarm"
+msgid "NO realizada (alarma sin respuesta)"
+msgstr "NOT done (alarm unanswered)"
+
+#. Historial: elemento de solo notificación que acabó sin hacerse
+#: app/src/main/res/values/strings.xml:ev_missed_noalarm
+msgctxt "ev_missed_noalarm"
+msgid "NO realizada (sin alarma)"
+msgstr "NOT done (no alarm)"
+
+#. Historial: la alarma dejó de sonar y volverá a sonar
+#: app/src/main/res/values/strings.xml:ev_alarm_unanswered
+msgctxt "ev_alarm_unanswered"
+msgid "Alarma sin respuesta"
+msgstr "Alarm unanswered"
+
+#. Detalle del historial. %1$s = hora
+#: app/src/main/res/values/strings.xml:ev_rings_again
+msgctxt "ev_rings_again"
+msgid "volverá a sonar a las %1$s"
+msgstr "will ring again at %1$s"
+
+#. Historial: elemento creado
+#: app/src/main/res/values/strings.xml:ev_added
+msgctxt "ev_added"
+msgid "Añadido"
+msgstr "Added"
+
+#. Historial: elemento cambiado
+#: app/src/main/res/values/strings.xml:ev_modified
+msgctxt "ev_modified"
+msgid "Modificado"
+msgstr "Modified"
+
+#. Historial: elemento borrado
+#: app/src/main/res/values/strings.xml:ev_deleted
+msgctxt "ev_deleted"
+msgid "Eliminado"
+msgstr "Deleted"
+
+#. Historial: elemento activado con el interruptor
+#: app/src/main/res/values/strings.xml:ev_enabled
+msgctxt "ev_enabled"
+msgid "Activado"
+msgstr "Enabled"
+
+#. Historial: elemento desactivado con el interruptor
+#: app/src/main/res/values/strings.xml:ev_disabled
+msgctxt "ev_disabled"
+msgid "Desactivado"
+msgstr "Disabled"
+
+#. Historial
+#: app/src/main/res/values/strings.xml:ev_imported
+msgctxt "ev_imported"
+msgid "Importada copia de seguridad (%1$d elementos, %2$d mediciones)"
+msgstr "Backup imported (%1$d items, %2$d measurements)"
+
+#. Pulso: latidos por minuto. %1$d = número
+#: app/src/main/res/values/strings.xml:unit_bpm
+msgctxt "unit_bpm"
+msgid "%1$d lpm"
+msgstr "%1$d bpm"
+
+#. Saturación de oxígeno. %1$d = número; %% es el signo de porcentaje
+#: app/src/main/res/values/strings.xml:sum_spo2
+msgctxt "sum_spo2"
+msgid "SatO₂ %1$d %%"
+msgstr "SpO₂ %1$d %%"
+
+#. %1$d = número
+#: app/src/main/res/values/strings.xml:sum_glucose
+msgctxt "sum_glucose"
+msgid "Glucemia %1$d mg/dL"
+msgstr "Glucose %1$d mg/dL"
+
+#. %1$s = código de la pegatina
+#: app/src/main/res/values/strings.xml:scan_test_ok
+msgctxt "scan_test_ok"
+msgid "✔ Prueba superada: pegatina leída (%1$s). No se ha registrado ninguna toma."
+msgstr "✔ Test passed: sticker read (%1$s). No dose has been recorded."
+
+#. %1$s = código de la pegatina
+#: app/src/main/res/values/strings.xml:scan_unknown
+msgctxt "scan_unknown"
+msgid "Etiqueta no registrada (%1$s)"
+msgstr "Unregistered tag (%1$s)"
+
+#. %1$s = nombre de la medición
+#: app/src/main/res/values/strings.xml:scan_enter_values
+msgctxt "scan_enter_values"
+msgid "Introduce los valores de %1$s"
+msgstr "Enter the values for %1$s"
+
+#. Elemento a demanda. %1$s = nombre, %2$d = número de veces hoy (1ª, 2ª…). En inglés, p. ej. «#%2$d today»
+#: app/src/main/res/values/strings.xml:scan_nth_today
+msgctxt "scan_nth_today"
+msgid "%1$s (%2$dª de hoy)"
+msgstr "%1$s (#%2$d today)"
+
+#. %1$s = nombre; %2$s = «mañana», «lun 3 nov»…
+#: app/src/main/res/values/strings.xml:scan_not_today
+msgctxt "scan_not_today"
+msgid "%1$s (hoy no toca; próxima %2$s)"
+msgstr "%1$s (not due today; next %2$s)"
+
+#. Cuando no hay próxima fecha
+#: app/src/main/res/values/strings.xml:scan_no_date
+msgctxt "scan_no_date"
+msgid "sin fecha"
+msgstr "no date"
+
+#. Se añade tras el nombre (empieza con espacio)
+#: app/src/main/res/values/strings.xml:scan_late_suffix
+msgctxt "scan_late_suffix"
+msgid " con retraso"
+msgstr " late"
+
+#. %1$s = nombre; %2$s = hora
+#: app/src/main/res/values/strings.xml:scan_next_at
+msgctxt "scan_next_at"
+msgid "%1$s (próxima toma a las %2$s)"
+msgstr "%1$s (next dose at %2$s)"
+
+#. %1$s = nombres; %2$s = hora
+#: app/src/main/res/values/strings.xml:scan_registered
+msgctxt "scan_registered"
+msgid "✔ Toma registrada: %1$s a las %2$s"
+msgstr "✔ Dose recorded: %1$s at %2$s"
+
+#. %1$s = nombres
+#: app/src/main/res/values/strings.xml:scan_all_done
+msgctxt "scan_all_done"
+msgid "%1$s: ya están registradas todas las tomas de hoy"
+msgstr "%1$s: all of today's doses are already recorded"
+
+#. %1$s = nombres con el motivo
+#: app/src/main/res/values/strings.xml:scan_not_yet
+msgctxt "scan_not_yet"
+msgid "Aún no: %1$s"
+msgstr "Not yet: %1$s"
+
+#. Notificación de toma no realizada
+#: app/src/main/res/values/strings.xml:missed_body_measure_noalarm
+msgctxt "missed_body_measure_noalarm"
+msgid "Se acabó la franja sin medirte. Si te mides ahora, acerca la pegatina y guarda los valores."
+msgstr "The time window ended without a measurement. If you measure now, hold the sticker to the phone and save the values."
+
+#. Notificación de toma no realizada
+#: app/src/main/res/values/strings.xml:missed_body_noalarm
+msgctxt "missed_body_noalarm"
+msgid "Se acabó la franja sin registrarlo. Si lo haces ahora, acerca la pegatina."
+msgstr "The time window ended without it being recorded. If you do it now, hold the sticker to the phone."
+
+#. Notificación. %1$s = hora
+#: app/src/main/res/values/strings.xml:missed_body_repeat
+msgctxt "missed_body_repeat"
+msgid "Volverá a sonar a las %1$s. Escanea la pegatina cuando la tomes."
+msgstr "It will ring again at %1$s. Scan the sticker when you take it."
+
+#. Notificación de toma no realizada
+#: app/src/main/res/values/strings.xml:missed_body_final
+msgctxt "missed_body_final"
+msgid "No se registró esta toma. Si la tomas tarde, escanea la pegatina."
+msgstr "This dose was not recorded. If you take it late, scan the sticker."
+
+#. Nombre del canal de notificaciones (Ajustes de Android)
+#: app/src/main/res/values/strings.xml:ch_alarm
+msgctxt "ch_alarm"
+msgid "Alarma de medicación"
+msgstr "Medication alarm"
+
+#. Descripción del canal
+#: app/src/main/res/values/strings.xml:ch_alarm_desc
+msgctxt "ch_alarm_desc"
+msgid "Alarma que suena si no te tomas la medicación"
+msgstr "Alarm that rings if you don't take your medication"
+
+#. Nombre del canal de notificaciones
+#: app/src/main/res/values/strings.xml:ch_alarm_dnd
+msgctxt "ch_alarm_dnd"
+msgid "Alarma de medicación (No molestar)"
+msgstr "Medication alarm (Do Not Disturb)"
+
+#. Descripción del canal
+#: app/src/main/res/values/strings.xml:ch_alarm_dnd_desc
+msgctxt "ch_alarm_dnd_desc"
+msgid "Alarma que suena aunque esté activado No molestar"
+msgstr "Alarm that rings even when Do Not Disturb is on"
+
+#. Nombre del canal de notificaciones
+#: app/src/main/res/values/strings.xml:ch_reminders
+msgctxt "ch_reminders"
+msgid "Recordatorios"
+msgstr "Reminders"
+
+#. Descripción del canal
+#: app/src/main/res/values/strings.xml:ch_reminders_desc
+msgctxt "ch_reminders_desc"
+msgid "Aviso al empezar el rango horario de una toma"
+msgstr "Notice when a dose's time window starts"
+
+#. Recordatorio. %1$s = hora fin de la franja
+#: app/src/main/res/values/strings.xml:notif_reminder_scan
+msgctxt "notif_reminder_scan"
+msgid "Escanea la pegatina antes de las %1$s o sonará la alarma"
+msgstr "Scan the sticker before %1$s or the alarm will ring"
+
+#. Recordatorio. %1$s = hora fin
+#: app/src/main/res/values/strings.xml:notif_reminder_measure
+msgctxt "notif_reminder_measure"
+msgid "Mídete y guarda los valores antes de las %1$s o sonará la alarma"
+msgstr "Measure and save the values before %1$s or the alarm will ring"
+
+#. Recordatorio de un elemento sin alarma. %1$s = hora fin
+#: app/src/main/res/values/strings.xml:notif_reminder_scan_noalarm
+msgctxt "notif_reminder_scan_noalarm"
+msgid "Escanea la pegatina antes de las %1$s"
+msgstr "Scan the sticker before %1$s"
+
+#. Recordatorio de un elemento sin alarma. %1$s = hora fin
+#: app/src/main/res/values/strings.xml:notif_reminder_measure_noalarm
+msgctxt "notif_reminder_measure_noalarm"
+msgid "Mídete y guarda los valores antes de las %1$s"
+msgstr "Measure and save the values before %1$s"
+
+#. Título del aviso fijo de toma no realizada. %1$s = nombre
+#: app/src/main/res/values/strings.xml:notif_pending
+msgctxt "notif_pending"
+msgid "✖ Pendiente: %1$s"
+msgstr "✖ Pending: %1$s"
+
+#. Notificación mientras suena la alarma
+#: app/src/main/res/values/strings.xml:notif_alarm_title
+msgctxt "notif_alarm_title"
+msgid "¡TIENES UNA ALARMA PENDIENTE!"
+msgstr "YOU HAVE A PENDING ALARM!"
+
+#. %1$s = nombres de lo que suena
+#: app/src/main/res/values/strings.xml:notif_alarm_text
+msgctxt "notif_alarm_text"
+msgid "%1$s — escanea la pegatina NFC para parar la alarma"
+msgstr "%1$s — scan the NFC sticker to stop the alarm"
+
+#. Nombre que aparece cuando suena la alarma de prueba
+#: app/src/main/res/values/strings.xml:alarm_test_label
+msgctxt "alarm_test_label"
+msgid "Prueba de alarma"
+msgstr "Alarm test"
+
+#. Nombre genérico si no se sabe qué suena
+#: app/src/main/res/values/strings.xml:alarm_fallback_label
+msgctxt "alarm_fallback_label"
+msgid "Medicación"
+msgstr "Medication"
+
+#: app/src/main/res/values/strings.xml:nfc_off_title
+msgctxt "nfc_off_title"
+msgid "⚠ El NFC está apagado"
+msgstr "⚠ NFC is turned off"
+
+#: app/src/main/res/values/strings.xml:nfc_off_text
+msgctxt "nfc_off_text"
+msgid "Así no se puede leer la pegatina. Actívalo para poder registrar la toma."
+msgstr "The sticker can't be read like this. Turn it on to record the dose."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:nfc_turn_on
+msgctxt "nfc_turn_on"
+msgid "Activar NFC"
+msgstr "Turn on NFC"
+
+#. Resultado de la última comprobación. %1$s = versión
+#: app/src/main/res/values/strings.xml:upd_result_ok
+msgctxt "upd_result_ok"
+msgid "al día (%1$s)"
+msgstr "up to date (%1$s)"
+
+#. Resultado de la última comprobación. %1$s = versión
+#: app/src/main/res/values/strings.xml:upd_result_new
+msgctxt "upd_result_new"
+msgid "hay versión nueva: %1$s"
+msgstr "new version available: %1$s"
+
+#. Resultado. %1$s = motivo técnico
+#: app/src/main/res/values/strings.xml:upd_result_fail
+msgctxt "upd_result_fail"
+msgid "no se pudo comprobar (%1$s)"
+msgstr "could not check (%1$s)"
+
+#. Nombre del canal de notificaciones
+#: app/src/main/res/values/strings.xml:ch_updates
+msgctxt "ch_updates"
+msgid "Actualizaciones"
+msgstr "Updates"
+
+#. Descripción del canal
+#: app/src/main/res/values/strings.xml:ch_updates_desc
+msgctxt "ch_updates_desc"
+msgid "Aviso cuando hay una versión nueva de MediTag"
+msgstr "Notice when a new version of MediTag is available"
+
+#. %1$s = versión
+#: app/src/main/res/values/strings.xml:upd_notif_title
+msgctxt "upd_notif_title"
+msgid "Hay una versión nueva de MediTag: %1$s"
+msgstr "A new version of MediTag is available: %1$s"
+
+#: app/src/main/res/values/strings.xml:upd_notif_text
+msgctxt "upd_notif_text"
+msgid "Toca para descargarla e instálala encima (no se pierde nada)."
+msgstr "Tap to download it and install it over the current one (nothing is lost)."
+
+#. Si no se sabe el nombre de la carpeta
+#: app/src/main/res/values/strings.xml:ab_folder_chosen
+msgctxt "ab_folder_chosen"
+msgid "Carpeta elegida"
+msgstr "Chosen folder"
+
+#: app/src/main/res/values/strings.xml:ab_err_nofolder
+msgctxt "ab_err_nofolder"
+msgid "No hay carpeta elegida"
+msgstr "No folder chosen"
+
+#: app/src/main/res/values/strings.xml:ab_err_write
+msgctxt "ab_err_write"
+msgid "No se puede escribir en la carpeta. Vuelve a elegirla."
+msgstr "Can't write to the folder. Choose it again."
+
+#: app/src/main/res/values/strings.xml:ab_err_file
+msgctxt "ab_err_file"
+msgid "No se pudo crear el archivo"
+msgstr "Could not create the file"
+
+#: app/src/main/res/values/strings.xml:ab_err_excel
+msgctxt "ab_err_excel"
+msgid "No se pudo crear el Excel"
+msgstr "Could not create the Excel file"
+
+#. Resultado de la copia automática
+#: app/src/main/res/values/strings.xml:ab_ok_one
+msgctxt "ab_ok_one"
+msgid "Copia guardada"
+msgstr "Backup saved"
+
+#. Resultado de la copia automática
+#: app/src/main/res/values/strings.xml:ab_ok_two
+msgctxt "ab_ok_two"
+msgid "Copia y Excel guardados"
+msgstr "Backup and Excel saved"
+
+#. Error genérico
+#: app/src/main/res/values/strings.xml:error
+msgctxt "error"
+msgid "Error"
+msgstr "Error"
+
+#. Al pulsar Atrás durante la alarma
+#: app/src/main/res/values/strings.xml:alarm_back_hint
+msgctxt "alarm_back_hint"
+msgid "Escanea la etiqueta del medicamento para detener la alarma"
+msgstr "Scan the medication's tag to stop the alarm"
+
+#. Título grande (mayúsculas)
+#: app/src/main/res/values/strings.xml:alarm_test_title
+msgctxt "alarm_test_title"
+msgid "PRUEBA DE ALARMA"
+msgstr "ALARM TEST"
+
+#. Título grande cuando suenan cosas de distinto tipo
+#: app/src/main/res/values/strings.xml:alarm_title_mixed
+msgctxt "alarm_title_mixed"
+msgid "¡TIENES ALGO PENDIENTE!"
+msgstr "YOU HAVE SOMETHING PENDING!"
+
+#. %1$s = franja, p. ej. «08:00–10:00»
+#: app/src/main/res/values/strings.xml:slot_of
+msgctxt "slot_of"
+msgid "Toma de %1$s"
+msgstr "Dose at %1$s"
+
+#: app/src/main/res/values/strings.xml:alarm_hint_test
+msgctxt "alarm_hint_test"
+msgid "Acerca cualquier pegatina para comprobar que la lectura funciona, o pulsa «Detener prueba». No se registra ninguna toma."
+msgstr "Hold any sticker to the phone to check that reading works, or tap «Stop test». No dose is recorded."
+
+#: app/src/main/res/values/strings.xml:alarm_hint_measure
+msgctxt "alarm_hint_measure"
+msgid "Acerca la pegatina, o pulsa «Introducir valores», y guarda la medición para detener la alarma."
+msgstr "Hold the sticker to the phone, or tap «Enter values», and save the measurement to stop the alarm."
+
+#: app/src/main/res/values/strings.xml:alarm_hint_scan
+msgctxt "alarm_hint_scan"
+msgid "Desbloquea el móvil y acerca la pegatina NFC a la parte trasera para detener la alarma."
+msgstr "Unlock the phone and hold the NFC sticker to the back to stop the alarm."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:stop_test
+msgctxt "stop_test"
+msgid "Detener prueba"
+msgstr "Stop test"
+
+#. Botón. %1$s = nombre de la medición
+#: app/src/main/res/values/strings.xml:enter_values_of
+msgctxt "enter_values_of"
+msgid "Introducir valores de %1$s"
+msgstr "Enter values for %1$s"
+
+#. Botón. %1$s = nombre (y franja)
+#: app/src/main/res/values/strings.xml:cancel_dose_of
+msgctxt "cancel_dose_of"
+msgid "Cancelar toma de %1$s"
+msgstr "Cancel dose of %1$s"
+
+#. Título del diálogo
+#: app/src/main/res/values/strings.xml:cancel_dose_q
+msgctxt "cancel_dose_q"
+msgid "¿Cancelar la toma?"
+msgstr "Cancel the dose?"
+
+#. %1$s = nombre (y franja)
+#: app/src/main/res/values/strings.xml:cancel_dose_text
+msgctxt "cancel_dose_text"
+msgid "Se saltará esta toma de %1$s y quedará registrado en el historial."
+msgstr "This dose of %1$s will be skipped and recorded in the history."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:cancel_dose_yes
+msgctxt "cancel_dose_yes"
+msgid "Sí, cancelar toma"
+msgstr "Yes, cancel dose"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:no
+msgctxt "no"
+msgid "No"
+msgstr "No"
+
+#. Cuando ya no queda nada pendiente
+#: app/src/main/res/values/strings.xml:missed_all_ok
+msgctxt "missed_all_ok"
+msgid "Todo en orden"
+msgstr "All good"
+
+#. Título cuando hay pendientes de distinto tipo
+#: app/src/main/res/values/strings.xml:missed_title_mixed
+msgctxt "missed_title_mixed"
+msgid "Tienes cosas sin hacer"
+msgstr "You have things left to do"
+
+#. Se añade tras «Toma de 08:00–10:00» (empieza con espacio). %1$s = hora
+#: app/src/main/res/values/strings.xml:missed_rings_again
+msgctxt "missed_rings_again"
+msgid " · la alarma volverá a sonar a las %1$s"
+msgstr " · the alarm will ring again at %1$s"
+
+#: app/src/main/res/values/strings.xml:missed_hint
+msgctxt "missed_hint"
+msgid "Si lo haces ahora, desbloquea el móvil y acerca la pegatina para registrarlo."
+msgstr "If you do it now, unlock the phone and hold the sticker to it to record it."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:unlock_to_scan
+msgctxt "unlock_to_scan"
+msgid "Desbloquear para escanear"
+msgstr "Unlock to scan"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:got_it
+msgctxt "got_it"
+msgid "Entendido"
+msgstr "Got it"
+
+#. Lista de lo que falta por rellenar
+#: app/src/main/res/values/strings.xml:miss_bp
+msgctxt "miss_bp"
+msgid "tensión (alta y baja)"
+msgstr "blood pressure (systolic and diastolic)"
+
+#. Lista de lo que falta
+#: app/src/main/res/values/strings.xml:miss_spo2
+msgctxt "miss_spo2"
+msgid "saturación"
+msgstr "saturation"
+
+#. Lista de lo que falta
+#: app/src/main/res/values/strings.xml:miss_glucose
+msgctxt "miss_glucose"
+msgid "glucemia"
+msgstr "glucose"
+
+#. Lista de lo que falta
+#: app/src/main/res/values/strings.xml:miss_weight
+msgctxt "miss_weight"
+msgid "peso"
+msgstr "weight"
+
+#. Lista de lo que falta
+#: app/src/main/res/values/strings.xml:miss_temp
+msgctxt "miss_temp"
+msgid "temperatura"
+msgstr "temperature"
+
+#: app/src/main/res/values/strings.xml:err_pulse_int
+msgctxt "err_pulse_int"
+msgid "El pulso debe ser un número entero."
+msgstr "The pulse must be a whole number."
+
+#. %1$s = lista de campos
+#: app/src/main/res/values/strings.xml:err_missing
+msgctxt "err_missing"
+msgid "Falta: %1$s."
+msgstr "Missing: %1$s."
+
+#. %1$s = resumen de la medición
+#: app/src/main/res/values/strings.xml:saved_toast
+msgctxt "saved_toast"
+msgid "✔ Guardado: %1$s"
+msgstr "✔ Saved: %1$s"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:cancel
+msgctxt "cancel"
+msgid "Cancelar"
+msgstr "Cancel"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:save
+msgctxt "save"
+msgid "Guardar"
+msgstr "Save"
+
+#: app/src/main/res/values/strings.xml:measure_off_schedule
+msgctxt "measure_off_schedule"
+msgid "Medición fuera de horario (se guarda igual)"
+msgstr "Measurement outside the schedule (saved anyway)"
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:bp_title
+msgctxt "bp_title"
+msgid "Tensión arterial"
+msgstr "Blood pressure"
+
+#. Campo
+#: app/src/main/res/values/strings.xml:bp_sys
+msgctxt "bp_sys"
+msgid "Alta (sistólica)"
+msgstr "Systolic (high)"
+
+#. Campo
+#: app/src/main/res/values/strings.xml:bp_dia
+msgctxt "bp_dia"
+msgid "Baja (diastólica)"
+msgstr "Diastolic (low)"
+
+#. Campo
+#: app/src/main/res/values/strings.xml:pulse_optional
+msgctxt "pulse_optional"
+msgid "Pulso (opcional)"
+msgstr "Pulse (optional)"
+
+#. Unidad: latidos por minuto
+#: app/src/main/res/values/strings.xml:unit_bpm_short
+msgctxt "unit_bpm_short"
+msgid "lpm"
+msgstr "bpm"
+
+#. Campo
+#: app/src/main/res/values/strings.xml:glucose_field
+msgctxt "glucose_field"
+msgid "Glucosa"
+msgstr "Glucose"
+
+#. Campo
+#: app/src/main/res/values/strings.xml:note_optional
+msgctxt "note_optional"
+msgid "Nota (opcional)"
+msgstr "Note (optional)"
+
+#. Ejemplo dentro del campo Nota
+#: app/src/main/res/values/strings.xml:note_hint
+msgctxt "note_hint"
+msgid "p.ej. después de caminar"
+msgstr "e.g. after walking"
+
+#: app/src/main/res/values/strings.xml:measure_disclaimer
+msgctxt "measure_disclaimer"
+msgid "La app solo guarda los valores; no los interpreta. Para saber si están bien, consulta a tu médico."
+msgstr "The app only stores the values; it doesn't interpret them. To know whether they are fine, ask your doctor."
+
+#. Título del diálogo de valores raros
+#: app/src/main/res/values/strings.xml:typo_q
+msgctxt "typo_q"
+msgid "¿Están bien escritos?"
+msgstr "Are these typed correctly?"
+
+#. %1$s = lista de valores (cada uno en una línea con «•»)
+#: app/src/main/res/values/strings.xml:typo_text
+msgctxt "typo_text"
+msgid ""
+"Estos valores son poco habituales y podría ser un error al teclear:\n"
+"\n"
+"%1$s\n"
+"\n"
+"¿Guardar igualmente?"
+msgstr ""
+"These values are unusual and could be a typing mistake:\n"
+"\n"
+"%1$s\n"
+"\n"
+"Save anyway?"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:save_anyway
+msgctxt "save_anyway"
+msgid "Guardar igualmente"
+msgstr "Save anyway"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:fix
+msgctxt "fix"
+msgid "Corregir"
+msgstr "Correct"
+
+#: app/src/main/res/values/strings.xml:typo_sys
+msgctxt "typo_sys"
+msgid "Tensión alta: %1$d mmHg"
+msgstr "Systolic: %1$d mmHg"
+
+#: app/src/main/res/values/strings.xml:typo_dia
+msgctxt "typo_dia"
+msgid "Tensión baja: %1$d mmHg"
+msgstr "Diastolic: %1$d mmHg"
+
+#: app/src/main/res/values/strings.xml:typo_dia_gt
+msgctxt "typo_dia_gt"
+msgid "La baja (%1$d) es mayor o igual que la alta (%2$d)"
+msgstr "The diastolic (%1$d) is greater than or equal to the systolic (%2$d)"
+
+#: app/src/main/res/values/strings.xml:typo_pulse
+msgctxt "typo_pulse"
+msgid "Pulso: %1$d lpm"
+msgstr "Pulse: %1$d bpm"
+
+#. %% es el signo de porcentaje
+#: app/src/main/res/values/strings.xml:typo_spo2
+msgctxt "typo_spo2"
+msgid "Saturación: %1$d %%"
+msgstr "Saturation: %1$d %%"
+
+#: app/src/main/res/values/strings.xml:typo_glucose
+msgctxt "typo_glucose"
+msgid "Glucemia: %1$d mg/dL"
+msgstr "Glucose: %1$d mg/dL"
+
+#: app/src/main/res/values/strings.xml:typo_weight
+msgctxt "typo_weight"
+msgid "Peso: %1$s kg"
+msgstr "Weight: %1$s kg"
+
+#: app/src/main/res/values/strings.xml:typo_temp
+msgctxt "typo_temp"
+msgid "Temperatura: %1$s °C"
+msgstr "Temperature: %1$s °C"
+
+#. Nombre si el archivo de sonido elegido no tiene nombre
+#: app/src/main/res/values/strings.xml:audio_file
+msgctxt "audio_file"
+msgid "Archivo de audio"
+msgstr "Audio file"
+
+#. Título del selector de tonos de Android
+#: app/src/main/res/values/strings.xml:alarm_sound_title
+msgctxt "alarm_sound_title"
+msgid "Sonido de la alarma"
+msgstr "Alarm sound"
+
+#. %1$s = error técnico
+#: app/src/main/res/values/strings.xml:export_failed
+msgctxt "export_failed"
+msgid "No se pudo exportar: %1$s"
+msgstr "Could not export: %1$s"
+
+#. %1$s = error técnico
+#: app/src/main/res/values/strings.xml:invalid_file
+msgctxt "invalid_file"
+msgid "Archivo no válido: %1$s"
+msgstr "Invalid file: %1$s"
+
+#. %1$s = nombre de la carpeta
+#: app/src/main/res/values/strings.xml:folder_chosen
+msgctxt "folder_chosen"
+msgid "Carpeta elegida: %1$s"
+msgstr "Folder chosen: %1$s"
+
+#. %1$s = error técnico
+#: app/src/main/res/values/strings.xml:pdf_failed
+msgctxt "pdf_failed"
+msgid "No se pudo crear el PDF: %1$s"
+msgstr "Could not create the PDF: %1$s"
+
+#. %1$d = número
+#: app/src/main/res/values/strings.xml:imported_n
+msgctxt "imported_n"
+msgid "Importados %1$d elementos"
+msgstr "Imported %1$d items"
+
+#. %1$s = código de la pegatina
+#: app/src/main/res/values/strings.xml:tag_read
+msgctxt "tag_read"
+msgid "Etiqueta leída: %1$s"
+msgstr "Tag read: %1$s"
+
+#. Aviso arriba en la pantalla principal
+#: app/src/main/res/values/strings.xml:issue_no_nfc
+msgctxt "issue_no_nfc"
+msgid "Este móvil no tiene NFC."
+msgstr "This phone doesn't have NFC."
+
+#. Aviso
+#: app/src/main/res/values/strings.xml:issue_nfc_off
+msgctxt "issue_nfc_off"
+msgid "El NFC está desactivado."
+msgstr "NFC is turned off."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:turn_on
+msgctxt "turn_on"
+msgid "Activar"
+msgstr "Turn on"
+
+#. Aviso
+#: app/src/main/res/values/strings.xml:issue_notif
+msgctxt "issue_notif"
+msgid "Sin permiso de notificaciones: la alarma no podrá mostrarse."
+msgstr "No notification permission: the alarm will not be able to show."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:allow
+msgctxt "allow"
+msgid "Permitir"
+msgstr "Allow"
+
+#. Aviso
+#: app/src/main/res/values/strings.xml:issue_fullscreen
+msgctxt "issue_fullscreen"
+msgid "Permite mostrar la alarma a pantalla completa."
+msgstr "Allow the alarm to show in full screen."
+
+#. Aviso
+#: app/src/main/res/values/strings.xml:issue_exact
+msgctxt "issue_exact"
+msgid "Permite las alarmas exactas para que suene a su hora."
+msgstr "Allow exact alarms so it rings on time."
+
+#. Aviso
+#: app/src/main/res/values/strings.xml:issue_battery
+msgctxt "issue_battery"
+msgid "Quita la optimización de batería para que el sistema no bloquee la alarma."
+msgstr "Turn off battery optimisation so the system doesn't block the alarm."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:remove
+msgctxt "remove"
+msgid "Quitar"
+msgstr "Turn off"
+
+#. Botón arriba: pasar a vista ampliada (corto)
+#: app/src/main/res/values/strings.xml:view_expand
+msgctxt "view_expand"
+msgid "▤ Ampliar"
+msgstr "▤ Expand"
+
+#. Botón arriba: pasar a vista compacta (corto)
+#: app/src/main/res/values/strings.xml:view_compact
+msgctxt "view_compact"
+msgid "☰ Compactar"
+msgstr "☰ Compact"
+
+#. Botón arriba: ajustes de la alarma (corto)
+#: app/src/main/res/values/strings.xml:btn_alarm
+msgctxt "btn_alarm"
+msgid "🔔 Alarma"
+msgstr "🔔 Alarm"
+
+#. Botón flotante para añadir un elemento
+#: app/src/main/res/values/strings.xml:btn_add
+msgctxt "btn_add"
+msgid "+  Añadir"
+msgstr "+  Add"
+
+#. %1$s = versión
+#: app/src/main/res/values/strings.xml:new_version_banner
+msgctxt "new_version_banner"
+msgid "🆕 Hay una versión nueva: %1$s"
+msgstr "🆕 A new version is available: %1$s"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:download
+msgctxt "download"
+msgid "Descargar"
+msgstr "Download"
+
+#: app/src/main/res/values/strings.xml:alarm_ringing
+msgctxt "alarm_ringing"
+msgid "¡Alarma sonando!"
+msgstr "Alarm ringing!"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:open
+msgctxt "open"
+msgid "Abrir"
+msgstr "Open"
+
+#. Texto con la lista vacía
+#: app/src/main/res/values/strings.xml:empty_list
+msgctxt "empty_list"
+msgid "Añade un medicamento, complemento, medición (tensión, glucemia, peso…) o hábito. Escanea la pegatina NFC que lleva pegada y elige su pauta y sus horarios. Para registrarlo basta con acercar la pegatina al móvil."
+msgstr "Add a medication, supplement, measurement (blood pressure, glucose, weight…) or habit. Scan the NFC sticker attached to it and choose its schedule and times. To record it, just hold the sticker to the phone."
+
+#. Vista compacta: volver a plegar. %1$s = nombre
+#: app/src/main/res/values/strings.xml:fold
+msgctxt "fold"
+msgid "▲ Plegar %1$s"
+msgstr "▲ Collapse %1$s"
+
+#. Botón (corto)
+#: app/src/main/res/values/strings.xml:btn_reports
+msgctxt "btn_reports"
+msgid "📊 Informes"
+msgstr "📊 Reports"
+
+#. Botón (corto)
+#: app/src/main/res/values/strings.xml:btn_backup
+msgctxt "btn_backup"
+msgid "Copia de seguridad"
+msgstr "Backup"
+
+#. Botón (corto)
+#: app/src/main/res/values/strings.xml:btn_about
+msgctxt "btn_about"
+msgid "Acerca de"
+msgstr "About"
+
+#. Botón (corto). Mejor dejar «🌐 Idioma / Language» si cabe, para encontrarlo en otro idioma
+#: app/src/main/res/values/strings.xml:btn_language
+msgctxt "btn_language"
+msgid "🌐 Idioma"
+msgstr "🌐 Language"
+
+#. Título del selector de idioma
+#: app/src/main/res/values/strings.xml:language_title
+msgctxt "language_title"
+msgid "Idioma"
+msgstr "Language"
+
+#. Opción: usar el idioma del sistema
+#: app/src/main/res/values/strings.xml:lang_system
+msgctxt "lang_system"
+msgid "Idioma del móvil"
+msgstr "Phone language"
+
+#. Nota del selector de idioma
+#: app/src/main/res/values/strings.xml:lang_note
+msgctxt "lang_note"
+msgid "Las traducciones las hacen personas voluntarias. Si ves un error, avísanos en el repositorio."
+msgstr "Translations are made by volunteers. If you spot a mistake, let us know in the repository."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:close
+msgctxt "close"
+msgid "Cerrar"
+msgstr "Close"
+
+#. Botón y título del diálogo
+#: app/src/main/res/values/strings.xml:cancel_dose
+msgctxt "cancel_dose"
+msgid "Cancelar toma"
+msgstr "Cancel dose"
+
+#. %1$s = nombre (y «de 08:00–10:00» si tiene varias tomas)
+#: app/src/main/res/values/strings.xml:skip_text
+msgctxt "skip_text"
+msgid "No sonará la alarma de %1$s hoy. Quedará registrado en el historial."
+msgstr "The alarm for %1$s will not ring today. It will be recorded in the history."
+
+#. Se añade al nombre cuando tiene varias tomas. %1$s = franja (empieza con espacio)
+#: app/src/main/res/values/strings.xml:skip_slot
+msgctxt "skip_slot"
+msgid " de %1$s"
+msgstr " at %1$s"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:back
+msgctxt "back"
+msgid "Volver"
+msgstr "Back"
+
+#. Estado de la toma. %1$s = hora de inicio
+#: app/src/main/res/values/strings.xml:st_pending
+msgctxt "st_pending"
+msgid "Pendiente · desde %1$s"
+msgstr "Pending · from %1$s"
+
+#. Estado. %1$s = hora fin
+#: app/src/main/res/values/strings.xml:st_due
+msgctxt "st_due"
+msgid "¡Toca ahora! Escanéala antes de las %1$s"
+msgstr "Due now! Scan it before %1$s"
+
+#. Estado. %1$s = hora
+#: app/src/main/res/values/strings.xml:st_overdue_repeat
+msgctxt "st_overdue_repeat"
+msgid "Sin tomar · la alarma volverá a sonar a las %1$s"
+msgstr "Not taken · the alarm will ring again at %1$s"
+
+#. Estado
+#: app/src/main/res/values/strings.xml:st_overdue
+msgctxt "st_overdue"
+msgid "Fuera de plazo · alarma activa"
+msgstr "Overdue · alarm active"
+
+#. Estado. %1$s = «Tomada», «Hecho»…; %2$s = hora
+#: app/src/main/res/values/strings.xml:st_done
+msgctxt "st_done"
+msgid "✔ %1$s hoy a las %2$s"
+msgstr "✔ %1$s today at %2$s"
+
+#. Estado
+#: app/src/main/res/values/strings.xml:st_cancelled_today
+msgctxt "st_cancelled_today"
+msgid "Cancelada hoy"
+msgstr "Cancelled today"
+
+#. Estado
+#: app/src/main/res/values/strings.xml:st_missed_measure
+msgctxt "st_missed_measure"
+msgid "✖ No realizada · puedes medirte ahora"
+msgstr "✖ Not done · you can measure now"
+
+#. Estado
+#: app/src/main/res/values/strings.xml:st_missed
+msgctxt "st_missed"
+msgid "✖ No realizada · si lo haces tarde, escanea la pegatina"
+msgstr "✖ Not done · if you do it late, scan the sticker"
+
+#. Estado
+#: app/src/main/res/values/strings.xml:st_inactive
+msgctxt "st_inactive"
+msgid "No cuenta hoy (su hora ya había pasado al guardarla)"
+msgstr "Doesn't count today (its time had already passed when saved)"
+
+#. Estado
+#: app/src/main/res/values/strings.xml:st_disabled
+msgctxt "st_disabled"
+msgid "Desactivado"
+msgstr "Disabled"
+
+#. Elemento a demanda. %1$s = hora
+#: app/src/main/res/values/strings.xml:st_today_once
+msgctxt "st_today_once"
+msgid "Hoy: 1 vez · última a las %1$s"
+msgstr "Today: once · last at %1$s"
+
+#. Elemento a demanda. %1$d = veces; %2$s = hora
+#: app/src/main/res/values/strings.xml:st_today_n
+msgctxt "st_today_n"
+msgid "Hoy: %1$d veces · última a las %2$s"
+msgstr "Today: %1$d times · last at %2$s"
+
+#. %1$s = fecha y hora
+#: app/src/main/res/values/strings.xml:st_last
+msgctxt "st_last"
+msgid "Última toma: %1$s"
+msgstr "Last dose: %1$s"
+
+#: app/src/main/res/values/strings.xml:st_none
+msgctxt "st_none"
+msgid "Sin tomas registradas · escanea al tomarla"
+msgstr "No doses recorded · scan when you take it"
+
+#. %1$s = «mañana», «lun 3 nov»…
+#: app/src/main/res/values/strings.xml:st_not_today
+msgctxt "st_not_today"
+msgid "Hoy no toca · próxima: %1$s"
+msgstr "Not due today · next: %1$s"
+
+#: app/src/main/res/values/strings.xml:st_no_more_days
+msgctxt "st_no_more_days"
+msgid "No quedan días programados"
+msgstr "No scheduled days left"
+
+#. Última medición. %1$s = valores; %2$s = fecha y hora
+#: app/src/main/res/values/strings.xml:last_reading
+msgctxt "last_reading"
+msgid "Última: %1$s · %2$s"
+msgstr "Last: %1$s · %2$s"
+
+#: app/src/main/res/values/strings.xml:no_readings
+msgctxt "no_readings"
+msgid "Sin mediciones todavía"
+msgstr "No measurements yet"
+
+#. %1$s = código de la pegatina
+#: app/src/main/res/values/strings.xml:tag_label
+msgctxt "tag_label"
+msgid "Etiqueta %1$s"
+msgstr "Tag %1$s"
+
+#. Botón (corto)
+#: app/src/main/res/values/strings.xml:add_reading
+msgctxt "add_reading"
+msgid "Añadir medición"
+msgstr "Add measurement"
+
+#: app/src/main/res/values/strings.xml:uncancel_done
+msgctxt "uncancel_done"
+msgid "Cancelación deshecha: ya puedes escanear la pegatina"
+msgstr "Cancellation undone: you can now scan the sticker"
+
+#. Botón. %1$s = hora
+#: app/src/main/res/values/strings.xml:uncancel_at
+msgctxt "uncancel_at"
+msgid "↩ Deshacer cancelación de %1$s"
+msgstr "↩ Undo cancellation at %1$s"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:uncancel
+msgctxt "uncancel"
+msgid "↩ Deshacer cancelación"
+msgstr "↩ Undo cancellation"
+
+#. Botón. %1$s = hora
+#: app/src/main/res/values/strings.xml:cancel_dose_at
+msgctxt "cancel_dose_at"
+msgid "Cancelar toma de %1$s"
+msgstr "Cancel dose at %1$s"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:edit
+msgctxt "edit"
+msgid "Editar"
+msgstr "Edit"
+
+#. %1$s = nombre
+#: app/src/main/res/values/strings.xml:disable_q
+msgctxt "disable_q"
+msgid "¿Desactivar %1$s?"
+msgstr "Disable %1$s?"
+
+#. %1$d = segundos
+#: app/src/main/res/values/strings.xml:disable_text
+msgctxt "disable_text"
+msgid ""
+"Mientras esté desactivado no habrá recordatorios ni alarma de este elemento.\n"
+"\n"
+"Si no respondes, se cancela en %1$d s."
+msgstr ""
+"While it is disabled there will be no reminders or alarm for this item.\n"
+"\n"
+"If you don't answer, this is cancelled in %1$d s."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:disable
+msgctxt "disable"
+msgid "Desactivar"
+msgstr "Disable"
+
+#. Botón con cuenta atrás. %1$d = segundos
+#: app/src/main/res/values/strings.xml:no_countdown
+msgctxt "no_countdown"
+msgid "No (%1$d)"
+msgstr "No (%1$d)"
+
+#. Vista compacta (muy corto). %1$d = veces
+#: app/src/main/res/values/strings.xml:cs_today_n
+msgctxt "cs_today_n"
+msgid "Hoy: %1$d"
+msgstr "Today: %1$d"
+
+#. Vista compacta (muy corto)
+#: app/src/main/res/values/strings.xml:cs_on_demand
+msgctxt "cs_on_demand"
+msgid "A demanda"
+msgstr "On demand"
+
+#. Vista compacta (muy corto). %1$s = día
+#: app/src/main/res/values/strings.xml:cs_next
+msgctxt "cs_next"
+msgid "Próx. %1$s"
+msgstr "Next %1$s"
+
+#. Vista compacta (muy corto)
+#: app/src/main/res/values/strings.xml:cs_no_dates
+msgctxt "cs_no_dates"
+msgid "Sin fechas"
+msgstr "No dates"
+
+#. Vista compacta (muy corto)
+#: app/src/main/res/values/strings.xml:cs_overdue
+msgctxt "cs_overdue"
+msgid "⚠ Fuera de plazo"
+msgstr "⚠ Overdue"
+
+#. Vista compacta (muy corto)
+#: app/src/main/res/values/strings.xml:cs_due
+msgctxt "cs_due"
+msgid "¡Toca ahora!"
+msgstr "Due now!"
+
+#. Vista compacta (muy corto)
+#: app/src/main/res/values/strings.xml:cs_missed
+msgctxt "cs_missed"
+msgid "✖ No realizada"
+msgstr "✖ Not done"
+
+#. Vista compacta (muy corto)
+#: app/src/main/res/values/strings.xml:cs_cancelled
+msgctxt "cs_cancelled"
+msgid "Cancelada"
+msgstr "Cancelled"
+
+#. Vista compacta (muy corto). %1$s = hora
+#: app/src/main/res/values/strings.xml:cs_at
+msgctxt "cs_at"
+msgid "a las %1$s"
+msgstr "at %1$s"
+
+#. Tipo de pauta
+#: app/src/main/res/values/strings.xml:mode_daily
+msgctxt "mode_daily"
+msgid "Cada día"
+msgstr "Every day"
+
+#. Tipo de pauta
+#: app/src/main/res/values/strings.xml:mode_weekdays
+msgctxt "mode_weekdays"
+msgid "Días de la semana"
+msgstr "Days of the week"
+
+#. Tipo de pauta
+#: app/src/main/res/values/strings.xml:mode_interval
+msgctxt "mode_interval"
+msgid "Cada N días"
+msgstr "Every N days"
+
+#. Tipo de pauta
+#: app/src/main/res/values/strings.xml:mode_dates
+msgctxt "mode_dates"
+msgid "Fechas concretas"
+msgstr "Specific dates"
+
+#. Tipo de pauta
+#: app/src/main/res/values/strings.xml:mode_on_demand
+msgctxt "mode_on_demand"
+msgid "A demanda"
+msgstr "On demand"
+
+#. Error al guardar
+#: app/src/main/res/values/strings.xml:err_name
+msgctxt "err_name"
+msgid "Escribe el nombre"
+msgstr "Enter the name"
+
+#. Error al guardar
+#: app/src/main/res/values/strings.xml:err_measures
+msgctxt "err_measures"
+msgid "Elige qué se mide"
+msgstr "Choose what is measured"
+
+#. Error al guardar
+#: app/src/main/res/values/strings.xml:err_tag
+msgctxt "err_tag"
+msgid "Escanea la pegatina NFC"
+msgstr "Scan the NFC sticker"
+
+#. %1$d = minutos
+#: app/src/main/res/values/strings.xml:err_min_range
+msgctxt "err_min_range"
+msgid "Cada toma debe durar al menos %1$d minutos"
+msgstr "Each dose must last at least %1$d minutes"
+
+#. %1$s y %2$s = franjas
+#: app/src/main/res/values/strings.xml:err_overlap
+msgctxt "err_overlap"
+msgid "Las tomas de %1$s y %2$s se solapan. Cambia sus horas."
+msgstr "The doses at %1$s and %2$s overlap. Change their times."
+
+#: app/src/main/res/values/strings.xml:err_weekdays
+msgctxt "err_weekdays"
+msgid "Elige al menos un día de la semana"
+msgstr "Choose at least one day of the week"
+
+#: app/src/main/res/values/strings.xml:err_dates
+msgctxt "err_dates"
+msgid "Marca en el calendario al menos un día (de hoy en adelante)"
+msgstr "Mark at least one day on the calendar (today or later)"
+
+#. Título del aviso
+#: app/src/main/res/values/strings.xml:shared_tag_title
+msgctxt "shared_tag_title"
+msgid "Misma pegatina, mismo momento"
+msgstr "Same sticker, same time"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:review
+msgctxt "review"
+msgid "Revisar"
+msgstr "Review"
+
+#. Título del editor. %1$s = tipo en minúsculas («medicamento», «hábito»…)
+#: app/src/main/res/values/strings.xml:new_kind
+msgctxt "new_kind"
+msgid "Nuevo: %1$s"
+msgstr "New: %1$s"
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:sec_type
+msgctxt "sec_type"
+msgid "Tipo"
+msgstr "Type"
+
+#. Título de sección: cómo avisa
+#: app/src/main/res/values/strings.xml:sec_notice
+msgctxt "sec_notice"
+msgid "Aviso"
+msgstr "Notification"
+
+#. Opción
+#: app/src/main/res/values/strings.xml:alarm_and_notif
+msgctxt "alarm_and_notif"
+msgid "🔔 Alarma y notificación"
+msgstr "🔔 Alarm and notification"
+
+#. Opción
+#: app/src/main/res/values/strings.xml:notif_only
+msgctxt "notif_only"
+msgid "🔕 Solo notificación"
+msgstr "🔕 Notification only"
+
+#: app/src/main/res/values/strings.xml:hint_alarm
+msgctxt "hint_alarm"
+msgid "Te avisa al empezar la franja y, si al acabar no lo has registrado, suena la alarma hasta que acerques la pegatina."
+msgstr "It notifies you when the time window starts and, if you haven't recorded it when it ends, the alarm rings until you hold the sticker to the phone."
+
+#: app/src/main/res/values/strings.xml:hint_notif_only
+msgctxt "hint_notif_only"
+msgid "Te avisa con una notificación al empezar la franja. Si al acabar no lo has registrado, no suena nada: queda como «no realizado» y te llega otra notificación."
+msgstr "It notifies you with a notification when the time window starts. If you haven't recorded it when it ends, nothing rings: it is marked as «not done» and you get another notification."
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:sec_measures
+msgctxt "sec_measures"
+msgid "Qué se mide"
+msgstr "What is measured"
+
+#: app/src/main/res/values/strings.xml:hint_measure_form
+msgctxt "hint_measure_form"
+msgid "Al acercar la pegatina se abre un formulario para apuntar los valores. La toma cuenta al guardarlos."
+msgstr "Holding the sticker to the phone opens a form to write down the values. The dose counts when you save them."
+
+#: app/src/main/res/values/strings.xml:hint_bp_units
+msgctxt "hint_bp_units"
+msgid "ℹ La tensión se apunta en mmHg, tal como la marca el aparato: por ejemplo 120 y 80, no 12 y 8."
+msgstr "ℹ Blood pressure is entered in mmHg, as shown by the device: for example 120 and 80, not 12 and 8."
+
+#. Campo
+#: app/src/main/res/values/strings.xml:name
+msgctxt "name"
+msgid "Nombre"
+msgstr "Name"
+
+#. Ejemplo de nombre
+#: app/src/main/res/values/strings.xml:ph_medication
+msgctxt "ph_medication"
+msgid "p.ej. Ibuprofeno 600"
+msgstr "e.g. Ibuprofen 600"
+
+#. Ejemplo de nombre
+#: app/src/main/res/values/strings.xml:ph_supplement
+msgctxt "ph_supplement"
+msgid "p.ej. Magnesio"
+msgstr "e.g. Magnesium"
+
+#. Ejemplo de nombre
+#: app/src/main/res/values/strings.xml:ph_measurement
+msgctxt "ph_measurement"
+msgid "p.ej. Tensión"
+msgstr "e.g. Blood pressure"
+
+#. Ejemplo de nombre
+#: app/src/main/res/values/strings.xml:ph_habit
+msgctxt "ph_habit"
+msgid "p.ej. Lavarme los dientes"
+msgstr "e.g. Brush my teeth"
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:sec_tag
+msgctxt "sec_tag"
+msgid "Etiqueta NFC"
+msgstr "NFC tag"
+
+#: app/src/main/res/values/strings.xml:tag_waiting
+msgctxt "tag_waiting"
+msgid "Acerca la pegatina al móvil…"
+msgstr "Hold the sticker to the phone…"
+
+#. Sin pegatina asignada
+#: app/src/main/res/values/strings.xml:tag_none
+msgctxt "tag_none"
+msgid "Sin asignar"
+msgstr "Not assigned"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:scan
+msgctxt "scan"
+msgid "Escanear"
+msgstr "Scan"
+
+#. Título de sección: cuándo toca
+#: app/src/main/res/values/strings.xml:sec_schedule
+msgctxt "sec_schedule"
+msgid "Pauta"
+msgstr "Schedule"
+
+#: app/src/main/res/values/strings.xml:hint_daily
+msgctxt "hint_daily"
+msgid "Todos los días."
+msgstr "Every day."
+
+#. Antes del número en «Cada [2] días»
+#: app/src/main/res/values/strings.xml:every
+msgctxt "every"
+msgid "Cada"
+msgstr "Every"
+
+#. Después del número 2 en «Cada 2 días (alternos)»
+#: app/src/main/res/values/strings.xml:days_alternate
+msgctxt "days_alternate"
+msgid "días (alternos)"
+msgstr "days (every other day)"
+
+#. Después del número en «Cada 3 días»
+#: app/src/main/res/values/strings.xml:days
+msgctxt "days"
+msgid "días"
+msgstr "days"
+
+#. %1$s = día
+#: app/src/main/res/values/strings.xml:hint_interval
+msgctxt "hint_interval"
+msgid "Toca en el calendario el día de la primera toma (ahora: %1$s)."
+msgstr "Tap the calendar on the day of the first dose (currently: %1$s)."
+
+#. %1$d = número
+#: app/src/main/res/values/strings.xml:hint_dates
+msgctxt "hint_dates"
+msgid "Toca en el calendario los días en los que hay toma (%1$d marcados)."
+msgstr "Tap the calendar on the days with a dose (%1$d marked)."
+
+#: app/src/main/res/values/strings.xml:hint_on_demand
+msgctxt "hint_on_demand"
+msgid "Sin horario ni alarma. Cada vez que lo hagas, escanea la pegatina y quedará registrado con la hora, para llevar la cuenta."
+msgstr "No schedule or alarm. Each time you do it, scan the sticker and it will be recorded with the time, to keep count."
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:sec_one_slot
+msgctxt "sec_one_slot"
+msgid "Horario de la toma"
+msgstr "Dose time"
+
+#. Título de sección. %1$d = número de tomas
+#: app/src/main/res/values/strings.xml:sec_slots
+msgctxt "sec_slots"
+msgid "Tomas del día (%1$d)"
+msgstr "Today's doses (%1$d)"
+
+#. %1$s = hora
+#: app/src/main/res/values/strings.xml:err_max_start
+msgctxt "err_max_start"
+msgid "La hora de inicio máxima es %1$s."
+msgstr "The latest start time is %1$s."
+
+#. %1$s = hora
+#: app/src/main/res/values/strings.xml:end_adjusted
+msgctxt "end_adjusted"
+msgid "Hora de fin ajustada a las %1$s."
+msgstr "End time adjusted to %1$s."
+
+#. Botón con hora de inicio
+#: app/src/main/res/values/strings.xml:from_time
+msgctxt "from_time"
+msgid "Desde %1$s"
+msgstr "From %1$s"
+
+#. Botón con hora de fin
+#: app/src/main/res/values/strings.xml:to_time
+msgctxt "to_time"
+msgid "Hasta %1$s"
+msgstr "Until %1$s"
+
+#. %1$s y %2$s = horas
+#: app/src/main/res/values/strings.xml:err_end_before
+msgctxt "err_end_before"
+msgid "La hora de fin no puede ser anterior a la de inicio (%1$s). Elige una hora a partir de las %2$s."
+msgstr "The end time cannot be earlier than the start time (%1$s). Choose a time from %2$s onwards."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:add_slot
+msgctxt "add_slot"
+msgid "+ Añadir toma"
+msgstr "+ Add dose"
+
+#: app/src/main/res/values/strings.xml:hint_slot_notif_only
+msgctxt "hint_slot_notif_only"
+msgid "Solo notificación: no sonará ninguna alarma."
+msgstr "Notification only: no alarm will ring."
+
+#. %1$s = hora
+#: app/src/main/res/values/strings.xml:hint_slot_one
+msgctxt "hint_slot_one"
+msgid "Si a las %1$s no has escaneado la pegatina, sonará la alarma."
+msgstr "If you haven't scanned the sticker by %1$s, the alarm will ring."
+
+#: app/src/main/res/values/strings.xml:hint_slots_many
+msgctxt "hint_slots_many"
+msgid "Con la misma pegatina se registra la toma que esté en curso. Cada una tiene su propia alarma al acabar su franja. Las franjas no pueden solaparse."
+msgstr "The same sticker records whichever dose is in progress. Each one has its own alarm when its time window ends. Time windows cannot overlap."
+
+#: app/src/main/res/values/strings.xml:delete_again
+msgctxt "delete_again"
+msgid "Pulsa otra vez para eliminar"
+msgstr "Tap again to delete"
+
+#. Botón para borrar el elemento
+#: app/src/main/res/values/strings.xml:delete_item
+msgctxt "delete_item"
+msgid "Eliminar"
+msgstr "Delete"
+
+#. %1$s = otro elemento; %2$s = día; %3$s y %4$s = franjas
+#: app/src/main/res/values/strings.xml:shared_tag_text
+msgctxt "shared_tag_text"
+msgid ""
+"«%1$s» usa la misma pegatina y también toca: %2$s (%3$s y %4$s). Al acercar la pegatina se marcarían los dos a la vez.\n"
+"\n"
+"Si son turnos distintos, revisa que sus días o sus horas no coincidan."
+msgstr ""
+"«%1$s» uses the same sticker and is also due: %2$s (%3$s and %4$s). Holding the sticker to the phone would mark both at once.\n"
+"\n"
+"If they are different shifts, check that their days or times do not coincide."
+
+#. Título
+#: app/src/main/res/values/strings.xml:alarm_settings
+msgctxt "alarm_settings"
+msgid "Ajustes de la alarma"
+msgstr "Alarm settings"
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:sec_sound
+msgctxt "sec_sound"
+msgid "Sonido"
+msgstr "Sound"
+
+#. %1$s = nombre del sonido
+#: app/src/main/res/values/strings.xml:current_sound
+msgctxt "current_sound"
+msgid "Actual: %1$s"
+msgstr "Current: %1$s"
+
+#. Opción
+#: app/src/main/res/values/strings.xml:sound_ringtone
+msgctxt "sound_ringtone"
+msgid "Tono de alarma del móvil…"
+msgstr "Phone's alarm tone…"
+
+#. Opción
+#: app/src/main/res/values/strings.xml:sound_file
+msgctxt "sound_file"
+msgid "Archivo de audio…"
+msgstr "Audio file…"
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:sec_duration
+msgctxt "sec_duration"
+msgid "Duración"
+msgstr "Duration"
+
+#. Campo (minutos)
+#: app/src/main/res/values/strings.xml:max_ringing
+msgctxt "max_ringing"
+msgid "Tiempo máximo sonando"
+msgstr "Maximum ringing time"
+
+#: app/src/main/res/values/strings.xml:hint_max
+msgctxt "hint_max"
+msgid "0 = suena sin límite hasta escanear la pegatina."
+msgstr "0 = rings with no limit until you scan the sticker."
+
+#. Campo (minutos)
+#: app/src/main/res/values/strings.xml:repeat_every
+msgctxt "repeat_every"
+msgid "Repetir cada"
+msgstr "Repeat every"
+
+#. Campo: número de repeticiones
+#: app/src/main/res/values/strings.xml:times
+msgctxt "times"
+msgid "Veces"
+msgstr "Times"
+
+#: app/src/main/res/values/strings.xml:hint_repeat
+msgctxt "hint_repeat"
+msgid "Si nadie la apaga, vuelve a sonar pasado ese tiempo. Al acabar las repeticiones la toma queda como «no tomada» (0 = no repetir)."
+msgstr "If nobody turns it off, it rings again after that time. When the repeats are over the dose is marked as «not taken» (0 = no repeat)."
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:sec_test
+msgctxt "sec_test"
+msgid "Probar"
+msgstr "Test"
+
+#: app/src/main/res/values/strings.xml:hint_test
+msgctxt "hint_test"
+msgid "Guarda estos ajustes y hace sonar la alarma. Se para con «Detener prueba» o acercando cualquier pegatina. No afecta a ninguna toma."
+msgstr "Saves these settings and rings the alarm. It stops with «Stop test» or by holding any sticker to the phone. It does not affect any dose."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:test_alarm
+msgctxt "test_alarm"
+msgid "🔔 Probar alarma"
+msgstr "🔔 Test alarm"
+
+#. Título de sección (modo No molestar de Android)
+#: app/src/main/res/values/strings.xml:sec_dnd
+msgctxt "sec_dnd"
+msgid "No molestar"
+msgstr "Do Not Disturb"
+
+#: app/src/main/res/values/strings.xml:dnd_ok
+msgctxt "dnd_ok"
+msgid "✔ La alarma sonará aunque esté activado No molestar."
+msgstr "✔ The alarm will ring even when Do Not Disturb is on."
+
+#: app/src/main/res/values/strings.xml:dnd_hint
+msgctxt "dnd_hint"
+msgid "Para que suene aunque tengas No molestar con las alarmas bloqueadas, da acceso a MediTag."
+msgstr "For it to ring even when Do Not Disturb blocks alarms, give MediTag access."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:dnd_allow
+msgctxt "dnd_allow"
+msgid "Permitir acceso a No molestar"
+msgstr "Allow Do Not Disturb access"
+
+#. Motivo técnico del fallo al buscar actualizaciones. %1$d = código HTTP
+#: app/src/main/res/values/strings.xml:reason_http
+msgctxt "reason_http"
+msgid "respuesta %1$d de GitHub"
+msgstr "GitHub response %1$d"
+
+#. Motivo del fallo
+#: app/src/main/res/values/strings.xml:reason_offline
+msgctxt "reason_offline"
+msgid "sin conexión"
+msgstr "no connection"
+
+#. Motivo del fallo
+#: app/src/main/res/values/strings.xml:reason_unknown
+msgctxt "reason_unknown"
+msgid "error desconocido"
+msgstr "unknown error"
+
+#: app/src/main/res/values/strings.xml:exported_summary
+msgctxt "exported_summary"
+msgid "Exportados %1$d elementos, %2$d registros del historial y %3$d mediciones"
+msgstr "Exported %1$d items, %2$d history entries and %3$d measurements"
+
+#. Título
+#: app/src/main/res/values/strings.xml:about_title
+msgctxt "about_title"
+msgid "Acerca de MediTag"
+msgstr "About MediTag"
+
+#. %1$s = número de versión
+#: app/src/main/res/values/strings.xml:version_x
+msgctxt "version_x"
+msgid "Versión %1$s"
+msgstr "Version %1$s"
+
+#: app/src/main/res/values/strings.xml:about_intro
+msgctxt "about_intro"
+msgid "Te ayuda a no olvidar la medicación y a comprobar que de verdad la has tomado, con pegatinas NFC."
+msgstr "It helps you not to forget your medication and to check that you've really taken it, using NFC stickers."
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:about_features_title
+msgctxt "about_features_title"
+msgid "Qué puede hacer"
+msgstr "What it can do"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_1
+msgctxt "feat_1"
+msgid "💊🌿🩺✅ Medicamentos, complementos, mediciones y hábitos"
+msgstr "💊🌿🩺✅ Medications, supplements, measurements and habits"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_2
+msgctxt "feat_2"
+msgid "🏷️ Registrar acercando el móvil a la pegatina NFC"
+msgstr "🏷️ Record by holding the phone to the NFC sticker"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_3
+msgctxt "feat_3"
+msgid "🕒 Varias tomas al día con una sola pegatina"
+msgstr "🕒 Several doses a day with a single sticker"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_4
+msgctxt "feat_4"
+msgid "📅 Pautas: cada día, días de la semana, cada N días, fechas concretas o a demanda"
+msgstr "📅 Schedules: every day, days of the week, every N days, specific dates or on demand"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_5
+msgctxt "feat_5"
+msgid "🔔 Alarma que no para hasta registrarlo; sonido, duración y repeticiones a tu gusto"
+msgstr "🔔 An alarm that won't stop until it's recorded; sound, duration and repeats as you like"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_6
+msgctxt "feat_6"
+msgid "⚠️ Aviso de toma no realizada al coger el móvil"
+msgstr "⚠️ Missed-dose notice when you pick up the phone"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_7
+msgctxt "feat_7"
+msgid "🩺 Tensión, saturación, glucemia, peso y temperatura"
+msgstr "🩺 Blood pressure, saturation, glucose, weight and temperature"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_8
+msgctxt "feat_8"
+msgid "📊 Informes para el médico en Excel o PDF con gráficas"
+msgstr "📊 Reports for the doctor in Excel or PDF with charts"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_9
+msgctxt "feat_9"
+msgid "📌 Anclar elementos arriba de la lista"
+msgstr "📌 Pin items to the top of the list"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_10
+msgctxt "feat_10"
+msgid "💾 Copia de seguridad y avisos de versiones nuevas"
+msgstr "💾 Backup and new-version notices"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_11
+msgctxt "feat_11"
+msgid "🌐 En castellano, euskera e inglés"
+msgstr "🌐 In Spanish, Basque and English"
+
+#: app/src/main/res/values/strings.xml:about_license
+msgctxt "about_license"
+msgid "Software libre bajo licencia GNU GPL v3. Sin anuncios; tus datos se quedan en tu móvil."
+msgstr "Free software under the GNU GPL v3 licence. No ads; your data stays on your phone."
+
+#. Interruptor
+#: app/src/main/res/values/strings.xml:auto_update_switch
+msgctxt "auto_update_switch"
+msgid "Comprobar actualizaciones cada semana"
+msgstr "Check for updates every week"
+
+#. Va delante de «Última comprobación…» (termina con espacio)
+#: app/src/main/res/values/strings.xml:auto_update_on
+msgctxt "auto_update_on"
+msgid "Si hay versión nueva, te llega una notificación. "
+msgstr "If there's a new version, you'll get a notification. "
+
+#. %1$s = fecha y resultado
+#: app/src/main/res/values/strings.xml:last_check
+msgctxt "last_check"
+msgid "Última comprobación: %1$s"
+msgstr "Last check: %1$s"
+
+#: app/src/main/res/values/strings.xml:last_check_none
+msgctxt "last_check_none"
+msgid "todavía ninguna"
+msgstr "none yet"
+
+#. Botón mientras comprueba
+#: app/src/main/res/values/strings.xml:checking
+msgctxt "checking"
+msgid "Comprobando…"
+msgstr "Checking…"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:check_updates
+msgctxt "check_updates"
+msgid "Buscar actualizaciones"
+msgstr "Check for updates"
+
+#. %1$s = versión
+#: app/src/main/res/values/strings.xml:up_to_date
+msgctxt "up_to_date"
+msgid "✔ Tienes la última versión (%1$s)."
+msgstr "✔ You have the latest version (%1$s)."
+
+#. %1$s = versión
+#: app/src/main/res/values/strings.xml:new_version
+msgctxt "new_version"
+msgid "Hay una versión nueva: %1$s"
+msgstr "A new version is available: %1$s"
+
+#: app/src/main/res/values/strings.xml:new_version_hint
+msgctxt "new_version_hint"
+msgid "Descárgala e instálala encima: no se pierde nada. Por si acaso, haz antes una copia de seguridad."
+msgstr "Download it and install it over the current one: nothing is lost. Just in case, make a backup first."
+
+#. Botón. %1$s = versión
+#: app/src/main/res/values/strings.xml:download_x
+msgctxt "download_x"
+msgid "Descargar %1$s"
+msgstr "Download %1$s"
+
+#. %1$s = motivo
+#: app/src/main/res/values/strings.xml:check_failed
+msgctxt "check_failed"
+msgid "No se pudo comprobar (%1$s). Revisa la conexión a internet."
+msgstr "Could not check (%1$s). Check your internet connection."
+
+#. Botón. El manual está en castellano
+#: app/src/main/res/values/strings.xml:manual
+msgctxt "manual"
+msgid "📖 Manual de uso (PDF)"
+msgstr "📖 User guide (PDF, in Spanish)"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:source_code
+msgctxt "source_code"
+msgid "Código fuente en GitHub"
+msgstr "Source code on GitHub"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:report_issue
+msgctxt "report_issue"
+msgid "Informar de un problema"
+msgstr "Report a problem"
+
+#. Título
+#: app/src/main/res/values/strings.xml:backup_title
+msgctxt "backup_title"
+msgid "Copia de seguridad"
+msgstr "Backup"
+
+#. Aviso breve
+#: app/src/main/res/values/strings.xml:backup_running
+msgctxt "backup_running"
+msgid "Haciendo la copia…"
+msgstr "Making the backup…"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:backup_now
+msgctxt "backup_now"
+msgid "💾 Hacer una copia ahora"
+msgstr "💾 Back up now"
+
+#. %1$s = fecha y hora; %2$s = resultado
+#: app/src/main/res/values/strings.xml:last_backup
+msgctxt "last_backup"
+msgid "Última copia: %1$s · %2$s"
+msgstr "Last backup: %1$s · %2$s"
+
+#: app/src/main/res/values/strings.xml:backup_intro
+msgctxt "backup_intro"
+msgid "Guarda en un archivo los elementos (con su pauta y su pegatina), el historial y las mediciones, o recupéralos desde uno."
+msgstr "Saves the items (with their schedule and sticker), the history and the measurements to a file, or restores them from one."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:export_file
+msgctxt "export_file"
+msgid "Exportar a archivo…"
+msgstr "Export to file…"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:import_file
+msgctxt "import_file"
+msgid "Importar desde archivo…"
+msgstr "Import from file…"
+
+#: app/src/main/res/values/strings.xml:import_warning
+msgctxt "import_warning"
+msgid "Importar sustituye los elementos, el historial y las mediciones actuales. El sonido de alarma elegido no se incluye."
+msgstr "Importing replaces the current items, history and measurements. The chosen alarm sound is not included."
+
+#. Interruptor
+#: app/src/main/res/values/strings.xml:auto_backup
+msgctxt "auto_backup"
+msgid "Copia automática"
+msgstr "Automatic backup"
+
+#: app/src/main/res/values/strings.xml:auto_backup_hint
+msgctxt "auto_backup_hint"
+msgid "Guarda la copia sola, cada cierto tiempo, en una carpeta que elijas: por ejemplo una carpeta de Google Drive (aparece en el selector si tienes la app de Drive), OneDrive o del propio móvil. MediTag no inicia sesión en ningún sitio."
+msgstr "Saves the backup by itself, every so often, in a folder you choose: for example a Google Drive folder (it appears in the picker if you have the Drive app), OneDrive or the phone itself. MediTag does not sign in anywhere."
+
+#. %1$s = nombre de la carpeta
+#: app/src/main/res/values/strings.xml:folder_x
+msgctxt "folder_x"
+msgid "Carpeta: %1$s"
+msgstr "Folder: %1$s"
+
+#. Carpeta sin elegir
+#: app/src/main/res/values/strings.xml:folder_none
+msgctxt "folder_none"
+msgid "sin elegir"
+msgstr "not chosen"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:choose
+msgctxt "choose"
+msgid "Elegir…"
+msgstr "Choose…"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:change
+msgctxt "change"
+msgid "Cambiar…"
+msgstr "Change…"
+
+#. Frecuencia de la copia
+#: app/src/main/res/values/strings.xml:every_day
+msgctxt "every_day"
+msgid "Cada día"
+msgstr "Every day"
+
+#. Frecuencia de la copia
+#: app/src/main/res/values/strings.xml:every_week
+msgctxt "every_week"
+msgid "Cada semana"
+msgstr "Every week"
+
+#. Casilla
+#: app/src/main/res/values/strings.xml:include_excel
+msgctxt "include_excel"
+msgid "Incluir también el Excel para el médico"
+msgstr "Also include the Excel file for the doctor"
+
+#. Campo
+#: app/src/main/res/values/strings.xml:copies_kept
+msgctxt "copies_kept"
+msgid "Copias que se conservan"
+msgstr "Backups kept"
+
+#: app/src/main/res/values/strings.xml:oldest_deleted
+msgctxt "oldest_deleted"
+msgid "Las más antiguas se borran solas."
+msgstr "The oldest ones are deleted automatically."
+
+#. Título
+#: app/src/main/res/values/strings.xml:import_q
+msgctxt "import_q"
+msgid "¿Importar copia?"
+msgstr "Import backup?"
+
+#. %1$s = « del 05/11/2026 10:00» o vacío; %2$d = elementos; %3$s = « (nombres)» o vacío; %4$d = registros; %5$d = mediciones
+#: app/src/main/res/values/strings.xml:import_text
+msgctxt "import_text"
+msgid ""
+"La copia%1$s contiene %2$d elementos%3$s, %4$d registros del historial y %5$d mediciones.\n"
+"\n"
+"Se sustituirán los datos actuales."
+msgstr ""
+"The backup%1$s contains %2$d items%3$s, %4$d history entries and %5$d measurements.\n"
+"\n"
+"The current data will be replaced."
+
+#. Fecha de la copia (empieza con espacio). %1$s = fecha
+#: app/src/main/res/values/strings.xml:import_of_date
+msgctxt "import_of_date"
+msgid " del %1$s"
+msgstr " from %1$s"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:import
+msgctxt "import"
+msgid "Importar"
+msgstr "Import"
+
+#. Periodo del informe
+#: app/src/main/res/values/strings.xml:period_30d
+msgctxt "period_30d"
+msgid "30 días"
+msgstr "30 days"
+
+#. Periodo del informe
+#: app/src/main/res/values/strings.xml:period_3m
+msgctxt "period_3m"
+msgid "3 meses"
+msgstr "3 months"
+
+#. Periodo del informe
+#: app/src/main/res/values/strings.xml:period_12m
+msgctxt "period_12m"
+msgid "12 meses"
+msgstr "12 months"
+
+#. Periodo del informe
+#: app/src/main/res/values/strings.xml:period_all
+msgctxt "period_all"
+msgid "Todo"
+msgstr "All"
+
+#. Grupo del informe (y nombre de hoja de Excel: máx. 31 caracteres)
+#: app/src/main/res/values/strings.xml:grp_medication
+msgctxt "grp_medication"
+msgid "Medicación"
+msgstr "Medication"
+
+#. Grupo del informe (y nombre de hoja de Excel)
+#: app/src/main/res/values/strings.xml:grp_supplements
+msgctxt "grp_supplements"
+msgid "Complementos"
+msgstr "Supplements"
+
+#. Grupo del informe
+#: app/src/main/res/values/strings.xml:grp_measurements
+msgctxt "grp_measurements"
+msgid "Mediciones"
+msgstr "Measurements"
+
+#. Grupo del informe (y nombre de hoja de Excel)
+#: app/src/main/res/values/strings.xml:grp_habits
+msgctxt "grp_habits"
+msgid "Hábitos"
+msgstr "Habits"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_date
+msgctxt "col_date"
+msgid "Fecha"
+msgstr "Date"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_time
+msgctxt "col_time"
+msgid "Hora"
+msgstr "Time"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_event
+msgctxt "col_event"
+msgid "Evento"
+msgstr "Event"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_name
+msgctxt "col_name"
+msgid "Nombre"
+msgstr "Name"
+
+#. Columna: franja horaria
+#: app/src/main/res/values/strings.xml:col_slot
+msgctxt "col_slot"
+msgid "Toma"
+msgstr "Dose"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_detail
+msgctxt "col_detail"
+msgid "Detalle"
+msgstr "Details"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_note
+msgctxt "col_note"
+msgid "Nota"
+msgstr "Note"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_item
+msgctxt "col_item"
+msgid "Elemento"
+msgstr "Item"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_sys
+msgctxt "col_sys"
+msgid "Sistólica (mmHg)"
+msgstr "Systolic (mmHg)"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_dia
+msgctxt "col_dia"
+msgid "Diastólica (mmHg)"
+msgstr "Diastolic (mmHg)"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_pulse
+msgctxt "col_pulse"
+msgid "Pulso (lpm)"
+msgstr "Pulse (bpm)"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_spo2
+msgctxt "col_spo2"
+msgid "SatO₂ (%)"
+msgstr "SpO₂ (%)"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_glucose
+msgctxt "col_glucose"
+msgid "Glucosa (mg/dL)"
+msgstr "Glucose (mg/dL)"
+
+#. Columna: momento de la glucemia
+#: app/src/main/res/values/strings.xml:col_moment
+msgctxt "col_moment"
+msgid "Momento"
+msgstr "Timing"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_weight
+msgctxt "col_weight"
+msgid "Peso (kg)"
+msgstr "Weight (kg)"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_temp
+msgctxt "col_temp"
+msgid "Temperatura (°C)"
+msgstr "Temperature (°C)"
+
+#. Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ])
+#: app/src/main/res/values/strings.xml:sh_bp
+msgctxt "sh_bp"
+msgid "Tensión"
+msgstr "Blood pressure"
+
+#. Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ])
+#: app/src/main/res/values/strings.xml:sh_spo2
+msgctxt "sh_spo2"
+msgid "Saturación"
+msgstr "Saturation"
+
+#. Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ])
+#: app/src/main/res/values/strings.xml:sh_glucose
+msgctxt "sh_glucose"
+msgid "Glucemia"
+msgstr "Glucose"
+
+#. Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ])
+#: app/src/main/res/values/strings.xml:sh_weight
+msgctxt "sh_weight"
+msgid "Peso"
+msgstr "Weight"
+
+#. Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ])
+#: app/src/main/res/values/strings.xml:sh_temp
+msgctxt "sh_temp"
+msgid "Temperatura"
+msgstr "Temperature"
+
+#. Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ])
+#: app/src/main/res/values/strings.xml:sh_measure_log
+msgctxt "sh_measure_log"
+msgid "Mediciones (registro)"
+msgstr "Measurements (log)"
+
+#. Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ])
+#: app/src/main/res/values/strings.xml:sh_empty
+msgctxt "sh_empty"
+msgid "Sin datos"
+msgstr "No data"
+
+#: app/src/main/res/values/strings.xml:no_data
+msgctxt "no_data"
+msgid "No hay datos en el periodo elegido"
+msgstr "There is no data in the chosen period"
+
+#. %1$d = registros; %2$d = hojas
+#: app/src/main/res/values/strings.xml:exported_rows
+msgctxt "exported_rows"
+msgid "Exportados %1$d registros en %2$d hojas"
+msgstr "Exported %1$d records in %2$d sheets"
+
+#. Título
+#: app/src/main/res/values/strings.xml:reports_title
+msgctxt "reports_title"
+msgid "📊 Informes"
+msgstr "📊 Reports"
+
+#: app/src/main/res/values/strings.xml:reports_intro
+msgctxt "reports_intro"
+msgid "Crea un informe con tus tomas y mediciones para llevárselo o enviárselo a tu médico."
+msgstr "Create a report with your doses and measurements to take or send to your doctor."
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:period
+msgctxt "period"
+msgid "Periodo"
+msgstr "Period"
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:include
+msgctxt "include"
+msgid "Qué incluir"
+msgstr "What to include"
+
+#. Descripción del botón Excel
+#: app/src/main/res/values/strings.xml:excel_sub
+msgctxt "excel_sub"
+msgid "Todos los datos, una hoja para cada cosa"
+msgstr "All the data, one sheet for each thing"
+
+#. Descripción del botón PDF
+#: app/src/main/res/values/strings.xml:pdf_sub
+msgctxt "pdf_sub"
+msgid "Informe con resumen, gráficas y tablas"
+msgstr "Report with summary, charts and tables"
+
+#. %1$d = número de apuntes
+#: app/src/main/res/values/strings.xml:history_n
+msgctxt "history_n"
+msgid "Historial (%1$d)"
+msgstr "History (%1$d)"
+
+#: app/src/main/res/values/strings.xml:history_kept
+msgctxt "history_kept"
+msgid "Se guarda el último año; las mediciones se guardan siempre."
+msgstr "The last year is kept; measurements are always kept."
+
+#: app/src/main/res/values/strings.xml:history_empty
+msgctxt "history_empty"
+msgid "Todavía no hay nada registrado."
+msgstr "Nothing has been recorded yet."
+
+#. Título del informe PDF
+#: app/src/main/res/values/strings.xml:pdf_title
+msgctxt "pdf_title"
+msgid "Informe de seguimiento"
+msgstr "Follow-up report"
+
+#. %1$s = fecha; %2$s = hora
+#: app/src/main/res/values/strings.xml:pdf_generated
+msgctxt "pdf_generated"
+msgid "Generado con MediTag el %1$s a las %2$s"
+msgstr "Generated with MediTag on %1$s at %2$s"
+
+#: app/src/main/res/values/strings.xml:pdf_period_all
+msgctxt "pdf_period_all"
+msgid "Todo el historial disponible"
+msgstr "All available history"
+
+#. %1$s y %2$s = fechas
+#: app/src/main/res/values/strings.xml:pdf_period_range
+msgctxt "pdf_period_range"
+msgid "Del %1$s al %2$s"
+msgstr "From %1$s to %2$s"
+
+#: app/src/main/res/values/strings.xml:pdf_period
+msgctxt "pdf_period"
+msgid "Periodo: %1$s"
+msgstr "Period: %1$s"
+
+#. %1$s = lista de grupos
+#: app/src/main/res/values/strings.xml:pdf_includes
+msgctxt "pdf_includes"
+msgid "Incluye: %1$s"
+msgstr "Includes: %1$s"
+
+#: app/src/main/res/values/strings.xml:pdf_disclaimer
+msgctxt "pdf_disclaimer"
+msgid "Datos introducidos por el propio paciente con la app MediTag. Las tomas se registran al acercar el móvil a una pegatina NFC del envase; las mediciones las teclea el paciente a partir de su aparato. La app no interpreta los valores."
+msgstr "Data entered by the patients themselves with the MediTag app. Doses are recorded by holding the phone to an NFC sticker on the package; measurements are typed in by the patient from their device. The app does not interpret the values."
+
+#. Título de sección y columna
+#: app/src/main/res/values/strings.xml:pdf_compliance
+msgctxt "pdf_compliance"
+msgid "Cumplimiento"
+msgstr "Adherence"
+
+#. Celda de la columna Cumplimiento
+#: app/src/main/res/values/strings.xml:pdf_on_demand
+msgctxt "pdf_on_demand"
+msgid "a demanda"
+msgstr "on demand"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:pdf_col_done
+msgctxt "pdf_col_done"
+msgid "Hechas"
+msgstr "Done"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:pdf_col_late
+msgctxt "pdf_col_late"
+msgid "Con retraso"
+msgstr "Late"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:pdf_col_cancelled
+msgctxt "pdf_col_cancelled"
+msgid "Canceladas"
+msgstr "Cancelled"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:pdf_col_missed
+msgctxt "pdf_col_missed"
+msgid "No realizadas"
+msgstr "Not done"
+
+#: app/src/main/res/values/strings.xml:pdf_compliance_note
+msgctxt "pdf_compliance_note"
+msgid "Cumplimiento = hechas (incluidas con retraso) ÷ (hechas + no realizadas). Las canceladas por el paciente no cuentan como incumplimiento."
+msgstr "Adherence = done (including late) ÷ (done + not done). Doses cancelled by the patient do not count as non-adherence."
+
+#. Título
+#: app/src/main/res/values/strings.xml:pdf_incidents
+msgctxt "pdf_incidents"
+msgid "Incidencias (no realizadas, canceladas o con retraso)"
+msgstr "Incidents (not done, cancelled or late)"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:pdf_col_incident
+msgctxt "pdf_col_incident"
+msgid "Incidencia"
+msgstr "Incident"
+
+#. %1$s, %2$s, %3$s = números
+#: app/src/main/res/values/strings.xml:pdf_stats
+msgctxt "pdf_stats"
+msgid "media %1$s, mínimo %2$s, máximo %3$s"
+msgstr "mean %1$s, minimum %2$s, maximum %3$s"
+
+#: app/src/main/res/values/strings.xml:pdf_bp_summary
+msgctxt "pdf_bp_summary"
+msgid "%1$d mediciones · media %2$s/%3$s mmHg"
+msgstr "%1$d measurements · mean %2$s/%3$s mmHg"
+
+#. Serie de la gráfica y columna
+#: app/src/main/res/values/strings.xml:pdf_sys
+msgctxt "pdf_sys"
+msgid "Sistólica"
+msgstr "Systolic"
+
+#. Serie de la gráfica y columna
+#: app/src/main/res/values/strings.xml:pdf_dia
+msgctxt "pdf_dia"
+msgid "Diastólica"
+msgstr "Diastolic"
+
+#. Serie y columna
+#: app/src/main/res/values/strings.xml:pdf_pulse
+msgctxt "pdf_pulse"
+msgid "Pulso"
+msgstr "Pulse"
+
+#. «Sistólica: media 120, mínimo… mmHg». %1$s = nombre; %2$s = estadísticas; %3$s = unidad
+#: app/src/main/res/values/strings.xml:pdf_line
+msgctxt "pdf_line"
+msgid "%1$s: %2$s %3$s"
+msgstr "%1$s: %2$s %3$s"
+
+#. %2$s = estadísticas; %% = signo de porcentaje
+#: app/src/main/res/values/strings.xml:pdf_spo2_summary
+msgctxt "pdf_spo2_summary"
+msgid "%1$d mediciones · SatO₂: %2$s %%"
+msgstr "%1$d measurements · SpO₂: %2$s %%"
+
+#. %1$d = número; %2$s = estadísticas; %3$s = unidad
+#: app/src/main/res/values/strings.xml:pdf_n_readings
+msgctxt "pdf_n_readings"
+msgid "%1$d mediciones · %2$s %3$s"
+msgstr "%1$d measurements · %2$s %3$s"
+
+#. Momento de la glucemia no indicado
+#: app/src/main/res/values/strings.xml:pdf_not_stated
+msgctxt "pdf_not_stated"
+msgid "Sin indicar"
+msgstr "Not stated"
+
+#. %1$s = momento; %2$d = número; %3$s = media
+#: app/src/main/res/values/strings.xml:pdf_gl_ctx
+msgctxt "pdf_gl_ctx"
+msgid "%1$s: %2$d · media %3$s mg/dL"
+msgstr "%1$s: %2$d · mean %3$s mg/dL"
+
+#. %4$s = diferencia con signo
+#: app/src/main/res/values/strings.xml:pdf_weight_summary
+msgctxt "pdf_weight_summary"
+msgid "%1$d mediciones · primera %2$s kg, última %3$s kg (%4$s kg)"
+msgstr "%1$d measurements · first %2$s kg, last %3$s kg (%4$s kg)"
+
+#: app/src/main/res/values/strings.xml:pdf_no_data
+msgctxt "pdf_no_data"
+msgid "No hay datos en el periodo elegido."
+msgstr "There is no data in the chosen period."
+
+#: app/src/main/res/values/strings.xml:pdf_created_one
+msgctxt "pdf_created_one"
+msgid "Informe PDF creado (1 página)"
+msgstr "PDF report created (1 page)"
+
+#: app/src/main/res/values/strings.xml:pdf_created
+msgctxt "pdf_created"
+msgid "Informe PDF creado (%1$d páginas)"
+msgstr "PDF report created (%1$d pages)"
+
+#: app/src/main/res/values/strings.xml:pdf_created_empty
+msgctxt "pdf_created_empty"
+msgid "Informe creado, pero no hay datos en el periodo elegido"
+msgstr "Report created, but there is no data in the chosen period"
+
+#. Pie de página
+#: app/src/main/res/values/strings.xml:pdf_footer
+msgctxt "pdf_footer"
+msgid "MediTag · Informe de seguimiento"
+msgstr "MediTag · Follow-up report"
+
+#. Pie de página
+#: app/src/main/res/values/strings.xml:pdf_page
+msgctxt "pdf_page"
+msgid "Página %1$d"
+msgstr "Page %1$d"
+
+#: app/src/main/res/values/strings.xml:not_a_backup
+msgctxt "not_a_backup"
+msgid "El archivo no es una copia de MediTag"
+msgstr "The file is not a MediTag backup"

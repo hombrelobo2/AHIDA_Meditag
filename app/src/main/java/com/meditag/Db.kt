@@ -26,12 +26,12 @@ data class Event(
 ) {
     val time: LocalDateTime get() = LocalDateTime.ofInstant(Instant.ofEpochMilli(ts), ZoneId.systemDefault())
 
-    /** Texto para la pantalla de historial. */
-    fun display(): String {
-        val sb = StringBuilder(time.format(STAMP)).append(" · ").append(event)
+    /** Texto para la pantalla de historial (en el idioma de la app). */
+    fun display(ctx: Context): String {
+        val sb = StringBuilder(time.format(STAMP)).append(" · ").append(eventLabel(ctx, event))
         if (itemName.isNotEmpty()) sb.append(": ").append(itemName)
         if (slot.isNotEmpty()) sb.append(" (").append(slot).append(")")
-        if (detail.isNotEmpty()) sb.append(" — ").append(detail)
+        if (detail.isNotEmpty()) sb.append(" — ").append(detailLabel(ctx, detail))
         return sb.toString()
     }
 
@@ -73,11 +73,11 @@ data class Reading(
     val time: LocalDateTime get() = LocalDateTime.ofInstant(Instant.ofEpochMilli(ts), ZoneId.systemDefault())
 
     /** Resumen legible, p.ej. "125/82 mmHg · 71 lpm · SatO₂ 98 %". */
-    fun summary(): String = buildList {
+    fun summary(ctx: Context): String = buildList {
         if (sys != null && dia != null) add("$sys/$dia mmHg")
-        if (pulse != null) add("$pulse lpm")
-        if (spo2 != null) add("SatO₂ $spo2 %")
-        if (glucose != null) add("Glucemia $glucose mg/dL" + (glucoseCtx?.let { " ($it)" } ?: ""))
+        if (pulse != null) add(ctx.getString(R.string.unit_bpm, pulse))
+        if (spo2 != null) add(ctx.getString(R.string.sum_spo2, spo2))
+        if (glucose != null) add(ctx.getString(R.string.sum_glucose, glucose) + (glucoseCtx?.let { " (${glucoseCtxLabel(ctx, it)})" } ?: ""))
         if (weight != null) add("${dec(weight)} kg")
         if (temp != null) add("${dec(temp)} °C")
     }.joinToString(" · ")
@@ -104,6 +104,45 @@ data class Reading(
         }
     }
 }
+
+/**
+ * Los apuntes del historial se guardan con un texto fijo en castellano (sirve de clave para los
+ * informes); aquí se traduce al idioma de la app al mostrarlo. Lo desconocido se muestra tal cual.
+ */
+fun eventLabel(ctx: Context, event: String): String {
+    fun base(w: String): String? = when (w) {
+        "Tomada" -> ctx.getString(R.string.ev_taken_f)
+        "Tomado" -> ctx.getString(R.string.ev_taken_m)
+        "Hecho" -> ctx.getString(R.string.ev_done)
+        "Medición registrada" -> ctx.getString(R.string.ev_measured)
+        else -> null
+    }
+    base(event)?.let { return it }
+    if (event.endsWith(" con retraso")) base(event.removeSuffix(" con retraso"))?.let { return ctx.getString(R.string.ev_late, it) }
+    if (event.endsWith(" (a demanda)")) base(event.removeSuffix(" (a demanda)"))?.let { return ctx.getString(R.string.ev_on_demand, it) }
+    IMPORTED.matchEntire(event)?.let { m ->
+        return ctx.getString(R.string.ev_imported, m.groupValues[1].toInt(), m.groupValues[2].toInt())
+    }
+    return when (event) {
+        "Cancelada", "Toma cancelada" -> ctx.getString(R.string.ev_cancelled)
+        "NO realizada (alarma sin respuesta)" -> ctx.getString(R.string.ev_missed_alarm)
+        "NO realizada (sin alarma)" -> ctx.getString(R.string.ev_missed_noalarm)
+        "Alarma sin respuesta" -> ctx.getString(R.string.ev_alarm_unanswered)
+        "Añadido" -> ctx.getString(R.string.ev_added)
+        "Modificado" -> ctx.getString(R.string.ev_modified)
+        "Eliminado" -> ctx.getString(R.string.ev_deleted)
+        "Activado" -> ctx.getString(R.string.ev_enabled)
+        "Desactivado" -> ctx.getString(R.string.ev_disabled)
+        else -> event
+    }
+}
+
+private val IMPORTED = Regex("""Importada copia de seguridad \((\d+) elementos, (\d+) mediciones\)""")
+private val RINGS_AGAIN = Regex("""volverá a sonar a las (\d{1,2}:\d{2})""")
+
+/** Detalle del historial: traduce los textos fijos conocidos; el resto (resúmenes, pautas) va tal cual. */
+fun detailLabel(ctx: Context, detail: String): String =
+    RINGS_AGAIN.matchEntire(detail)?.let { ctx.getString(R.string.ev_rings_again, it.groupValues[1]) } ?: detail
 
 /** Número con hasta 1 decimal y coma decimal: 72.5 -> "72,5", 80.0 -> "80". */
 fun dec(v: Double): String =

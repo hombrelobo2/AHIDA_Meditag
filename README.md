@@ -38,7 +38,27 @@ etiqueta, no hace falta grabar nada en ella.
 - **Copia automática** (desactivada por defecto): cada día o cada semana guarda la copia (y opcionalmente el Excel) en una carpeta elegida con el selector de Android, por ejemplo de Google Drive; conserva las N últimas. No inicia sesión en ningún servicio. Además, la copia de seguridad estándar de Android (`allowBackup`) está activada.
 - **Acerca de**: versión, resumen de funciones, enlace al **manual de uso (PDF)**, enlace a este repositorio y **Buscar actualizaciones**. Además, **una vez por semana** (con internet, desactivable en Acerca de) la app consulta `version.json` y avisa con una notificación si hay versión nueva; también comprueba sola al abrir la app (como mucho una vez al día) y muestra un aviso con botón *Descargar* arriba en la pantalla principal; en Acerca de se ve la fecha y el resultado de la última comprobación. Son las únicas conexiones a internet que hace la app y no envían ningún dato.
 - Se reprograma sola tras reiniciar el móvil o cambiar la hora; si al encender ya está fuera de plazo, suena.
+- **Idiomas**: castellano, euskera e inglés (botón **🌐 Idioma**; por defecto, el del móvil).
 - **Probar alarma** (en 🔔 Alarma): hace sonar la alarma con los ajustes elegidos sin tocar ninguna toma; se para con «Detener prueba» o con cualquier pegatina (sirve para comprobar el lector NFC).
+
+## Idiomas y traducciones
+La app está en **castellano, euskera e inglés**. Por defecto usa el idioma del móvil; se puede cambiar en la propia app (**🌐 Idioma**, abajo en la pantalla principal) o, en Android 13+, en *Ajustes → Aplicaciones → MediTag → Idioma*.
+
+Las traducciones están en `i18n/`, en formato **gettext (.po)**, el mismo que usa Flask-Babel (igual que en Lee tu agenda):
+
+| Archivo | Qué es |
+|---|---|
+| `i18n/messages.pot` | Plantilla con todos los textos en castellano y notas para el traductor |
+| `i18n/eu.po` | Euskera (borrador inicial: pendiente de revisión por una persona euskaldun) |
+| `i18n/en.po` | Inglés |
+
+**Para traducir:** abre el `.po` con [Poedit](https://poedit.net) (gratuito) o con cualquier editor de texto y rellena o corrige cada `msgstr`. Mantén igual los marcadores `%1$d`, `%1$s`… Un texto vacío o marcado como *fuzzy* se muestra en castellano.
+
+**Al compilar**, Gradle convierte los `.po` a recursos de Android (`values-eu/`, `values-en/`) automáticamente: basta con subir el `.po` corregido al repositorio.
+
+**Para desarrolladores:** los textos de origen están en `app/src/main/res/values/strings.xml` (castellano, con notas para el traductor). Después de añadir o cambiar alguno, ejecuta `python3 i18n/actualizar.py` para regenerar la plantilla y actualizar los `.po` (los textos cambiados quedan marcados como *fuzzy* para revisar). El historial se guarda siempre con claves en castellano y se traduce al mostrarlo, así que cambiar de idioma no afecta a los informes.
+
+El manual de uso (PDF) está solo en castellano.
 
 ## Guía para usuarios
 📄 **[Guía de instalación y uso (PDF)](docs/MediTag-Guia-de-uso.pdf)**: explicada paso a paso para personas
@@ -71,6 +91,7 @@ todos; en Xiaomi/Huawei/Samsung conviene además permitir el *inicio automático
 | `AlarmActivity.kt` | Pantalla de alarma a pantalla completa con lector NFC |
 | `MainActivity.kt` | Lista, avisos de permisos, selector de sonido y lectura NFC |
 | `Editor.kt` | Editor de medicamento: pauta, calendario mensual, horario; diálogo de sonido |
+| `Lang.kt` | Idioma de la app (selector 🌐 Idioma) |
 
 ## Instalar en el móvil sin Android Studio
 Cada subida a `main` compila el APK firmado automáticamente (pestaña **Actions**) y lo publica en **Releases**:

@@ -15,6 +15,9 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 
 class MediTagApp : Application() {
+    // Android 8–12: textos de avisos y receptores en el idioma elegido en la app
+    override fun attachBaseContext(base: Context) = super.attachBaseContext(Lang.wrap(base))
+
     override fun onCreate() {
         super.onCreate()
         MedRepo.init(this)
@@ -37,11 +40,12 @@ object Notifications {
     fun alarmChannel(ctx: Context): String =
         if (ctx.getSystemService(NotificationManager::class.java).isNotificationPolicyAccessGranted) CH_ALARM_DND else CH_ALARM
 
-    fun createChannels(ctx: Context) {
+    fun createChannels(base: Context) {
+        val ctx = Lang.wrap(base)
         val nm = ctx.getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(
-            NotificationChannel(CH_ALARM, "Alarma de medicación", NotificationManager.IMPORTANCE_HIGH).apply {
-                description = "Alarma que suena si no te tomas la medicación"
+            NotificationChannel(CH_ALARM, ctx.getString(R.string.ch_alarm), NotificationManager.IMPORTANCE_HIGH).apply {
+                description = ctx.getString(R.string.ch_alarm_desc)
                 setSound(null, null) // el sonido lo genera el servicio
                 enableVibration(false)
                 lockscreenVisibility = Notification.VISIBILITY_PUBLIC
@@ -49,8 +53,8 @@ object Notifications {
         )
         if (nm.isNotificationPolicyAccessGranted && nm.getNotificationChannel(CH_ALARM_DND) == null) {
             nm.createNotificationChannel(
-                NotificationChannel(CH_ALARM_DND, "Alarma de medicación (No molestar)", NotificationManager.IMPORTANCE_HIGH).apply {
-                    description = "Alarma que suena aunque esté activado No molestar"
+                NotificationChannel(CH_ALARM_DND, ctx.getString(R.string.ch_alarm_dnd), NotificationManager.IMPORTANCE_HIGH).apply {
+                    description = ctx.getString(R.string.ch_alarm_dnd_desc)
                     setSound(null, null)
                     enableVibration(false)
                     setBypassDnd(true)
@@ -59,8 +63,8 @@ object Notifications {
             )
         }
         nm.createNotificationChannel(
-            NotificationChannel(CH_REMIND, "Recordatorios", NotificationManager.IMPORTANCE_HIGH).apply {
-                description = "Aviso al empezar el rango horario de una toma"
+            NotificationChannel(CH_REMIND, ctx.getString(R.string.ch_reminders), NotificationManager.IMPORTANCE_HIGH).apply {
+                description = ctx.getString(R.string.ch_reminders_desc)
             }
         )
     }
@@ -69,17 +73,24 @@ object Notifications {
         ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) ==
         PackageManager.PERMISSION_GRANTED
 
-    fun showReminder(ctx: Context, med: Medication, i: Int) {
+    fun showReminder(base: Context, med: Medication, i: Int) {
+        val ctx = Lang.wrap(base)
         if (!canNotify(ctx)) return
         val pi = PendingIntent.getActivity(
             ctx, 0, Intent(ctx, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
         )
         val n = NotificationCompat.Builder(ctx, CH_REMIND)
             .setSmallIcon(R.drawable.ic_notif)
-            .setContentTitle(med.kind.reminder(med.name))
+            .setContentTitle(med.kind.reminder(ctx, med.name))
             .setContentText(
-                (if (med.isMeasurement) "Mídete y guarda los valores" else "Escanea la pegatina") +
-                    " antes de las ${fmt(med.slots[i].end)} o sonará la alarma"
+                ctx.getString(
+                    when {
+                        med.isMeasurement && med.usesAlarm -> R.string.notif_reminder_measure
+                        med.isMeasurement -> R.string.notif_reminder_measure_noalarm
+                        med.usesAlarm -> R.string.notif_reminder_scan
+                        else -> R.string.notif_reminder_scan_noalarm
+                    }, fmt(med.slots[i].end)
+                )
             )
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -92,7 +103,8 @@ object Notifications {
     }
 
     /** Aviso fijo de toma sin respuesta (se quita al escanear o cancelar la toma). */
-    fun showMissed(ctx: Context, med: Medication, i: Int, text: String, fullScreen: Boolean = true) {
+    fun showMissed(base: Context, med: Medication, i: Int, text: String, fullScreen: Boolean = true) {
+        val ctx = Lang.wrap(base)
         if (!canNotify(ctx)) return
         // Pantalla de aviso: con la pantalla apagada se abre ya sobre el bloqueo (sin encenderla),
         // así es lo primero que se ve al coger el móvil.
@@ -105,7 +117,7 @@ object Notifications {
             .setSmallIcon(R.drawable.ic_notif)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .apply { if (fullScreen) setFullScreenIntent(pi, true) }
-            .setContentTitle("✖ Pendiente: ${med.name}${med.slotSuffix(i)}")
+            .setContentTitle(ctx.getString(R.string.notif_pending, med.name + med.slotSuffix(i)))
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
@@ -118,7 +130,8 @@ object Notifications {
         } catch (_: SecurityException) { }
     }
 
-    fun alarmNotification(ctx: Context, names: String): Notification {
+    fun alarmNotification(base: Context, names: String): Notification {
+        val ctx = Lang.wrap(base)
         val pi = PendingIntent.getActivity(
             ctx, 1,
             Intent(ctx, AlarmActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
@@ -126,8 +139,8 @@ object Notifications {
         )
         return NotificationCompat.Builder(ctx, alarmChannel(ctx))
             .setSmallIcon(R.drawable.ic_notif)
-            .setContentTitle("¡TIENES UNA ALARMA PENDIENTE!")
-            .setContentText("$names — escanea la pegatina NFC para parar la alarma")
+            .setContentTitle(ctx.getString(R.string.notif_alarm_title))
+            .setContentText(ctx.getString(R.string.notif_alarm_text, names))
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)

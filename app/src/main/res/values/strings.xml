@@ -1,3 +1,889 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Textos de MediTag en castellano (idioma original).
+  Las traducciones NO se escriben aquí: están en i18n/XX.po (gettext) y se convierten
+  en values-XX/strings.xml al compilar. Ver «Idiomas y traducciones» en el README.
+  Los comentarios <!-- … --> encima de cada texto son notas para quien traduce.
+  %1$s, %1$d… son huecos que la app rellena (nombre, hora, número…): hay que dejarlos.
+-->
 <resources>
-    <string name="app_name">MediTag</string>
+    <string name="app_name" translatable="false">MediTag</string>
+    <!-- Nombres de los idiomas: cada uno en su propio idioma, no se traducen -->
+    <string name="lang_es" translatable="false">Español</string>
+    <string name="lang_en" translatable="false">English</string>
+    <string name="lang_eu" translatable="false">Euskara</string>
+
+    <!-- ===== Tipos de elemento ===== -->
+    <!-- Tipo de elemento -->
+    <string name="kind_medication">Medicamento</string>
+    <!-- Tipo de elemento: complemento alimenticio (vitaminas, magnesio…) -->
+    <string name="kind_supplement">Complemento</string>
+    <!-- Tipo de elemento: medición de salud (tensión, glucemia, peso…) -->
+    <string name="kind_measurement">Medición</string>
+    <!-- Tipo de elemento: hábito (p. ej. lavarse los dientes) -->
+    <string name="kind_habit">Hábito</string>
+    <!-- Título grande de la pantalla de alarma (en mayúsculas) -->
+    <string name="alarm_title_medication">¡TOMA TU MEDICACIÓN!</string>
+    <!-- Título grande de la pantalla de alarma (en mayúsculas) -->
+    <string name="alarm_title_supplement">¡TOMA TU COMPLEMENTO!</string>
+    <!-- Título grande de la pantalla de alarma (en mayúsculas) -->
+    <string name="alarm_title_measurement">¡HORA DE MEDIRTE!</string>
+    <!-- Título grande de la pantalla de alarma (en mayúsculas) -->
+    <string name="alarm_title_habit">¡NO LO OLVIDES!</string>
+    <!-- Título de la pantalla de toma no realizada -->
+    <string name="missed_title_medication">No te has tomado la medicación</string>
+    <!-- Título de la pantalla de toma no realizada -->
+    <string name="missed_title_supplement">No te has tomado el complemento</string>
+    <!-- Título de la pantalla de toma no realizada -->
+    <string name="missed_title_measurement">No has hecho la medición</string>
+    <!-- Título de la pantalla de toma no realizada -->
+    <string name="missed_title_habit">Tienes algo pendiente</string>
+    <!-- Estado en la tarjeta: «✔ Tomada hoy a las 08:42» -->
+    <string name="done_state_medication">Tomada</string>
+    <!-- Estado en la tarjeta: «✔ Tomado hoy a las 08:42» -->
+    <string name="done_state_supplement">Tomado</string>
+    <!-- Estado en la tarjeta: «✔ Medido hoy a las 08:42» -->
+    <string name="done_state_measurement">Medido</string>
+    <!-- Estado en la tarjeta: «✔ Hecho hoy a las 08:42» -->
+    <string name="done_state_habit">Hecho</string>
+    <!-- Título de la notificación al empezar la franja. %1$s = nombre -->
+    <string name="reminder_take">Hora de tomar %1$s</string>
+    <!-- Título de la notificación al empezar la franja. %1$s = nombre -->
+    <string name="reminder_measure">Hora de medir: %1$s</string>
+    <!-- Título de la notificación al empezar la franja. %1$s = nombre -->
+    <string name="reminder_habit">Hora de: %1$s</string>
+
+    <!-- ===== Mediciones: qué se mide ===== -->
+    <!-- Tipo de medida que se puede elegir -->
+    <string name="measure_bp">Tensión y pulso</string>
+    <!-- Tipo de medida que se puede elegir -->
+    <string name="measure_spo2">Saturación de oxígeno</string>
+    <!-- Tipo de medida que se puede elegir -->
+    <string name="measure_glucose">Glucemia</string>
+    <!-- Tipo de medida que se puede elegir -->
+    <string name="measure_weight">Peso</string>
+    <!-- Tipo de medida que se puede elegir -->
+    <string name="measure_temp">Temperatura</string>
+    <!-- Momento de la medición de glucemia -->
+    <string name="gctx_fasting">En ayunas</string>
+    <!-- Momento de la medición de glucemia -->
+    <string name="gctx_before">Antes de comer</string>
+    <!-- Momento de la medición de glucemia -->
+    <string name="gctx_after">Después de comer</string>
+    <!-- Momento de la medición de glucemia -->
+    <string name="gctx_other">Otro momento</string>
+
+    <!-- ===== Días y pautas ===== -->
+    <!-- Inicial del día de la semana (lunes…domingo), una o dos letras -->
+    <string name="wd_mon">L</string>
+    <string name="wd_tue">M</string>
+    <string name="wd_wed">X</string>
+    <string name="wd_thu">J</string>
+    <string name="wd_fri">V</string>
+    <string name="wd_sat">S</string>
+    <string name="wd_sun">D</string>
+    <!-- «Próxima: hoy» -->
+    <string name="today">hoy</string>
+    <!-- «Próxima: mañana» -->
+    <string name="tomorrow">mañana</string>
+    <!-- Formato de fecha corta (Java DateTimeFormatter): día de la semana abreviado, día y mes. Solo cambiar si en tu idioma se escribe en otro orden -->
+    <string name="day_pattern" formatted="false">EEE d MMM</string>
+    <!-- Pauta. %1$s = horas, p. ej. «08:00–10:00, 21:00–23:00» -->
+    <string name="sched_daily">Cada día · %1$s</string>
+    <!-- Pauta. %1$s = horas -->
+    <string name="sched_alternate">Días alternos · %1$s</string>
+    <!-- Pauta. %1$d = número de días; %2$s = horas -->
+    <string name="sched_every_n">Cada %1$d días · %2$s</string>
+    <!-- Pauta con fechas concretas. %1$s = horas -->
+    <string name="sched_dates_one">Según calendario (1 día) · %1$s</string>
+    <!-- Pauta con fechas concretas. %1$d = número de días; %2$s = horas -->
+    <string name="sched_dates">Según calendario (%1$d días) · %2$s</string>
+    <!-- Pauta «a demanda» -->
+    <string name="sched_on_demand">A demanda · sin alarma</string>
+    <!-- Se añade al final de la pauta cuando el elemento no tiene alarma (empieza con espacio) -->
+    <string name="sched_notify_only"> · solo aviso</string>
+
+    <!-- ===== Sonido y duración de la alarma ===== -->
+    <!-- Sonido de alarma por defecto -->
+    <string name="sound_default">Pitido estridente (por defecto)</string>
+    <!-- Sonido de alarma elegido por el usuario sin nombre -->
+    <string name="sound_custom">Sonido personalizado</string>
+    <!-- Resumen de la duración de la alarma -->
+    <string name="alarm_desc_nolimit">Suena hasta que escanees la pegatina o canceles la toma</string>
+    <!-- Resumen de la duración. %1$d = minutos -->
+    <string name="alarm_desc_norepeat">Suena %1$d min y no se repite</string>
+    <!-- Resumen. %1$d = minutos sonando, %2$d = cada cuántos minutos -->
+    <string name="alarm_desc_repeat_one">Suena %1$d min y vuelve a sonar cada %2$d min (1 vez más)</string>
+    <!-- Resumen. %1$d = minutos sonando, %2$d = cada cuántos minutos, %3$d = veces -->
+    <string name="alarm_desc_repeat">Suena %1$d min y vuelve a sonar cada %2$d min (%3$d veces más)</string>
+
+    <!-- ===== Historial ===== -->
+    <!-- Historial: toma de medicamento hecha -->
+    <string name="ev_taken_f">Tomada</string>
+    <!-- Historial: complemento tomado -->
+    <string name="ev_taken_m">Tomado</string>
+    <!-- Historial: hábito hecho -->
+    <string name="ev_done">Hecho</string>
+    <!-- Historial: medición guardada -->
+    <string name="ev_measured">Medición registrada</string>
+    <!-- Historial: %1$s = «Tomada», «Hecho»… hecho después de la alarma -->
+    <string name="ev_late">%1$s con retraso</string>
+    <!-- Historial: %1$s = «Tomada»… en un elemento a demanda -->
+    <string name="ev_on_demand">%1$s (a demanda)</string>
+    <!-- Historial -->
+    <string name="ev_cancelled">Toma cancelada</string>
+    <!-- Historial: nadie paró la alarma -->
+    <string name="ev_missed_alarm">NO realizada (alarma sin respuesta)</string>
+    <!-- Historial: elemento de solo notificación que acabó sin hacerse -->
+    <string name="ev_missed_noalarm">NO realizada (sin alarma)</string>
+    <!-- Historial: la alarma dejó de sonar y volverá a sonar -->
+    <string name="ev_alarm_unanswered">Alarma sin respuesta</string>
+    <!-- Detalle del historial. %1$s = hora -->
+    <string name="ev_rings_again">volverá a sonar a las %1$s</string>
+    <!-- Historial: elemento creado -->
+    <string name="ev_added">Añadido</string>
+    <!-- Historial: elemento cambiado -->
+    <string name="ev_modified">Modificado</string>
+    <!-- Historial: elemento borrado -->
+    <string name="ev_deleted">Eliminado</string>
+    <!-- Historial: elemento activado con el interruptor -->
+    <string name="ev_enabled">Activado</string>
+    <!-- Historial: elemento desactivado con el interruptor -->
+    <string name="ev_disabled">Desactivado</string>
+    <!-- Historial -->
+    <string name="ev_imported">Importada copia de seguridad (%1$d elementos, %2$d mediciones)</string>
+
+    <!-- ===== Mediciones: resumen ===== -->
+    <!-- Pulso: latidos por minuto. %1$d = número -->
+    <string name="unit_bpm">%1$d lpm</string>
+    <!-- Saturación de oxígeno. %1$d = número; %% es el signo de porcentaje -->
+    <string name="sum_spo2">SatO₂ %1$d %%</string>
+    <!-- %1$d = número -->
+    <string name="sum_glucose">Glucemia %1$d mg/dL</string>
+
+    <!-- ===== Al escanear una pegatina ===== -->
+    <!-- %1$s = código de la pegatina -->
+    <string name="scan_test_ok">✔ Prueba superada: pegatina leída (%1$s). No se ha registrado ninguna toma.</string>
+    <!-- %1$s = código de la pegatina -->
+    <string name="scan_unknown">Etiqueta no registrada (%1$s)</string>
+    <!-- %1$s = nombre de la medición -->
+    <string name="scan_enter_values">Introduce los valores de %1$s</string>
+    <!-- Elemento a demanda. %1$s = nombre, %2$d = número de veces hoy (1ª, 2ª…). En inglés, p. ej. «#%2$d today» -->
+    <string name="scan_nth_today">%1$s (%2$dª de hoy)</string>
+    <!-- %1$s = nombre; %2$s = «mañana», «lun 3 nov»… -->
+    <string name="scan_not_today">%1$s (hoy no toca; próxima %2$s)</string>
+    <!-- Cuando no hay próxima fecha -->
+    <string name="scan_no_date">sin fecha</string>
+    <!-- Se añade tras el nombre (empieza con espacio) -->
+    <string name="scan_late_suffix"> con retraso</string>
+    <!-- %1$s = nombre; %2$s = hora -->
+    <string name="scan_next_at">%1$s (próxima toma a las %2$s)</string>
+    <!-- %1$s = nombres; %2$s = hora -->
+    <string name="scan_registered">✔ Toma registrada: %1$s a las %2$s</string>
+    <!-- %1$s = nombres -->
+    <string name="scan_all_done">%1$s: ya están registradas todas las tomas de hoy</string>
+    <!-- %1$s = nombres con el motivo -->
+    <string name="scan_not_yet">Aún no: %1$s</string>
+    <!-- Notificación de toma no realizada -->
+    <string name="missed_body_measure_noalarm">Se acabó la franja sin medirte. Si te mides ahora, acerca la pegatina y guarda los valores.</string>
+    <!-- Notificación de toma no realizada -->
+    <string name="missed_body_noalarm">Se acabó la franja sin registrarlo. Si lo haces ahora, acerca la pegatina.</string>
+    <!-- Notificación. %1$s = hora -->
+    <string name="missed_body_repeat">Volverá a sonar a las %1$s. Escanea la pegatina cuando la tomes.</string>
+    <!-- Notificación de toma no realizada -->
+    <string name="missed_body_final">No se registró esta toma. Si la tomas tarde, escanea la pegatina.</string>
+
+    <!-- ===== Notificaciones ===== -->
+    <!-- Nombre del canal de notificaciones (Ajustes de Android) -->
+    <string name="ch_alarm">Alarma de medicación</string>
+    <!-- Descripción del canal -->
+    <string name="ch_alarm_desc">Alarma que suena si no te tomas la medicación</string>
+    <!-- Nombre del canal de notificaciones -->
+    <string name="ch_alarm_dnd">Alarma de medicación (No molestar)</string>
+    <!-- Descripción del canal -->
+    <string name="ch_alarm_dnd_desc">Alarma que suena aunque esté activado No molestar</string>
+    <!-- Nombre del canal de notificaciones -->
+    <string name="ch_reminders">Recordatorios</string>
+    <!-- Descripción del canal -->
+    <string name="ch_reminders_desc">Aviso al empezar el rango horario de una toma</string>
+    <!-- Recordatorio. %1$s = hora fin de la franja -->
+    <string name="notif_reminder_scan">Escanea la pegatina antes de las %1$s o sonará la alarma</string>
+    <!-- Recordatorio. %1$s = hora fin -->
+    <string name="notif_reminder_measure">Mídete y guarda los valores antes de las %1$s o sonará la alarma</string>
+    <!-- Recordatorio de un elemento sin alarma. %1$s = hora fin -->
+    <string name="notif_reminder_scan_noalarm">Escanea la pegatina antes de las %1$s</string>
+    <!-- Recordatorio de un elemento sin alarma. %1$s = hora fin -->
+    <string name="notif_reminder_measure_noalarm">Mídete y guarda los valores antes de las %1$s</string>
+    <!-- Título del aviso fijo de toma no realizada. %1$s = nombre -->
+    <string name="notif_pending">✖ Pendiente: %1$s</string>
+    <!-- Notificación mientras suena la alarma -->
+    <string name="notif_alarm_title">¡TIENES UNA ALARMA PENDIENTE!</string>
+    <!-- %1$s = nombres de lo que suena -->
+    <string name="notif_alarm_text">%1$s — escanea la pegatina NFC para parar la alarma</string>
+    <!-- Nombre que aparece cuando suena la alarma de prueba -->
+    <string name="alarm_test_label">Prueba de alarma</string>
+    <!-- Nombre genérico si no se sabe qué suena -->
+    <string name="alarm_fallback_label">Medicación</string>
+
+    <!-- ===== Aviso de NFC apagado ===== -->
+    <string name="nfc_off_title">⚠ El NFC está apagado</string>
+    <string name="nfc_off_text">Así no se puede leer la pegatina. Actívalo para poder registrar la toma.</string>
+    <!-- Botón -->
+    <string name="nfc_turn_on">Activar NFC</string>
+
+    <!-- ===== Actualizaciones ===== -->
+    <!-- Resultado de la última comprobación. %1$s = versión -->
+    <string name="upd_result_ok">al día (%1$s)</string>
+    <!-- Resultado de la última comprobación. %1$s = versión -->
+    <string name="upd_result_new">hay versión nueva: %1$s</string>
+    <!-- Resultado. %1$s = motivo técnico -->
+    <string name="upd_result_fail">no se pudo comprobar (%1$s)</string>
+    <!-- Nombre del canal de notificaciones -->
+    <string name="ch_updates">Actualizaciones</string>
+    <!-- Descripción del canal -->
+    <string name="ch_updates_desc">Aviso cuando hay una versión nueva de MediTag</string>
+    <!-- %1$s = versión -->
+    <string name="upd_notif_title">Hay una versión nueva de MediTag: %1$s</string>
+    <string name="upd_notif_text">Toca para descargarla e instálala encima (no se pierde nada).</string>
+
+    <!-- ===== Copia automática (resultados) ===== -->
+    <!-- Si no se sabe el nombre de la carpeta -->
+    <string name="ab_folder_chosen">Carpeta elegida</string>
+    <string name="ab_err_nofolder">No hay carpeta elegida</string>
+    <string name="ab_err_write">No se puede escribir en la carpeta. Vuelve a elegirla.</string>
+    <string name="ab_err_file">No se pudo crear el archivo</string>
+    <string name="ab_err_excel">No se pudo crear el Excel</string>
+    <!-- Resultado de la copia automática -->
+    <string name="ab_ok_one">Copia guardada</string>
+    <!-- Resultado de la copia automática -->
+    <string name="ab_ok_two">Copia y Excel guardados</string>
+    <!-- Error genérico -->
+    <string name="error">Error</string>
+
+    <!-- ===== Pantalla de alarma ===== -->
+    <!-- Al pulsar Atrás durante la alarma -->
+    <string name="alarm_back_hint">Escanea la etiqueta del medicamento para detener la alarma</string>
+    <!-- Título grande (mayúsculas) -->
+    <string name="alarm_test_title">PRUEBA DE ALARMA</string>
+    <!-- Título grande cuando suenan cosas de distinto tipo -->
+    <string name="alarm_title_mixed">¡TIENES ALGO PENDIENTE!</string>
+    <!-- %1$s = franja, p. ej. «08:00–10:00» -->
+    <string name="slot_of">Toma de %1$s</string>
+    <string name="alarm_hint_test">Acerca cualquier pegatina para comprobar que la lectura funciona, o pulsa «Detener prueba». No se registra ninguna toma.</string>
+    <string name="alarm_hint_measure">Acerca la pegatina, o pulsa «Introducir valores», y guarda la medición para detener la alarma.</string>
+    <string name="alarm_hint_scan">Desbloquea el móvil y acerca la pegatina NFC a la parte trasera para detener la alarma.</string>
+    <!-- Botón -->
+    <string name="stop_test">Detener prueba</string>
+    <!-- Botón. %1$s = nombre de la medición -->
+    <string name="enter_values_of">Introducir valores de %1$s</string>
+    <!-- Botón. %1$s = nombre (y franja) -->
+    <string name="cancel_dose_of">Cancelar toma de %1$s</string>
+    <!-- Título del diálogo -->
+    <string name="cancel_dose_q">¿Cancelar la toma?</string>
+    <!-- %1$s = nombre (y franja) -->
+    <string name="cancel_dose_text">Se saltará esta toma de %1$s y quedará registrado en el historial.</string>
+    <!-- Botón -->
+    <string name="cancel_dose_yes">Sí, cancelar toma</string>
+    <!-- Botón -->
+    <string name="no">No</string>
+
+    <!-- ===== Pantalla de toma no realizada ===== -->
+    <!-- Cuando ya no queda nada pendiente -->
+    <string name="missed_all_ok">Todo en orden</string>
+    <!-- Título cuando hay pendientes de distinto tipo -->
+    <string name="missed_title_mixed">Tienes cosas sin hacer</string>
+    <!-- Se añade tras «Toma de 08:00–10:00» (empieza con espacio). %1$s = hora -->
+    <string name="missed_rings_again"> · la alarma volverá a sonar a las %1$s</string>
+    <string name="missed_hint">Si lo haces ahora, desbloquea el móvil y acerca la pegatina para registrarlo.</string>
+    <!-- Botón -->
+    <string name="unlock_to_scan">Desbloquear para escanear</string>
+    <!-- Botón -->
+    <string name="got_it">Entendido</string>
+
+    <!-- ===== Formulario de medición ===== -->
+    <!-- Lista de lo que falta por rellenar -->
+    <string name="miss_bp">tensión (alta y baja)</string>
+    <!-- Lista de lo que falta -->
+    <string name="miss_spo2">saturación</string>
+    <!-- Lista de lo que falta -->
+    <string name="miss_glucose">glucemia</string>
+    <!-- Lista de lo que falta -->
+    <string name="miss_weight">peso</string>
+    <!-- Lista de lo que falta -->
+    <string name="miss_temp">temperatura</string>
+    <string name="err_pulse_int">El pulso debe ser un número entero.</string>
+    <!-- %1$s = lista de campos -->
+    <string name="err_missing">Falta: %1$s.</string>
+    <!-- %1$s = resumen de la medición -->
+    <string name="saved_toast">✔ Guardado: %1$s</string>
+    <!-- Botón -->
+    <string name="cancel">Cancelar</string>
+    <!-- Botón -->
+    <string name="save">Guardar</string>
+    <string name="measure_off_schedule">Medición fuera de horario (se guarda igual)</string>
+    <!-- Título de sección -->
+    <string name="bp_title">Tensión arterial</string>
+    <!-- Campo -->
+    <string name="bp_sys">Alta (sistólica)</string>
+    <!-- Campo -->
+    <string name="bp_dia">Baja (diastólica)</string>
+    <!-- Campo -->
+    <string name="pulse_optional">Pulso (opcional)</string>
+    <!-- Unidad: latidos por minuto -->
+    <string name="unit_bpm_short">lpm</string>
+    <!-- Campo -->
+    <string name="glucose_field">Glucosa</string>
+    <!-- Campo -->
+    <string name="note_optional">Nota (opcional)</string>
+    <!-- Ejemplo dentro del campo Nota -->
+    <string name="note_hint">p.ej. después de caminar</string>
+    <string name="measure_disclaimer">La app solo guarda los valores; no los interpreta. Para saber si están bien, consulta a tu médico.</string>
+    <!-- Título del diálogo de valores raros -->
+    <string name="typo_q">¿Están bien escritos?</string>
+    <!-- %1$s = lista de valores (cada uno en una línea con «•») -->
+    <string name="typo_text">Estos valores son poco habituales y podría ser un error al teclear:\n\n%1$s\n\n¿Guardar igualmente?</string>
+    <!-- Botón -->
+    <string name="save_anyway">Guardar igualmente</string>
+    <!-- Botón -->
+    <string name="fix">Corregir</string>
+    <string name="typo_sys">Tensión alta: %1$d mmHg</string>
+    <string name="typo_dia">Tensión baja: %1$d mmHg</string>
+    <string name="typo_dia_gt">La baja (%1$d) es mayor o igual que la alta (%2$d)</string>
+    <string name="typo_pulse">Pulso: %1$d lpm</string>
+    <!-- %% es el signo de porcentaje -->
+    <string name="typo_spo2">Saturación: %1$d %%</string>
+    <string name="typo_glucose">Glucemia: %1$d mg/dL</string>
+    <string name="typo_weight">Peso: %1$s kg</string>
+    <string name="typo_temp">Temperatura: %1$s °C</string>
+
+    <!-- ===== Pantalla principal ===== -->
+    <!-- Nombre si el archivo de sonido elegido no tiene nombre -->
+    <string name="audio_file">Archivo de audio</string>
+    <!-- Título del selector de tonos de Android -->
+    <string name="alarm_sound_title">Sonido de la alarma</string>
+    <!-- %1$s = error técnico -->
+    <string name="export_failed">No se pudo exportar: %1$s</string>
+    <!-- %1$s = error técnico -->
+    <string name="invalid_file">Archivo no válido: %1$s</string>
+    <!-- %1$s = nombre de la carpeta -->
+    <string name="folder_chosen">Carpeta elegida: %1$s</string>
+    <!-- %1$s = error técnico -->
+    <string name="pdf_failed">No se pudo crear el PDF: %1$s</string>
+    <!-- %1$d = número -->
+    <string name="imported_n">Importados %1$d elementos</string>
+    <!-- %1$s = código de la pegatina -->
+    <string name="tag_read">Etiqueta leída: %1$s</string>
+    <!-- Aviso arriba en la pantalla principal -->
+    <string name="issue_no_nfc">Este móvil no tiene NFC.</string>
+    <!-- Aviso -->
+    <string name="issue_nfc_off">El NFC está desactivado.</string>
+    <!-- Botón -->
+    <string name="turn_on">Activar</string>
+    <!-- Aviso -->
+    <string name="issue_notif">Sin permiso de notificaciones: la alarma no podrá mostrarse.</string>
+    <!-- Botón -->
+    <string name="allow">Permitir</string>
+    <!-- Aviso -->
+    <string name="issue_fullscreen">Permite mostrar la alarma a pantalla completa.</string>
+    <!-- Aviso -->
+    <string name="issue_exact">Permite las alarmas exactas para que suene a su hora.</string>
+    <!-- Aviso -->
+    <string name="issue_battery">Quita la optimización de batería para que el sistema no bloquee la alarma.</string>
+    <!-- Botón -->
+    <string name="remove">Quitar</string>
+    <!-- Botón arriba: pasar a vista ampliada (corto) -->
+    <string name="view_expand">▤ Ampliar</string>
+    <!-- Botón arriba: pasar a vista compacta (corto) -->
+    <string name="view_compact">☰ Compactar</string>
+    <!-- Botón arriba: ajustes de la alarma (corto) -->
+    <string name="btn_alarm">🔔 Alarma</string>
+    <!-- Botón flotante para añadir un elemento -->
+    <string name="btn_add">+  Añadir</string>
+    <!-- %1$s = versión -->
+    <string name="new_version_banner">🆕 Hay una versión nueva: %1$s</string>
+    <!-- Botón -->
+    <string name="download">Descargar</string>
+    <string name="alarm_ringing">¡Alarma sonando!</string>
+    <!-- Botón -->
+    <string name="open">Abrir</string>
+    <!-- Texto con la lista vacía -->
+    <string name="empty_list">Añade un medicamento, complemento, medición (tensión, glucemia, peso…) o hábito. Escanea la pegatina NFC que lleva pegada y elige su pauta y sus horarios. Para registrarlo basta con acercar la pegatina al móvil.</string>
+    <!-- Vista compacta: volver a plegar. %1$s = nombre -->
+    <string name="fold">▲ Plegar %1$s</string>
+    <!-- Botón (corto) -->
+    <string name="btn_reports">📊 Informes</string>
+    <!-- Botón (corto) -->
+    <string name="btn_backup">Copia de seguridad</string>
+    <!-- Botón (corto) -->
+    <string name="btn_about">Acerca de</string>
+    <!-- Botón (corto). Mejor dejar «🌐 Idioma / Language» si cabe, para encontrarlo en otro idioma -->
+    <string name="btn_language">🌐 Idioma</string>
+    <!-- Título del selector de idioma -->
+    <string name="language_title">Idioma</string>
+    <!-- Opción: usar el idioma del sistema -->
+    <string name="lang_system">Idioma del móvil</string>
+    <!-- Nota del selector de idioma -->
+    <string name="lang_note">Las traducciones las hacen personas voluntarias. Si ves un error, avísanos en el repositorio.</string>
+    <!-- Botón -->
+    <string name="close">Cerrar</string>
+    <!-- Botón y título del diálogo -->
+    <string name="cancel_dose">Cancelar toma</string>
+    <!-- %1$s = nombre (y «de 08:00–10:00» si tiene varias tomas) -->
+    <string name="skip_text">No sonará la alarma de %1$s hoy. Quedará registrado en el historial.</string>
+    <!-- Se añade al nombre cuando tiene varias tomas. %1$s = franja (empieza con espacio) -->
+    <string name="skip_slot"> de %1$s</string>
+    <!-- Botón -->
+    <string name="back">Volver</string>
+    <!-- Estado de la toma. %1$s = hora de inicio -->
+    <string name="st_pending">Pendiente · desde %1$s</string>
+    <!-- Estado. %1$s = hora fin -->
+    <string name="st_due">¡Toca ahora! Escanéala antes de las %1$s</string>
+    <!-- Estado. %1$s = hora -->
+    <string name="st_overdue_repeat">Sin tomar · la alarma volverá a sonar a las %1$s</string>
+    <!-- Estado -->
+    <string name="st_overdue">Fuera de plazo · alarma activa</string>
+    <!-- Estado. %1$s = «Tomada», «Hecho»…; %2$s = hora -->
+    <string name="st_done">✔ %1$s hoy a las %2$s</string>
+    <!-- Estado -->
+    <string name="st_cancelled_today">Cancelada hoy</string>
+    <!-- Estado -->
+    <string name="st_missed_measure">✖ No realizada · puedes medirte ahora</string>
+    <!-- Estado -->
+    <string name="st_missed">✖ No realizada · si lo haces tarde, escanea la pegatina</string>
+    <!-- Estado -->
+    <string name="st_inactive">No cuenta hoy (su hora ya había pasado al guardarla)</string>
+    <!-- Estado -->
+    <string name="st_disabled">Desactivado</string>
+    <!-- Elemento a demanda. %1$s = hora -->
+    <string name="st_today_once">Hoy: 1 vez · última a las %1$s</string>
+    <!-- Elemento a demanda. %1$d = veces; %2$s = hora -->
+    <string name="st_today_n">Hoy: %1$d veces · última a las %2$s</string>
+    <!-- %1$s = fecha y hora -->
+    <string name="st_last">Última toma: %1$s</string>
+    <string name="st_none">Sin tomas registradas · escanea al tomarla</string>
+    <!-- %1$s = «mañana», «lun 3 nov»… -->
+    <string name="st_not_today">Hoy no toca · próxima: %1$s</string>
+    <string name="st_no_more_days">No quedan días programados</string>
+    <!-- Última medición. %1$s = valores; %2$s = fecha y hora -->
+    <string name="last_reading">Última: %1$s · %2$s</string>
+    <string name="no_readings">Sin mediciones todavía</string>
+    <!-- %1$s = código de la pegatina -->
+    <string name="tag_label">Etiqueta %1$s</string>
+    <!-- Botón (corto) -->
+    <string name="add_reading">Añadir medición</string>
+    <string name="uncancel_done">Cancelación deshecha: ya puedes escanear la pegatina</string>
+    <!-- Botón. %1$s = hora -->
+    <string name="uncancel_at">↩ Deshacer cancelación de %1$s</string>
+    <!-- Botón -->
+    <string name="uncancel">↩ Deshacer cancelación</string>
+    <!-- Botón. %1$s = hora -->
+    <string name="cancel_dose_at">Cancelar toma de %1$s</string>
+    <!-- Botón -->
+    <string name="edit">Editar</string>
+    <!-- %1$s = nombre -->
+    <string name="disable_q">¿Desactivar %1$s?</string>
+    <!-- %1$d = segundos -->
+    <string name="disable_text">Mientras esté desactivado no habrá recordatorios ni alarma de este elemento.\n\nSi no respondes, se cancela en %1$d s.</string>
+    <!-- Botón -->
+    <string name="disable">Desactivar</string>
+    <!-- Botón con cuenta atrás. %1$d = segundos -->
+    <string name="no_countdown">No (%1$d)</string>
+    <!-- Vista compacta (muy corto). %1$d = veces -->
+    <string name="cs_today_n">Hoy: %1$d</string>
+    <!-- Vista compacta (muy corto) -->
+    <string name="cs_on_demand">A demanda</string>
+    <!-- Vista compacta (muy corto). %1$s = día -->
+    <string name="cs_next">Próx. %1$s</string>
+    <!-- Vista compacta (muy corto) -->
+    <string name="cs_no_dates">Sin fechas</string>
+    <!-- Vista compacta (muy corto) -->
+    <string name="cs_overdue">⚠ Fuera de plazo</string>
+    <!-- Vista compacta (muy corto) -->
+    <string name="cs_due">¡Toca ahora!</string>
+    <!-- Vista compacta (muy corto) -->
+    <string name="cs_missed">✖ No realizada</string>
+    <!-- Vista compacta (muy corto) -->
+    <string name="cs_cancelled">Cancelada</string>
+    <!-- Vista compacta (muy corto). %1$s = hora -->
+    <string name="cs_at">a las %1$s</string>
+
+    <!-- ===== Editor de elementos ===== -->
+    <!-- Tipo de pauta -->
+    <string name="mode_daily">Cada día</string>
+    <!-- Tipo de pauta -->
+    <string name="mode_weekdays">Días de la semana</string>
+    <!-- Tipo de pauta -->
+    <string name="mode_interval">Cada N días</string>
+    <!-- Tipo de pauta -->
+    <string name="mode_dates">Fechas concretas</string>
+    <!-- Tipo de pauta -->
+    <string name="mode_on_demand">A demanda</string>
+    <!-- Error al guardar -->
+    <string name="err_name">Escribe el nombre</string>
+    <!-- Error al guardar -->
+    <string name="err_measures">Elige qué se mide</string>
+    <!-- Error al guardar -->
+    <string name="err_tag">Escanea la pegatina NFC</string>
+    <!-- %1$d = minutos -->
+    <string name="err_min_range">Cada toma debe durar al menos %1$d minutos</string>
+    <!-- %1$s y %2$s = franjas -->
+    <string name="err_overlap">Las tomas de %1$s y %2$s se solapan. Cambia sus horas.</string>
+    <string name="err_weekdays">Elige al menos un día de la semana</string>
+    <string name="err_dates">Marca en el calendario al menos un día (de hoy en adelante)</string>
+    <!-- Título del aviso -->
+    <string name="shared_tag_title">Misma pegatina, mismo momento</string>
+    <!-- Botón -->
+    <string name="review">Revisar</string>
+    <!-- Título del editor. %1$s = tipo en minúsculas («medicamento», «hábito»…) -->
+    <string name="new_kind">Nuevo: %1$s</string>
+    <!-- Título de sección -->
+    <string name="sec_type">Tipo</string>
+    <!-- Título de sección: cómo avisa -->
+    <string name="sec_notice">Aviso</string>
+    <!-- Opción -->
+    <string name="alarm_and_notif">🔔 Alarma y notificación</string>
+    <!-- Opción -->
+    <string name="notif_only">🔕 Solo notificación</string>
+    <string name="hint_alarm">Te avisa al empezar la franja y, si al acabar no lo has registrado, suena la alarma hasta que acerques la pegatina.</string>
+    <string name="hint_notif_only">Te avisa con una notificación al empezar la franja. Si al acabar no lo has registrado, no suena nada: queda como «no realizado» y te llega otra notificación.</string>
+    <!-- Título de sección -->
+    <string name="sec_measures">Qué se mide</string>
+    <string name="hint_measure_form">Al acercar la pegatina se abre un formulario para apuntar los valores. La toma cuenta al guardarlos.</string>
+    <string name="hint_bp_units">ℹ La tensión se apunta en mmHg, tal como la marca el aparato: por ejemplo 120 y 80, no 12 y 8.</string>
+    <!-- Campo -->
+    <string name="name">Nombre</string>
+    <!-- Ejemplo de nombre -->
+    <string name="ph_medication">p.ej. Ibuprofeno 600</string>
+    <!-- Ejemplo de nombre -->
+    <string name="ph_supplement">p.ej. Magnesio</string>
+    <!-- Ejemplo de nombre -->
+    <string name="ph_measurement">p.ej. Tensión</string>
+    <!-- Ejemplo de nombre -->
+    <string name="ph_habit">p.ej. Lavarme los dientes</string>
+    <!-- Título de sección -->
+    <string name="sec_tag">Etiqueta NFC</string>
+    <string name="tag_waiting">Acerca la pegatina al móvil…</string>
+    <!-- Sin pegatina asignada -->
+    <string name="tag_none">Sin asignar</string>
+    <!-- Botón -->
+    <string name="scan">Escanear</string>
+    <!-- Título de sección: cuándo toca -->
+    <string name="sec_schedule">Pauta</string>
+    <string name="hint_daily">Todos los días.</string>
+    <!-- Antes del número en «Cada [2] días» -->
+    <string name="every">Cada</string>
+    <!-- Después del número 2 en «Cada 2 días (alternos)» -->
+    <string name="days_alternate">días (alternos)</string>
+    <!-- Después del número en «Cada 3 días» -->
+    <string name="days">días</string>
+    <!-- %1$s = día -->
+    <string name="hint_interval">Toca en el calendario el día de la primera toma (ahora: %1$s).</string>
+    <!-- %1$d = número -->
+    <string name="hint_dates">Toca en el calendario los días en los que hay toma (%1$d marcados).</string>
+    <string name="hint_on_demand">Sin horario ni alarma. Cada vez que lo hagas, escanea la pegatina y quedará registrado con la hora, para llevar la cuenta.</string>
+    <!-- Título de sección -->
+    <string name="sec_one_slot">Horario de la toma</string>
+    <!-- Título de sección. %1$d = número de tomas -->
+    <string name="sec_slots">Tomas del día (%1$d)</string>
+    <!-- %1$s = hora -->
+    <string name="err_max_start">La hora de inicio máxima es %1$s.</string>
+    <!-- %1$s = hora -->
+    <string name="end_adjusted">Hora de fin ajustada a las %1$s.</string>
+    <!-- Botón con hora de inicio -->
+    <string name="from_time">Desde %1$s</string>
+    <!-- Botón con hora de fin -->
+    <string name="to_time">Hasta %1$s</string>
+    <!-- %1$s y %2$s = horas -->
+    <string name="err_end_before">La hora de fin no puede ser anterior a la de inicio (%1$s). Elige una hora a partir de las %2$s.</string>
+    <!-- Botón -->
+    <string name="add_slot">+ Añadir toma</string>
+    <string name="hint_slot_notif_only">Solo notificación: no sonará ninguna alarma.</string>
+    <!-- %1$s = hora -->
+    <string name="hint_slot_one">Si a las %1$s no has escaneado la pegatina, sonará la alarma.</string>
+    <string name="hint_slots_many">Con la misma pegatina se registra la toma que esté en curso. Cada una tiene su propia alarma al acabar su franja. Las franjas no pueden solaparse.</string>
+    <string name="delete_again">Pulsa otra vez para eliminar</string>
+    <!-- Botón para borrar el elemento -->
+    <string name="delete_item">Eliminar</string>
+    <!-- %1$s = otro elemento; %2$s = día; %3$s y %4$s = franjas -->
+    <string name="shared_tag_text">«%1$s» usa la misma pegatina y también toca: %2$s (%3$s y %4$s). Al acercar la pegatina se marcarían los dos a la vez.\n\nSi son turnos distintos, revisa que sus días o sus horas no coincidan.</string>
+    <!-- Título -->
+    <string name="alarm_settings">Ajustes de la alarma</string>
+    <!-- Título de sección -->
+    <string name="sec_sound">Sonido</string>
+    <!-- %1$s = nombre del sonido -->
+    <string name="current_sound">Actual: %1$s</string>
+    <!-- Opción -->
+    <string name="sound_ringtone">Tono de alarma del móvil…</string>
+    <!-- Opción -->
+    <string name="sound_file">Archivo de audio…</string>
+    <!-- Título de sección -->
+    <string name="sec_duration">Duración</string>
+    <!-- Campo (minutos) -->
+    <string name="max_ringing">Tiempo máximo sonando</string>
+    <string name="hint_max">0 = suena sin límite hasta escanear la pegatina.</string>
+    <!-- Campo (minutos) -->
+    <string name="repeat_every">Repetir cada</string>
+    <!-- Campo: número de repeticiones -->
+    <string name="times">Veces</string>
+    <string name="hint_repeat">Si nadie la apaga, vuelve a sonar pasado ese tiempo. Al acabar las repeticiones la toma queda como «no tomada» (0 = no repetir).</string>
+    <!-- Título de sección -->
+    <string name="sec_test">Probar</string>
+    <string name="hint_test">Guarda estos ajustes y hace sonar la alarma. Se para con «Detener prueba» o acercando cualquier pegatina. No afecta a ninguna toma.</string>
+    <!-- Botón -->
+    <string name="test_alarm">🔔 Probar alarma</string>
+    <!-- Título de sección (modo No molestar de Android) -->
+    <string name="sec_dnd">No molestar</string>
+    <string name="dnd_ok">✔ La alarma sonará aunque esté activado No molestar.</string>
+    <string name="dnd_hint">Para que suene aunque tengas No molestar con las alarmas bloqueadas, da acceso a MediTag.</string>
+    <!-- Botón -->
+    <string name="dnd_allow">Permitir acceso a No molestar</string>
+
+    <!-- ===== Acerca de, actualizaciones y copias ===== -->
+    <!-- Motivo técnico del fallo al buscar actualizaciones. %1$d = código HTTP -->
+    <string name="reason_http">respuesta %1$d de GitHub</string>
+    <!-- Motivo del fallo -->
+    <string name="reason_offline">sin conexión</string>
+    <!-- Motivo del fallo -->
+    <string name="reason_unknown">error desconocido</string>
+    <string name="exported_summary">Exportados %1$d elementos, %2$d registros del historial y %3$d mediciones</string>
+    <!-- Título -->
+    <string name="about_title">Acerca de MediTag</string>
+    <!-- %1$s = número de versión -->
+    <string name="version_x">Versión %1$s</string>
+    <string name="about_intro">Te ayuda a no olvidar la medicación y a comprobar que de verdad la has tomado, con pegatinas NFC.</string>
+    <!-- Título de sección -->
+    <string name="about_features_title">Qué puede hacer</string>
+    <!-- Lista de funciones -->
+    <string name="feat_1">💊🌿🩺✅ Medicamentos, complementos, mediciones y hábitos</string>
+    <!-- Lista de funciones -->
+    <string name="feat_2">🏷️ Registrar acercando el móvil a la pegatina NFC</string>
+    <!-- Lista de funciones -->
+    <string name="feat_3">🕒 Varias tomas al día con una sola pegatina</string>
+    <!-- Lista de funciones -->
+    <string name="feat_4">📅 Pautas: cada día, días de la semana, cada N días, fechas concretas o a demanda</string>
+    <!-- Lista de funciones -->
+    <string name="feat_5">🔔 Alarma que no para hasta registrarlo; sonido, duración y repeticiones a tu gusto</string>
+    <!-- Lista de funciones -->
+    <string name="feat_6">⚠️ Aviso de toma no realizada al coger el móvil</string>
+    <!-- Lista de funciones -->
+    <string name="feat_7">🩺 Tensión, saturación, glucemia, peso y temperatura</string>
+    <!-- Lista de funciones -->
+    <string name="feat_8">📊 Informes para el médico en Excel o PDF con gráficas</string>
+    <!-- Lista de funciones -->
+    <string name="feat_9">📌 Anclar elementos arriba de la lista</string>
+    <!-- Lista de funciones -->
+    <string name="feat_10">💾 Copia de seguridad y avisos de versiones nuevas</string>
+    <!-- Lista de funciones -->
+    <string name="feat_11">🌐 En castellano, euskera e inglés</string>
+    <string name="about_license">Software libre bajo licencia GNU GPL v3. Sin anuncios; tus datos se quedan en tu móvil.</string>
+    <!-- Interruptor -->
+    <string name="auto_update_switch">Comprobar actualizaciones cada semana</string>
+    <!-- Va delante de «Última comprobación…» (termina con espacio) -->
+    <string name="auto_update_on">Si hay versión nueva, te llega una notificación. </string>
+    <!-- %1$s = fecha y resultado -->
+    <string name="last_check">Última comprobación: %1$s</string>
+    <string name="last_check_none">todavía ninguna</string>
+    <!-- Botón mientras comprueba -->
+    <string name="checking">Comprobando…</string>
+    <!-- Botón -->
+    <string name="check_updates">Buscar actualizaciones</string>
+    <!-- %1$s = versión -->
+    <string name="up_to_date">✔ Tienes la última versión (%1$s).</string>
+    <!-- %1$s = versión -->
+    <string name="new_version">Hay una versión nueva: %1$s</string>
+    <string name="new_version_hint">Descárgala e instálala encima: no se pierde nada. Por si acaso, haz antes una copia de seguridad.</string>
+    <!-- Botón. %1$s = versión -->
+    <string name="download_x">Descargar %1$s</string>
+    <!-- %1$s = motivo -->
+    <string name="check_failed">No se pudo comprobar (%1$s). Revisa la conexión a internet.</string>
+    <!-- Botón. El manual está en castellano -->
+    <string name="manual">📖 Manual de uso (PDF)</string>
+    <!-- Botón -->
+    <string name="source_code">Código fuente en GitHub</string>
+    <!-- Botón -->
+    <string name="report_issue">Informar de un problema</string>
+    <!-- Título -->
+    <string name="backup_title">Copia de seguridad</string>
+    <!-- Aviso breve -->
+    <string name="backup_running">Haciendo la copia…</string>
+    <!-- Botón -->
+    <string name="backup_now">💾 Hacer una copia ahora</string>
+    <!-- %1$s = fecha y hora; %2$s = resultado -->
+    <string name="last_backup">Última copia: %1$s · %2$s</string>
+    <string name="backup_intro">Guarda en un archivo los elementos (con su pauta y su pegatina), el historial y las mediciones, o recupéralos desde uno.</string>
+    <!-- Botón -->
+    <string name="export_file">Exportar a archivo…</string>
+    <!-- Botón -->
+    <string name="import_file">Importar desde archivo…</string>
+    <string name="import_warning">Importar sustituye los elementos, el historial y las mediciones actuales. El sonido de alarma elegido no se incluye.</string>
+    <!-- Interruptor -->
+    <string name="auto_backup">Copia automática</string>
+    <string name="auto_backup_hint">Guarda la copia sola, cada cierto tiempo, en una carpeta que elijas: por ejemplo una carpeta de Google Drive (aparece en el selector si tienes la app de Drive), OneDrive o del propio móvil. MediTag no inicia sesión en ningún sitio.</string>
+    <!-- %1$s = nombre de la carpeta -->
+    <string name="folder_x">Carpeta: %1$s</string>
+    <!-- Carpeta sin elegir -->
+    <string name="folder_none">sin elegir</string>
+    <!-- Botón -->
+    <string name="choose">Elegir…</string>
+    <!-- Botón -->
+    <string name="change">Cambiar…</string>
+    <!-- Frecuencia de la copia -->
+    <string name="every_day">Cada día</string>
+    <!-- Frecuencia de la copia -->
+    <string name="every_week">Cada semana</string>
+    <!-- Casilla -->
+    <string name="include_excel">Incluir también el Excel para el médico</string>
+    <!-- Campo -->
+    <string name="copies_kept">Copias que se conservan</string>
+    <string name="oldest_deleted">Las más antiguas se borran solas.</string>
+    <!-- Título -->
+    <string name="import_q">¿Importar copia?</string>
+    <!-- %1$s = « del 05/11/2026 10:00» o vacío; %2$d = elementos; %3$s = « (nombres)» o vacío; %4$d = registros; %5$d = mediciones -->
+    <string name="import_text">La copia%1$s contiene %2$d elementos%3$s, %4$d registros del historial y %5$d mediciones.\n\nSe sustituirán los datos actuales.</string>
+    <!-- Fecha de la copia (empieza con espacio). %1$s = fecha -->
+    <string name="import_of_date"> del %1$s</string>
+    <!-- Botón -->
+    <string name="import">Importar</string>
+
+    <!-- ===== Informes: pantalla y Excel ===== -->
+    <!-- Periodo del informe -->
+    <string name="period_30d">30 días</string>
+    <!-- Periodo del informe -->
+    <string name="period_3m">3 meses</string>
+    <!-- Periodo del informe -->
+    <string name="period_12m">12 meses</string>
+    <!-- Periodo del informe -->
+    <string name="period_all">Todo</string>
+    <!-- Grupo del informe (y nombre de hoja de Excel: máx. 31 caracteres) -->
+    <string name="grp_medication">Medicación</string>
+    <!-- Grupo del informe (y nombre de hoja de Excel) -->
+    <string name="grp_supplements">Complementos</string>
+    <!-- Grupo del informe -->
+    <string name="grp_measurements">Mediciones</string>
+    <!-- Grupo del informe (y nombre de hoja de Excel) -->
+    <string name="grp_habits">Hábitos</string>
+    <!-- Columna -->
+    <string name="col_date">Fecha</string>
+    <!-- Columna -->
+    <string name="col_time">Hora</string>
+    <!-- Columna -->
+    <string name="col_event">Evento</string>
+    <!-- Columna -->
+    <string name="col_name">Nombre</string>
+    <!-- Columna: franja horaria -->
+    <string name="col_slot">Toma</string>
+    <!-- Columna -->
+    <string name="col_detail">Detalle</string>
+    <!-- Columna -->
+    <string name="col_note">Nota</string>
+    <!-- Columna -->
+    <string name="col_item">Elemento</string>
+    <!-- Columna -->
+    <string name="col_sys">Sistólica (mmHg)</string>
+    <!-- Columna -->
+    <string name="col_dia">Diastólica (mmHg)</string>
+    <!-- Columna -->
+    <string name="col_pulse">Pulso (lpm)</string>
+    <!-- Columna -->
+    <string name="col_spo2">SatO₂ (%)</string>
+    <!-- Columna -->
+    <string name="col_glucose">Glucosa (mg/dL)</string>
+    <!-- Columna: momento de la glucemia -->
+    <string name="col_moment">Momento</string>
+    <!-- Columna -->
+    <string name="col_weight">Peso (kg)</string>
+    <!-- Columna -->
+    <string name="col_temp">Temperatura (°C)</string>
+    <!-- Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ]) -->
+    <string name="sh_bp">Tensión</string>
+    <!-- Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ]) -->
+    <string name="sh_spo2">Saturación</string>
+    <!-- Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ]) -->
+    <string name="sh_glucose">Glucemia</string>
+    <!-- Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ]) -->
+    <string name="sh_weight">Peso</string>
+    <!-- Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ]) -->
+    <string name="sh_temp">Temperatura</string>
+    <!-- Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ]) -->
+    <string name="sh_measure_log">Mediciones (registro)</string>
+    <!-- Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ]) -->
+    <string name="sh_empty">Sin datos</string>
+    <string name="no_data">No hay datos en el periodo elegido</string>
+    <!-- %1$d = registros; %2$d = hojas -->
+    <string name="exported_rows">Exportados %1$d registros en %2$d hojas</string>
+    <!-- Título -->
+    <string name="reports_title">📊 Informes</string>
+    <string name="reports_intro">Crea un informe con tus tomas y mediciones para llevárselo o enviárselo a tu médico.</string>
+    <!-- Título de sección -->
+    <string name="period">Periodo</string>
+    <!-- Título de sección -->
+    <string name="include">Qué incluir</string>
+    <!-- Descripción del botón Excel -->
+    <string name="excel_sub">Todos los datos, una hoja para cada cosa</string>
+    <!-- Descripción del botón PDF -->
+    <string name="pdf_sub">Informe con resumen, gráficas y tablas</string>
+    <!-- %1$d = número de apuntes -->
+    <string name="history_n">Historial (%1$d)</string>
+    <string name="history_kept">Se guarda el último año; las mediciones se guardan siempre.</string>
+    <string name="history_empty">Todavía no hay nada registrado.</string>
+
+    <!-- ===== Informe PDF ===== -->
+    <!-- Título del informe PDF -->
+    <string name="pdf_title">Informe de seguimiento</string>
+    <!-- %1$s = fecha; %2$s = hora -->
+    <string name="pdf_generated">Generado con MediTag el %1$s a las %2$s</string>
+    <string name="pdf_period_all">Todo el historial disponible</string>
+    <!-- %1$s y %2$s = fechas -->
+    <string name="pdf_period_range">Del %1$s al %2$s</string>
+    <string name="pdf_period">Periodo: %1$s</string>
+    <!-- %1$s = lista de grupos -->
+    <string name="pdf_includes">Incluye: %1$s</string>
+    <string name="pdf_disclaimer">Datos introducidos por el propio paciente con la app MediTag. Las tomas se registran al acercar el móvil a una pegatina NFC del envase; las mediciones las teclea el paciente a partir de su aparato. La app no interpreta los valores.</string>
+    <!-- Título de sección y columna -->
+    <string name="pdf_compliance">Cumplimiento</string>
+    <!-- Celda de la columna Cumplimiento -->
+    <string name="pdf_on_demand">a demanda</string>
+    <!-- Columna -->
+    <string name="pdf_col_done">Hechas</string>
+    <!-- Columna -->
+    <string name="pdf_col_late">Con retraso</string>
+    <!-- Columna -->
+    <string name="pdf_col_cancelled">Canceladas</string>
+    <!-- Columna -->
+    <string name="pdf_col_missed">No realizadas</string>
+    <string name="pdf_compliance_note">Cumplimiento = hechas (incluidas con retraso) ÷ (hechas + no realizadas). Las canceladas por el paciente no cuentan como incumplimiento.</string>
+    <!-- Título -->
+    <string name="pdf_incidents">Incidencias (no realizadas, canceladas o con retraso)</string>
+    <!-- Columna -->
+    <string name="pdf_col_incident">Incidencia</string>
+    <!-- %1$s, %2$s, %3$s = números -->
+    <string name="pdf_stats">media %1$s, mínimo %2$s, máximo %3$s</string>
+    <string name="pdf_bp_summary">%1$d mediciones · media %2$s/%3$s mmHg</string>
+    <!-- Serie de la gráfica y columna -->
+    <string name="pdf_sys">Sistólica</string>
+    <!-- Serie de la gráfica y columna -->
+    <string name="pdf_dia">Diastólica</string>
+    <!-- Serie y columna -->
+    <string name="pdf_pulse">Pulso</string>
+    <!-- «Sistólica: media 120, mínimo… mmHg». %1$s = nombre; %2$s = estadísticas; %3$s = unidad -->
+    <string name="pdf_line">%1$s: %2$s %3$s</string>
+    <!-- %2$s = estadísticas; %% = signo de porcentaje -->
+    <string name="pdf_spo2_summary">%1$d mediciones · SatO₂: %2$s %%</string>
+    <!-- %1$d = número; %2$s = estadísticas; %3$s = unidad -->
+    <string name="pdf_n_readings">%1$d mediciones · %2$s %3$s</string>
+    <!-- Momento de la glucemia no indicado -->
+    <string name="pdf_not_stated">Sin indicar</string>
+    <!-- %1$s = momento; %2$d = número; %3$s = media -->
+    <string name="pdf_gl_ctx">%1$s: %2$d · media %3$s mg/dL</string>
+    <!-- %4$s = diferencia con signo -->
+    <string name="pdf_weight_summary">%1$d mediciones · primera %2$s kg, última %3$s kg (%4$s kg)</string>
+    <string name="pdf_no_data">No hay datos en el periodo elegido.</string>
+    <string name="pdf_created_one">Informe PDF creado (1 página)</string>
+    <string name="pdf_created">Informe PDF creado (%1$d páginas)</string>
+    <string name="pdf_created_empty">Informe creado, pero no hay datos en el periodo elegido</string>
+    <!-- Pie de página -->
+    <string name="pdf_footer">MediTag · Informe de seguimiento</string>
+    <!-- Pie de página -->
+    <string name="pdf_page">Página %1$d</string>
+    <string name="not_a_backup">El archivo no es una copia de MediTag</string>
 </resources>

@@ -62,7 +62,7 @@ class AlarmService : Service() {
 
         /** Nombre legible de lo que suena, p.ej. "Ibuprofeno (14:00–16:00)". */
         fun label(ctx: Context, key: Int): String? {
-            if (key == TEST_ID) return "Prueba de alarma"
+            if (key == TEST_ID) return Lang.wrap(ctx).getString(R.string.alarm_test_label)
             val med = MedRepo.get(ctx, Occ.medId(key)) ?: return null
             val i = Occ.slot(key)
             return if (i in med.slots.indices) med.name + med.slotSuffix(i) else null
@@ -136,7 +136,7 @@ class AlarmService : Service() {
 
     private fun goForeground() {
         val names = _ringing.value.sorted().mapNotNull { label(this, it) }
-            .joinToString().ifBlank { "Medicación" }
+            .joinToString().ifBlank { Lang.wrap(this).getString(R.string.alarm_fallback_label) }
         val type = if (Build.VERSION.SDK_INT >= 29) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK else 0
         ServiceCompat.startForeground(
             this, Notifications.ALARM_NOTIF_ID, Notifications.alarmNotification(this, names), type

@@ -1,0 +1,2698 @@
+# Traducción de «MediTag» — Euskara
+# Copyright (C) MediTag — Licencia GPL-3.0
+#
+# Para el traductor: rellena cada msgstr con la traducción del msgid.
+# - msgctxt es solo un identificador interno: no lo cambies.
+# - Mantén igual los marcadores %1$d, %1$s, %2$d… (se sustituyen por números o textos).
+# - Los emojis (💊, 🩺, 📌, ✔…) pueden quedarse igual.
+# - Si dejas un msgstr vacío, la app mostrará ese texto en castellano.
+# - Estado: BORRADOR: pendiente de revisión por una persona euskaldun.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MediTag\n"
+"POT-Creation-Date: 2026-11-26 17:37\n"
+"Language: eu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Tipo de elemento
+#: app/src/main/res/values/strings.xml:kind_medication
+msgctxt "kind_medication"
+msgid "Medicamento"
+msgstr "Botika"
+
+#. Tipo de elemento: complemento alimenticio (vitaminas, magnesio…)
+#: app/src/main/res/values/strings.xml:kind_supplement
+msgctxt "kind_supplement"
+msgid "Complemento"
+msgstr "Osagarria"
+
+#. Tipo de elemento: medición de salud (tensión, glucemia, peso…)
+#: app/src/main/res/values/strings.xml:kind_measurement
+msgctxt "kind_measurement"
+msgid "Medición"
+msgstr "Neurketa"
+
+#. Tipo de elemento: hábito (p. ej. lavarse los dientes)
+#: app/src/main/res/values/strings.xml:kind_habit
+msgctxt "kind_habit"
+msgid "Hábito"
+msgstr "Ohitura"
+
+#. Título grande de la pantalla de alarma (en mayúsculas)
+#: app/src/main/res/values/strings.xml:alarm_title_medication
+msgctxt "alarm_title_medication"
+msgid "¡TOMA TU MEDICACIÓN!"
+msgstr "HARTU ZURE BOTIKA!"
+
+#. Título grande de la pantalla de alarma (en mayúsculas)
+#: app/src/main/res/values/strings.xml:alarm_title_supplement
+msgctxt "alarm_title_supplement"
+msgid "¡TOMA TU COMPLEMENTO!"
+msgstr "HARTU ZURE OSAGARRIA!"
+
+#. Título grande de la pantalla de alarma (en mayúsculas)
+#: app/src/main/res/values/strings.xml:alarm_title_measurement
+msgctxt "alarm_title_measurement"
+msgid "¡HORA DE MEDIRTE!"
+msgstr "NEURTZEKO ORDUA!"
+
+#. Título grande de la pantalla de alarma (en mayúsculas)
+#: app/src/main/res/values/strings.xml:alarm_title_habit
+msgctxt "alarm_title_habit"
+msgid "¡NO LO OLVIDES!"
+msgstr "EZ AHAZTU!"
+
+#. Título de la pantalla de toma no realizada
+#: app/src/main/res/values/strings.xml:missed_title_medication
+msgctxt "missed_title_medication"
+msgid "No te has tomado la medicación"
+msgstr "Ez duzu botika hartu"
+
+#. Título de la pantalla de toma no realizada
+#: app/src/main/res/values/strings.xml:missed_title_supplement
+msgctxt "missed_title_supplement"
+msgid "No te has tomado el complemento"
+msgstr "Ez duzu osagarria hartu"
+
+#. Título de la pantalla de toma no realizada
+#: app/src/main/res/values/strings.xml:missed_title_measurement
+msgctxt "missed_title_measurement"
+msgid "No has hecho la medición"
+msgstr "Ez duzu neurketa egin"
+
+#. Título de la pantalla de toma no realizada
+#: app/src/main/res/values/strings.xml:missed_title_habit
+msgctxt "missed_title_habit"
+msgid "Tienes algo pendiente"
+msgstr "Zerbait egiteke duzu"
+
+#. Estado en la tarjeta: «✔ Tomada hoy a las 08:42»
+#: app/src/main/res/values/strings.xml:done_state_medication
+msgctxt "done_state_medication"
+msgid "Tomada"
+msgstr "Hartuta"
+
+#. Estado en la tarjeta: «✔ Tomado hoy a las 08:42»
+#: app/src/main/res/values/strings.xml:done_state_supplement
+msgctxt "done_state_supplement"
+msgid "Tomado"
+msgstr "Hartuta"
+
+#. Estado en la tarjeta: «✔ Medido hoy a las 08:42»
+#: app/src/main/res/values/strings.xml:done_state_measurement
+msgctxt "done_state_measurement"
+msgid "Medido"
+msgstr "Neurtuta"
+
+#. Estado en la tarjeta: «✔ Hecho hoy a las 08:42»
+#: app/src/main/res/values/strings.xml:done_state_habit
+msgctxt "done_state_habit"
+msgid "Hecho"
+msgstr "Eginda"
+
+#. Título de la notificación al empezar la franja. %1$s = nombre
+#: app/src/main/res/values/strings.xml:reminder_take
+msgctxt "reminder_take"
+msgid "Hora de tomar %1$s"
+msgstr "%1$s hartzeko ordua"
+
+#. Título de la notificación al empezar la franja. %1$s = nombre
+#: app/src/main/res/values/strings.xml:reminder_measure
+msgctxt "reminder_measure"
+msgid "Hora de medir: %1$s"
+msgstr "Neurtzeko ordua: %1$s"
+
+#. Título de la notificación al empezar la franja. %1$s = nombre
+#: app/src/main/res/values/strings.xml:reminder_habit
+msgctxt "reminder_habit"
+msgid "Hora de: %1$s"
+msgstr "Ordua da: %1$s"
+
+#. Tipo de medida que se puede elegir
+#: app/src/main/res/values/strings.xml:measure_bp
+msgctxt "measure_bp"
+msgid "Tensión y pulso"
+msgstr "Tentsioa eta pultsua"
+
+#. Tipo de medida que se puede elegir
+#: app/src/main/res/values/strings.xml:measure_spo2
+msgctxt "measure_spo2"
+msgid "Saturación de oxígeno"
+msgstr "Oxigeno-saturazioa"
+
+#. Tipo de medida que se puede elegir
+#: app/src/main/res/values/strings.xml:measure_glucose
+msgctxt "measure_glucose"
+msgid "Glucemia"
+msgstr "Glukemia"
+
+#. Tipo de medida que se puede elegir
+#: app/src/main/res/values/strings.xml:measure_weight
+msgctxt "measure_weight"
+msgid "Peso"
+msgstr "Pisua"
+
+#. Tipo de medida que se puede elegir
+#: app/src/main/res/values/strings.xml:measure_temp
+msgctxt "measure_temp"
+msgid "Temperatura"
+msgstr "Tenperatura"
+
+#. Momento de la medición de glucemia
+#: app/src/main/res/values/strings.xml:gctx_fasting
+msgctxt "gctx_fasting"
+msgid "En ayunas"
+msgstr "Barau-egoeran"
+
+#. Momento de la medición de glucemia
+#: app/src/main/res/values/strings.xml:gctx_before
+msgctxt "gctx_before"
+msgid "Antes de comer"
+msgstr "Jan aurretik"
+
+#. Momento de la medición de glucemia
+#: app/src/main/res/values/strings.xml:gctx_after
+msgctxt "gctx_after"
+msgid "Después de comer"
+msgstr "Jan ondoren"
+
+#. Momento de la medición de glucemia
+#: app/src/main/res/values/strings.xml:gctx_other
+msgctxt "gctx_other"
+msgid "Otro momento"
+msgstr "Beste une batean"
+
+#. Inicial del día de la semana (lunes…domingo), una o dos letras
+#: app/src/main/res/values/strings.xml:wd_mon
+msgctxt "wd_mon"
+msgid "L"
+msgstr "Al"
+
+#: app/src/main/res/values/strings.xml:wd_tue
+msgctxt "wd_tue"
+msgid "M"
+msgstr "Ar"
+
+#: app/src/main/res/values/strings.xml:wd_wed
+msgctxt "wd_wed"
+msgid "X"
+msgstr "Az"
+
+#: app/src/main/res/values/strings.xml:wd_thu
+msgctxt "wd_thu"
+msgid "J"
+msgstr "Og"
+
+#: app/src/main/res/values/strings.xml:wd_fri
+msgctxt "wd_fri"
+msgid "V"
+msgstr "Ol"
+
+#: app/src/main/res/values/strings.xml:wd_sat
+msgctxt "wd_sat"
+msgid "S"
+msgstr "La"
+
+#: app/src/main/res/values/strings.xml:wd_sun
+msgctxt "wd_sun"
+msgid "D"
+msgstr "Ig"
+
+#. «Próxima: hoy»
+#: app/src/main/res/values/strings.xml:today
+msgctxt "today"
+msgid "hoy"
+msgstr "gaur"
+
+#. «Próxima: mañana»
+#: app/src/main/res/values/strings.xml:tomorrow
+msgctxt "tomorrow"
+msgid "mañana"
+msgstr "bihar"
+
+#. Formato de fecha corta (Java DateTimeFormatter): día de la semana abreviado, día y mes. Solo cambiar si en tu idioma se escribe en otro orden
+#: app/src/main/res/values/strings.xml:day_pattern
+msgctxt "day_pattern"
+msgid "EEE d MMM"
+msgstr "MMM d, EEE"
+
+#. Pauta. %1$s = horas, p. ej. «08:00–10:00, 21:00–23:00»
+#: app/src/main/res/values/strings.xml:sched_daily
+msgctxt "sched_daily"
+msgid "Cada día · %1$s"
+msgstr "Egunero · %1$s"
+
+#. Pauta. %1$s = horas
+#: app/src/main/res/values/strings.xml:sched_alternate
+msgctxt "sched_alternate"
+msgid "Días alternos · %1$s"
+msgstr "Egun batean bai eta bestean ez · %1$s"
+
+#. Pauta. %1$d = número de días; %2$s = horas
+#: app/src/main/res/values/strings.xml:sched_every_n
+msgctxt "sched_every_n"
+msgid "Cada %1$d días · %2$s"
+msgstr "%1$d egunetik behin · %2$s"
+
+#. Pauta con fechas concretas. %1$s = horas
+#: app/src/main/res/values/strings.xml:sched_dates_one
+msgctxt "sched_dates_one"
+msgid "Según calendario (1 día) · %1$s"
+msgstr "Egutegiaren arabera (egun 1) · %1$s"
+
+#. Pauta con fechas concretas. %1$d = número de días; %2$s = horas
+#: app/src/main/res/values/strings.xml:sched_dates
+msgctxt "sched_dates"
+msgid "Según calendario (%1$d días) · %2$s"
+msgstr "Egutegiaren arabera (%1$d egun) · %2$s"
+
+#. Pauta «a demanda»
+#: app/src/main/res/values/strings.xml:sched_on_demand
+msgctxt "sched_on_demand"
+msgid "A demanda · sin alarma"
+msgstr "Behar denean · alarmarik gabe"
+
+#. Se añade al final de la pauta cuando el elemento no tiene alarma (empieza con espacio)
+#: app/src/main/res/values/strings.xml:sched_notify_only
+msgctxt "sched_notify_only"
+msgid " · solo aviso"
+msgstr " · jakinarazpena soilik"
+
+#. Sonido de alarma por defecto
+#: app/src/main/res/values/strings.xml:sound_default
+msgctxt "sound_default"
+msgid "Pitido estridente (por defecto)"
+msgstr "Txistu zorrotza (lehenetsia)"
+
+#. Sonido de alarma elegido por el usuario sin nombre
+#: app/src/main/res/values/strings.xml:sound_custom
+msgctxt "sound_custom"
+msgid "Sonido personalizado"
+msgstr "Soinu pertsonalizatua"
+
+#. Resumen de la duración de la alarma
+#: app/src/main/res/values/strings.xml:alarm_desc_nolimit
+msgctxt "alarm_desc_nolimit"
+msgid "Suena hasta que escanees la pegatina o canceles la toma"
+msgstr "Jo egiten du pegatina eskaneatu edo hartzea bertan behera utzi arte"
+
+#. Resumen de la duración. %1$d = minutos
+#: app/src/main/res/values/strings.xml:alarm_desc_norepeat
+msgctxt "alarm_desc_norepeat"
+msgid "Suena %1$d min y no se repite"
+msgstr "%1$d minutuz jotzen du eta ez da errepikatzen"
+
+#. Resumen. %1$d = minutos sonando, %2$d = cada cuántos minutos
+#: app/src/main/res/values/strings.xml:alarm_desc_repeat_one
+msgctxt "alarm_desc_repeat_one"
+msgid "Suena %1$d min y vuelve a sonar cada %2$d min (1 vez más)"
+msgstr "%1$d minutuz jotzen du eta %2$d minuturo berriz jotzen du (behin gehiago)"
+
+#. Resumen. %1$d = minutos sonando, %2$d = cada cuántos minutos, %3$d = veces
+#: app/src/main/res/values/strings.xml:alarm_desc_repeat
+msgctxt "alarm_desc_repeat"
+msgid "Suena %1$d min y vuelve a sonar cada %2$d min (%3$d veces más)"
+msgstr "%1$d minutuz jotzen du eta %2$d minuturo berriz jotzen du (%3$d aldiz gehiago)"
+
+#. Historial: toma de medicamento hecha
+#: app/src/main/res/values/strings.xml:ev_taken_f
+msgctxt "ev_taken_f"
+msgid "Tomada"
+msgstr "Hartuta"
+
+#. Historial: complemento tomado
+#: app/src/main/res/values/strings.xml:ev_taken_m
+msgctxt "ev_taken_m"
+msgid "Tomado"
+msgstr "Hartuta"
+
+#. Historial: hábito hecho
+#: app/src/main/res/values/strings.xml:ev_done
+msgctxt "ev_done"
+msgid "Hecho"
+msgstr "Eginda"
+
+#. Historial: medición guardada
+#: app/src/main/res/values/strings.xml:ev_measured
+msgctxt "ev_measured"
+msgid "Medición registrada"
+msgstr "Neurketa erregistratuta"
+
+#. Historial: %1$s = «Tomada», «Hecho»… hecho después de la alarma
+#: app/src/main/res/values/strings.xml:ev_late
+msgctxt "ev_late"
+msgid "%1$s con retraso"
+msgstr "%1$s berandu"
+
+#. Historial: %1$s = «Tomada»… en un elemento a demanda
+#: app/src/main/res/values/strings.xml:ev_on_demand
+msgctxt "ev_on_demand"
+msgid "%1$s (a demanda)"
+msgstr "%1$s (behar denean)"
+
+#. Historial
+#: app/src/main/res/values/strings.xml:ev_cancelled
+msgctxt "ev_cancelled"
+msgid "Toma cancelada"
+msgstr "Hartzea bertan behera"
+
+#. Historial: nadie paró la alarma
+#: app/src/main/res/values/strings.xml:ev_missed_alarm
+msgctxt "ev_missed_alarm"
+msgid "NO realizada (alarma sin respuesta)"
+msgstr "EZ egina (alarmari erantzun gabe)"
+
+#. Historial: elemento de solo notificación que acabó sin hacerse
+#: app/src/main/res/values/strings.xml:ev_missed_noalarm
+msgctxt "ev_missed_noalarm"
+msgid "NO realizada (sin alarma)"
+msgstr "EZ egina (alarmarik gabe)"
+
+#. Historial: la alarma dejó de sonar y volverá a sonar
+#: app/src/main/res/values/strings.xml:ev_alarm_unanswered
+msgctxt "ev_alarm_unanswered"
+msgid "Alarma sin respuesta"
+msgstr "Alarmari erantzun gabe"
+
+#. Detalle del historial. %1$s = hora
+#: app/src/main/res/values/strings.xml:ev_rings_again
+msgctxt "ev_rings_again"
+msgid "volverá a sonar a las %1$s"
+msgstr "berriz joko du ordu honetan: %1$s"
+
+#. Historial: elemento creado
+#: app/src/main/res/values/strings.xml:ev_added
+msgctxt "ev_added"
+msgid "Añadido"
+msgstr "Gehituta"
+
+#. Historial: elemento cambiado
+#: app/src/main/res/values/strings.xml:ev_modified
+msgctxt "ev_modified"
+msgid "Modificado"
+msgstr "Aldatuta"
+
+#. Historial: elemento borrado
+#: app/src/main/res/values/strings.xml:ev_deleted
+msgctxt "ev_deleted"
+msgid "Eliminado"
+msgstr "Ezabatuta"
+
+#. Historial: elemento activado con el interruptor
+#: app/src/main/res/values/strings.xml:ev_enabled
+msgctxt "ev_enabled"
+msgid "Activado"
+msgstr "Aktibatuta"
+
+#. Historial: elemento desactivado con el interruptor
+#: app/src/main/res/values/strings.xml:ev_disabled
+msgctxt "ev_disabled"
+msgid "Desactivado"
+msgstr "Desaktibatuta"
+
+#. Historial
+#: app/src/main/res/values/strings.xml:ev_imported
+msgctxt "ev_imported"
+msgid "Importada copia de seguridad (%1$d elementos, %2$d mediciones)"
+msgstr "Babeskopia inportatuta (%1$d elementu, %2$d neurketa)"
+
+#. Pulso: latidos por minuto. %1$d = número
+#: app/src/main/res/values/strings.xml:unit_bpm
+msgctxt "unit_bpm"
+msgid "%1$d lpm"
+msgstr "%1$d tpm"
+
+#. Saturación de oxígeno. %1$d = número; %% es el signo de porcentaje
+#: app/src/main/res/values/strings.xml:sum_spo2
+msgctxt "sum_spo2"
+msgid "SatO₂ %1$d %%"
+msgstr "SpO₂ %% %1$d"
+
+#. %1$d = número
+#: app/src/main/res/values/strings.xml:sum_glucose
+msgctxt "sum_glucose"
+msgid "Glucemia %1$d mg/dL"
+msgstr "Glukemia %1$d mg/dL"
+
+#. %1$s = código de la pegatina
+#: app/src/main/res/values/strings.xml:scan_test_ok
+msgctxt "scan_test_ok"
+msgid "✔ Prueba superada: pegatina leída (%1$s). No se ha registrado ninguna toma."
+msgstr "✔ Proba gaindituta: pegatina irakurrita (%1$s). Ez da hartzerik erregistratu."
+
+#. %1$s = código de la pegatina
+#: app/src/main/res/values/strings.xml:scan_unknown
+msgctxt "scan_unknown"
+msgid "Etiqueta no registrada (%1$s)"
+msgstr "Erregistratu gabeko etiketa (%1$s)"
+
+#. %1$s = nombre de la medición
+#: app/src/main/res/values/strings.xml:scan_enter_values
+msgctxt "scan_enter_values"
+msgid "Introduce los valores de %1$s"
+msgstr "Sartu balioak: %1$s"
+
+#. Elemento a demanda. %1$s = nombre, %2$d = número de veces hoy (1ª, 2ª…). En inglés, p. ej. «#%2$d today»
+#: app/src/main/res/values/strings.xml:scan_nth_today
+msgctxt "scan_nth_today"
+msgid "%1$s (%2$dª de hoy)"
+msgstr "%1$s (gaurko %2$d.a)"
+
+#. %1$s = nombre; %2$s = «mañana», «lun 3 nov»…
+#: app/src/main/res/values/strings.xml:scan_not_today
+msgctxt "scan_not_today"
+msgid "%1$s (hoy no toca; próxima %2$s)"
+msgstr "%1$s (gaur ez dagokio; hurrengoa: %2$s)"
+
+#. Cuando no hay próxima fecha
+#: app/src/main/res/values/strings.xml:scan_no_date
+msgctxt "scan_no_date"
+msgid "sin fecha"
+msgstr "datarik gabe"
+
+#. Se añade tras el nombre (empieza con espacio)
+#: app/src/main/res/values/strings.xml:scan_late_suffix
+msgctxt "scan_late_suffix"
+msgid " con retraso"
+msgstr " berandu"
+
+#. %1$s = nombre; %2$s = hora
+#: app/src/main/res/values/strings.xml:scan_next_at
+msgctxt "scan_next_at"
+msgid "%1$s (próxima toma a las %2$s)"
+msgstr "%1$s (hurrengo hartzea: %2$s)"
+
+#. %1$s = nombres; %2$s = hora
+#: app/src/main/res/values/strings.xml:scan_registered
+msgctxt "scan_registered"
+msgid "✔ Toma registrada: %1$s a las %2$s"
+msgstr "✔ Hartzea erregistratuta: %1$s (%2$s)"
+
+#. %1$s = nombres
+#: app/src/main/res/values/strings.xml:scan_all_done
+msgctxt "scan_all_done"
+msgid "%1$s: ya están registradas todas las tomas de hoy"
+msgstr "%1$s: gaurko hartze guztiak erregistratuta daude jada"
+
+#. %1$s = nombres con el motivo
+#: app/src/main/res/values/strings.xml:scan_not_yet
+msgctxt "scan_not_yet"
+msgid "Aún no: %1$s"
+msgstr "Oraindik ez: %1$s"
+
+#. Notificación de toma no realizada
+#: app/src/main/res/values/strings.xml:missed_body_measure_noalarm
+msgctxt "missed_body_measure_noalarm"
+msgid "Se acabó la franja sin medirte. Si te mides ahora, acerca la pegatina y guarda los valores."
+msgstr "Tartea amaitu da neurketarik egin gabe. Orain neurtzen baduzu, hurbildu pegatina eta gorde balioak."
+
+#. Notificación de toma no realizada
+#: app/src/main/res/values/strings.xml:missed_body_noalarm
+msgctxt "missed_body_noalarm"
+msgid "Se acabó la franja sin registrarlo. Si lo haces ahora, acerca la pegatina."
+msgstr "Tartea amaitu da erregistratu gabe. Orain egiten baduzu, hurbildu pegatina."
+
+#. Notificación. %1$s = hora
+#: app/src/main/res/values/strings.xml:missed_body_repeat
+msgctxt "missed_body_repeat"
+msgid "Volverá a sonar a las %1$s. Escanea la pegatina cuando la tomes."
+msgstr "Berriz joko du ordu honetan: %1$s. Eskaneatu pegatina hartzen duzunean."
+
+#. Notificación de toma no realizada
+#: app/src/main/res/values/strings.xml:missed_body_final
+msgctxt "missed_body_final"
+msgid "No se registró esta toma. Si la tomas tarde, escanea la pegatina."
+msgstr "Hartze hau ez da erregistratu. Berandu hartzen baduzu, eskaneatu pegatina."
+
+#. Nombre del canal de notificaciones (Ajustes de Android)
+#: app/src/main/res/values/strings.xml:ch_alarm
+msgctxt "ch_alarm"
+msgid "Alarma de medicación"
+msgstr "Botikaren alarma"
+
+#. Descripción del canal
+#: app/src/main/res/values/strings.xml:ch_alarm_desc
+msgctxt "ch_alarm_desc"
+msgid "Alarma que suena si no te tomas la medicación"
+msgstr "Botika hartzen ez baduzu jotzen duen alarma"
+
+#. Nombre del canal de notificaciones
+#: app/src/main/res/values/strings.xml:ch_alarm_dnd
+msgctxt "ch_alarm_dnd"
+msgid "Alarma de medicación (No molestar)"
+msgstr "Botikaren alarma (Ez molestatu)"
+
+#. Descripción del canal
+#: app/src/main/res/values/strings.xml:ch_alarm_dnd_desc
+msgctxt "ch_alarm_dnd_desc"
+msgid "Alarma que suena aunque esté activado No molestar"
+msgstr "Ez molestatu aktibatuta egonda ere jotzen duen alarma"
+
+#. Nombre del canal de notificaciones
+#: app/src/main/res/values/strings.xml:ch_reminders
+msgctxt "ch_reminders"
+msgid "Recordatorios"
+msgstr "Gogorarazpenak"
+
+#. Descripción del canal
+#: app/src/main/res/values/strings.xml:ch_reminders_desc
+msgctxt "ch_reminders_desc"
+msgid "Aviso al empezar el rango horario de una toma"
+msgstr "Hartze baten ordu-tartea hastean abisua"
+
+#. Recordatorio. %1$s = hora fin de la franja
+#: app/src/main/res/values/strings.xml:notif_reminder_scan
+msgctxt "notif_reminder_scan"
+msgid "Escanea la pegatina antes de las %1$s o sonará la alarma"
+msgstr "Eskaneatu pegatina %1$s baino lehen; bestela, alarmak joko du"
+
+#. Recordatorio. %1$s = hora fin
+#: app/src/main/res/values/strings.xml:notif_reminder_measure
+msgctxt "notif_reminder_measure"
+msgid "Mídete y guarda los valores antes de las %1$s o sonará la alarma"
+msgstr "Neurtu eta gorde balioak %1$s baino lehen; bestela, alarmak joko du"
+
+#. Recordatorio de un elemento sin alarma. %1$s = hora fin
+#: app/src/main/res/values/strings.xml:notif_reminder_scan_noalarm
+msgctxt "notif_reminder_scan_noalarm"
+msgid "Escanea la pegatina antes de las %1$s"
+msgstr "Eskaneatu pegatina %1$s baino lehen"
+
+#. Recordatorio de un elemento sin alarma. %1$s = hora fin
+#: app/src/main/res/values/strings.xml:notif_reminder_measure_noalarm
+msgctxt "notif_reminder_measure_noalarm"
+msgid "Mídete y guarda los valores antes de las %1$s"
+msgstr "Neurtu eta gorde balioak %1$s baino lehen"
+
+#. Título del aviso fijo de toma no realizada. %1$s = nombre
+#: app/src/main/res/values/strings.xml:notif_pending
+msgctxt "notif_pending"
+msgid "✖ Pendiente: %1$s"
+msgstr "✖ Egiteke: %1$s"
+
+#. Notificación mientras suena la alarma
+#: app/src/main/res/values/strings.xml:notif_alarm_title
+msgctxt "notif_alarm_title"
+msgid "¡TIENES UNA ALARMA PENDIENTE!"
+msgstr "ALARMA BAT DUZU ZAIN!"
+
+#. %1$s = nombres de lo que suena
+#: app/src/main/res/values/strings.xml:notif_alarm_text
+msgctxt "notif_alarm_text"
+msgid "%1$s — escanea la pegatina NFC para parar la alarma"
+msgstr "%1$s — eskaneatu NFC pegatina alarma gelditzeko"
+
+#. Nombre que aparece cuando suena la alarma de prueba
+#: app/src/main/res/values/strings.xml:alarm_test_label
+msgctxt "alarm_test_label"
+msgid "Prueba de alarma"
+msgstr "Alarma-proba"
+
+#. Nombre genérico si no se sabe qué suena
+#: app/src/main/res/values/strings.xml:alarm_fallback_label
+msgctxt "alarm_fallback_label"
+msgid "Medicación"
+msgstr "Botika"
+
+#: app/src/main/res/values/strings.xml:nfc_off_title
+msgctxt "nfc_off_title"
+msgid "⚠ El NFC está apagado"
+msgstr "⚠ NFCa itzalita dago"
+
+#: app/src/main/res/values/strings.xml:nfc_off_text
+msgctxt "nfc_off_text"
+msgid "Así no se puede leer la pegatina. Actívalo para poder registrar la toma."
+msgstr "Horrela ezin da pegatina irakurri. Aktibatu hartzea erregistratu ahal izateko."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:nfc_turn_on
+msgctxt "nfc_turn_on"
+msgid "Activar NFC"
+msgstr "Aktibatu NFCa"
+
+#. Resultado de la última comprobación. %1$s = versión
+#: app/src/main/res/values/strings.xml:upd_result_ok
+msgctxt "upd_result_ok"
+msgid "al día (%1$s)"
+msgstr "eguneratuta (%1$s)"
+
+#. Resultado de la última comprobación. %1$s = versión
+#: app/src/main/res/values/strings.xml:upd_result_new
+msgctxt "upd_result_new"
+msgid "hay versión nueva: %1$s"
+msgstr "bertsio berria dago: %1$s"
+
+#. Resultado. %1$s = motivo técnico
+#: app/src/main/res/values/strings.xml:upd_result_fail
+msgctxt "upd_result_fail"
+msgid "no se pudo comprobar (%1$s)"
+msgstr "ezin izan da egiaztatu (%1$s)"
+
+#. Nombre del canal de notificaciones
+#: app/src/main/res/values/strings.xml:ch_updates
+msgctxt "ch_updates"
+msgid "Actualizaciones"
+msgstr "Eguneraketak"
+
+#. Descripción del canal
+#: app/src/main/res/values/strings.xml:ch_updates_desc
+msgctxt "ch_updates_desc"
+msgid "Aviso cuando hay una versión nueva de MediTag"
+msgstr "MediTag-en bertsio berria dagoenean abisua"
+
+#. %1$s = versión
+#: app/src/main/res/values/strings.xml:upd_notif_title
+msgctxt "upd_notif_title"
+msgid "Hay una versión nueva de MediTag: %1$s"
+msgstr "MediTag-en bertsio berria dago: %1$s"
+
+#: app/src/main/res/values/strings.xml:upd_notif_text
+msgctxt "upd_notif_text"
+msgid "Toca para descargarla e instálala encima (no se pierde nada)."
+msgstr "Sakatu deskargatzeko eta oraingoaren gainean instalatzeko (ez da ezer galtzen)."
+
+#. Si no se sabe el nombre de la carpeta
+#: app/src/main/res/values/strings.xml:ab_folder_chosen
+msgctxt "ab_folder_chosen"
+msgid "Carpeta elegida"
+msgstr "Aukeratutako karpeta"
+
+#: app/src/main/res/values/strings.xml:ab_err_nofolder
+msgctxt "ab_err_nofolder"
+msgid "No hay carpeta elegida"
+msgstr "Ez da karpetarik aukeratu"
+
+#: app/src/main/res/values/strings.xml:ab_err_write
+msgctxt "ab_err_write"
+msgid "No se puede escribir en la carpeta. Vuelve a elegirla."
+msgstr "Ezin da karpetan idatzi. Aukeratu berriz."
+
+#: app/src/main/res/values/strings.xml:ab_err_file
+msgctxt "ab_err_file"
+msgid "No se pudo crear el archivo"
+msgstr "Ezin izan da fitxategia sortu"
+
+#: app/src/main/res/values/strings.xml:ab_err_excel
+msgctxt "ab_err_excel"
+msgid "No se pudo crear el Excel"
+msgstr "Ezin izan da Excela sortu"
+
+#. Resultado de la copia automática
+#: app/src/main/res/values/strings.xml:ab_ok_one
+msgctxt "ab_ok_one"
+msgid "Copia guardada"
+msgstr "Babeskopia gordeta"
+
+#. Resultado de la copia automática
+#: app/src/main/res/values/strings.xml:ab_ok_two
+msgctxt "ab_ok_two"
+msgid "Copia y Excel guardados"
+msgstr "Babeskopia eta Excela gordeta"
+
+#. Error genérico
+#: app/src/main/res/values/strings.xml:error
+msgctxt "error"
+msgid "Error"
+msgstr "Errorea"
+
+#. Al pulsar Atrás durante la alarma
+#: app/src/main/res/values/strings.xml:alarm_back_hint
+msgctxt "alarm_back_hint"
+msgid "Escanea la etiqueta del medicamento para detener la alarma"
+msgstr "Eskaneatu botikaren etiketa alarma gelditzeko"
+
+#. Título grande (mayúsculas)
+#: app/src/main/res/values/strings.xml:alarm_test_title
+msgctxt "alarm_test_title"
+msgid "PRUEBA DE ALARMA"
+msgstr "ALARMA-PROBA"
+
+#. Título grande cuando suenan cosas de distinto tipo
+#: app/src/main/res/values/strings.xml:alarm_title_mixed
+msgctxt "alarm_title_mixed"
+msgid "¡TIENES ALGO PENDIENTE!"
+msgstr "ZERBAIT EGITEKE DUZU!"
+
+#. %1$s = franja, p. ej. «08:00–10:00»
+#: app/src/main/res/values/strings.xml:slot_of
+msgctxt "slot_of"
+msgid "Toma de %1$s"
+msgstr "%1$s tarteko hartzea"
+
+#: app/src/main/res/values/strings.xml:alarm_hint_test
+msgctxt "alarm_hint_test"
+msgid "Acerca cualquier pegatina para comprobar que la lectura funciona, o pulsa «Detener prueba». No se registra ninguna toma."
+msgstr "Hurbildu edozein pegatina irakurketak funtzionatzen duela egiaztatzeko, edo sakatu «Gelditu proba». Ez da hartzerik erregistratzen."
+
+#: app/src/main/res/values/strings.xml:alarm_hint_measure
+msgctxt "alarm_hint_measure"
+msgid "Acerca la pegatina, o pulsa «Introducir valores», y guarda la medición para detener la alarma."
+msgstr "Hurbildu pegatina, edo sakatu «Sartu balioak», eta gorde neurketa alarma gelditzeko."
+
+#: app/src/main/res/values/strings.xml:alarm_hint_scan
+msgctxt "alarm_hint_scan"
+msgid "Desbloquea el móvil y acerca la pegatina NFC a la parte trasera para detener la alarma."
+msgstr "Desblokeatu mugikorra eta hurbildu NFC pegatina atzealdera alarma gelditzeko."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:stop_test
+msgctxt "stop_test"
+msgid "Detener prueba"
+msgstr "Gelditu proba"
+
+#. Botón. %1$s = nombre de la medición
+#: app/src/main/res/values/strings.xml:enter_values_of
+msgctxt "enter_values_of"
+msgid "Introducir valores de %1$s"
+msgstr "Sartu balioak: %1$s"
+
+#. Botón. %1$s = nombre (y franja)
+#: app/src/main/res/values/strings.xml:cancel_dose_of
+msgctxt "cancel_dose_of"
+msgid "Cancelar toma de %1$s"
+msgstr "Utzi bertan behera: %1$s"
+
+#. Título del diálogo
+#: app/src/main/res/values/strings.xml:cancel_dose_q
+msgctxt "cancel_dose_q"
+msgid "¿Cancelar la toma?"
+msgstr "Hartzea bertan behera utzi?"
+
+#. %1$s = nombre (y franja)
+#: app/src/main/res/values/strings.xml:cancel_dose_text
+msgctxt "cancel_dose_text"
+msgid "Se saltará esta toma de %1$s y quedará registrado en el historial."
+msgstr "%1$s hartze hau saltatu egingo da eta historian geratuko da."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:cancel_dose_yes
+msgctxt "cancel_dose_yes"
+msgid "Sí, cancelar toma"
+msgstr "Bai, utzi bertan behera"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:no
+msgctxt "no"
+msgid "No"
+msgstr "Ez"
+
+#. Cuando ya no queda nada pendiente
+#: app/src/main/res/values/strings.xml:missed_all_ok
+msgctxt "missed_all_ok"
+msgid "Todo en orden"
+msgstr "Dena ondo"
+
+#. Título cuando hay pendientes de distinto tipo
+#: app/src/main/res/values/strings.xml:missed_title_mixed
+msgctxt "missed_title_mixed"
+msgid "Tienes cosas sin hacer"
+msgstr "Gauzak egiteke dituzu"
+
+#. Se añade tras «Toma de 08:00–10:00» (empieza con espacio). %1$s = hora
+#: app/src/main/res/values/strings.xml:missed_rings_again
+msgctxt "missed_rings_again"
+msgid " · la alarma volverá a sonar a las %1$s"
+msgstr " · alarmak berriz joko du ordu honetan: %1$s"
+
+#: app/src/main/res/values/strings.xml:missed_hint
+msgctxt "missed_hint"
+msgid "Si lo haces ahora, desbloquea el móvil y acerca la pegatina para registrarlo."
+msgstr "Orain egiten baduzu, desblokeatu mugikorra eta hurbildu pegatina erregistratzeko."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:unlock_to_scan
+msgctxt "unlock_to_scan"
+msgid "Desbloquear para escanear"
+msgstr "Desblokeatu eskaneatzeko"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:got_it
+msgctxt "got_it"
+msgid "Entendido"
+msgstr "Ados"
+
+#. Lista de lo que falta por rellenar
+#: app/src/main/res/values/strings.xml:miss_bp
+msgctxt "miss_bp"
+msgid "tensión (alta y baja)"
+msgstr "tentsioa (altua eta baxua)"
+
+#. Lista de lo que falta
+#: app/src/main/res/values/strings.xml:miss_spo2
+msgctxt "miss_spo2"
+msgid "saturación"
+msgstr "saturazioa"
+
+#. Lista de lo que falta
+#: app/src/main/res/values/strings.xml:miss_glucose
+msgctxt "miss_glucose"
+msgid "glucemia"
+msgstr "glukemia"
+
+#. Lista de lo que falta
+#: app/src/main/res/values/strings.xml:miss_weight
+msgctxt "miss_weight"
+msgid "peso"
+msgstr "pisua"
+
+#. Lista de lo que falta
+#: app/src/main/res/values/strings.xml:miss_temp
+msgctxt "miss_temp"
+msgid "temperatura"
+msgstr "tenperatura"
+
+#: app/src/main/res/values/strings.xml:err_pulse_int
+msgctxt "err_pulse_int"
+msgid "El pulso debe ser un número entero."
+msgstr "Pultsuak zenbaki osoa izan behar du."
+
+#. %1$s = lista de campos
+#: app/src/main/res/values/strings.xml:err_missing
+msgctxt "err_missing"
+msgid "Falta: %1$s."
+msgstr "Falta da: %1$s."
+
+#. %1$s = resumen de la medición
+#: app/src/main/res/values/strings.xml:saved_toast
+msgctxt "saved_toast"
+msgid "✔ Guardado: %1$s"
+msgstr "✔ Gordeta: %1$s"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:cancel
+msgctxt "cancel"
+msgid "Cancelar"
+msgstr "Utzi"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:save
+msgctxt "save"
+msgid "Guardar"
+msgstr "Gorde"
+
+#: app/src/main/res/values/strings.xml:measure_off_schedule
+msgctxt "measure_off_schedule"
+msgid "Medición fuera de horario (se guarda igual)"
+msgstr "Ordutegitik kanpoko neurketa (hala ere gordetzen da)"
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:bp_title
+msgctxt "bp_title"
+msgid "Tensión arterial"
+msgstr "Tentsio arteriala"
+
+#. Campo
+#: app/src/main/res/values/strings.xml:bp_sys
+msgctxt "bp_sys"
+msgid "Alta (sistólica)"
+msgstr "Altua (sistolikoa)"
+
+#. Campo
+#: app/src/main/res/values/strings.xml:bp_dia
+msgctxt "bp_dia"
+msgid "Baja (diastólica)"
+msgstr "Baxua (diastolikoa)"
+
+#. Campo
+#: app/src/main/res/values/strings.xml:pulse_optional
+msgctxt "pulse_optional"
+msgid "Pulso (opcional)"
+msgstr "Pultsua (aukerakoa)"
+
+#. Unidad: latidos por minuto
+#: app/src/main/res/values/strings.xml:unit_bpm_short
+msgctxt "unit_bpm_short"
+msgid "lpm"
+msgstr "tpm"
+
+#. Campo
+#: app/src/main/res/values/strings.xml:glucose_field
+msgctxt "glucose_field"
+msgid "Glucosa"
+msgstr "Glukosa"
+
+#. Campo
+#: app/src/main/res/values/strings.xml:note_optional
+msgctxt "note_optional"
+msgid "Nota (opcional)"
+msgstr "Oharra (aukerakoa)"
+
+#. Ejemplo dentro del campo Nota
+#: app/src/main/res/values/strings.xml:note_hint
+msgctxt "note_hint"
+msgid "p.ej. después de caminar"
+msgstr "adib. oinez ibili ondoren"
+
+#: app/src/main/res/values/strings.xml:measure_disclaimer
+msgctxt "measure_disclaimer"
+msgid "La app solo guarda los valores; no los interpreta. Para saber si están bien, consulta a tu médico."
+msgstr "Aplikazioak balioak gordetzen ditu soilik; ez ditu interpretatzen. Ondo dauden jakiteko, galdetu zure medikuari."
+
+#. Título del diálogo de valores raros
+#: app/src/main/res/values/strings.xml:typo_q
+msgctxt "typo_q"
+msgid "¿Están bien escritos?"
+msgstr "Ondo idatzita daude?"
+
+#. %1$s = lista de valores (cada uno en una línea con «•»)
+#: app/src/main/res/values/strings.xml:typo_text
+msgctxt "typo_text"
+msgid ""
+"Estos valores son poco habituales y podría ser un error al teclear:\n"
+"\n"
+"%1$s\n"
+"\n"
+"¿Guardar igualmente?"
+msgstr ""
+"Balio hauek ez dira ohikoak, eta idazteko akatsa izan daiteke:\n"
+"\n"
+"%1$s\n"
+"\n"
+"Hala ere gorde?"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:save_anyway
+msgctxt "save_anyway"
+msgid "Guardar igualmente"
+msgstr "Gorde hala ere"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:fix
+msgctxt "fix"
+msgid "Corregir"
+msgstr "Zuzendu"
+
+#: app/src/main/res/values/strings.xml:typo_sys
+msgctxt "typo_sys"
+msgid "Tensión alta: %1$d mmHg"
+msgstr "Tentsio altua: %1$d mmHg"
+
+#: app/src/main/res/values/strings.xml:typo_dia
+msgctxt "typo_dia"
+msgid "Tensión baja: %1$d mmHg"
+msgstr "Tentsio baxua: %1$d mmHg"
+
+#: app/src/main/res/values/strings.xml:typo_dia_gt
+msgctxt "typo_dia_gt"
+msgid "La baja (%1$d) es mayor o igual que la alta (%2$d)"
+msgstr "Baxua (%1$d) altua (%2$d) bezainbeste edo handiagoa da"
+
+#: app/src/main/res/values/strings.xml:typo_pulse
+msgctxt "typo_pulse"
+msgid "Pulso: %1$d lpm"
+msgstr "Pultsua: %1$d tpm"
+
+#. %% es el signo de porcentaje
+#: app/src/main/res/values/strings.xml:typo_spo2
+msgctxt "typo_spo2"
+msgid "Saturación: %1$d %%"
+msgstr "Saturazioa: %% %1$d"
+
+#: app/src/main/res/values/strings.xml:typo_glucose
+msgctxt "typo_glucose"
+msgid "Glucemia: %1$d mg/dL"
+msgstr "Glukemia: %1$d mg/dL"
+
+#: app/src/main/res/values/strings.xml:typo_weight
+msgctxt "typo_weight"
+msgid "Peso: %1$s kg"
+msgstr "Pisua: %1$s kg"
+
+#: app/src/main/res/values/strings.xml:typo_temp
+msgctxt "typo_temp"
+msgid "Temperatura: %1$s °C"
+msgstr "Tenperatura: %1$s °C"
+
+#. Nombre si el archivo de sonido elegido no tiene nombre
+#: app/src/main/res/values/strings.xml:audio_file
+msgctxt "audio_file"
+msgid "Archivo de audio"
+msgstr "Audio-fitxategia"
+
+#. Título del selector de tonos de Android
+#: app/src/main/res/values/strings.xml:alarm_sound_title
+msgctxt "alarm_sound_title"
+msgid "Sonido de la alarma"
+msgstr "Alarmaren soinua"
+
+#. %1$s = error técnico
+#: app/src/main/res/values/strings.xml:export_failed
+msgctxt "export_failed"
+msgid "No se pudo exportar: %1$s"
+msgstr "Ezin izan da esportatu: %1$s"
+
+#. %1$s = error técnico
+#: app/src/main/res/values/strings.xml:invalid_file
+msgctxt "invalid_file"
+msgid "Archivo no válido: %1$s"
+msgstr "Fitxategi baliogabea: %1$s"
+
+#. %1$s = nombre de la carpeta
+#: app/src/main/res/values/strings.xml:folder_chosen
+msgctxt "folder_chosen"
+msgid "Carpeta elegida: %1$s"
+msgstr "Aukeratutako karpeta: %1$s"
+
+#. %1$s = error técnico
+#: app/src/main/res/values/strings.xml:pdf_failed
+msgctxt "pdf_failed"
+msgid "No se pudo crear el PDF: %1$s"
+msgstr "Ezin izan da PDFa sortu: %1$s"
+
+#. %1$d = número
+#: app/src/main/res/values/strings.xml:imported_n
+msgctxt "imported_n"
+msgid "Importados %1$d elementos"
+msgstr "%1$d elementu inportatuta"
+
+#. %1$s = código de la pegatina
+#: app/src/main/res/values/strings.xml:tag_read
+msgctxt "tag_read"
+msgid "Etiqueta leída: %1$s"
+msgstr "Etiketa irakurrita: %1$s"
+
+#. Aviso arriba en la pantalla principal
+#: app/src/main/res/values/strings.xml:issue_no_nfc
+msgctxt "issue_no_nfc"
+msgid "Este móvil no tiene NFC."
+msgstr "Mugikor honek ez du NFCrik."
+
+#. Aviso
+#: app/src/main/res/values/strings.xml:issue_nfc_off
+msgctxt "issue_nfc_off"
+msgid "El NFC está desactivado."
+msgstr "NFCa desaktibatuta dago."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:turn_on
+msgctxt "turn_on"
+msgid "Activar"
+msgstr "Aktibatu"
+
+#. Aviso
+#: app/src/main/res/values/strings.xml:issue_notif
+msgctxt "issue_notif"
+msgid "Sin permiso de notificaciones: la alarma no podrá mostrarse."
+msgstr "Jakinarazpenetarako baimenik ez: alarma ezin izango da erakutsi."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:allow
+msgctxt "allow"
+msgid "Permitir"
+msgstr "Baimendu"
+
+#. Aviso
+#: app/src/main/res/values/strings.xml:issue_fullscreen
+msgctxt "issue_fullscreen"
+msgid "Permite mostrar la alarma a pantalla completa."
+msgstr "Baimendu alarma pantaila osoan erakustea."
+
+#. Aviso
+#: app/src/main/res/values/strings.xml:issue_exact
+msgctxt "issue_exact"
+msgid "Permite las alarmas exactas para que suene a su hora."
+msgstr "Baimendu alarma zehatzak garaiz jo dezan."
+
+#. Aviso
+#: app/src/main/res/values/strings.xml:issue_battery
+msgctxt "issue_battery"
+msgid "Quita la optimización de batería para que el sistema no bloquee la alarma."
+msgstr "Kendu bateriaren optimizazioa sistemak alarma bloka ez dezan."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:remove
+msgctxt "remove"
+msgid "Quitar"
+msgstr "Kendu"
+
+#. Botón arriba: pasar a vista ampliada (corto)
+#: app/src/main/res/values/strings.xml:view_expand
+msgctxt "view_expand"
+msgid "▤ Ampliar"
+msgstr "▤ Zabaldu"
+
+#. Botón arriba: pasar a vista compacta (corto)
+#: app/src/main/res/values/strings.xml:view_compact
+msgctxt "view_compact"
+msgid "☰ Compactar"
+msgstr "☰ Trinkotu"
+
+#. Botón arriba: ajustes de la alarma (corto)
+#: app/src/main/res/values/strings.xml:btn_alarm
+msgctxt "btn_alarm"
+msgid "🔔 Alarma"
+msgstr "🔔 Alarma"
+
+#. Botón flotante para añadir un elemento
+#: app/src/main/res/values/strings.xml:btn_add
+msgctxt "btn_add"
+msgid "+  Añadir"
+msgstr "+  Gehitu"
+
+#. %1$s = versión
+#: app/src/main/res/values/strings.xml:new_version_banner
+msgctxt "new_version_banner"
+msgid "🆕 Hay una versión nueva: %1$s"
+msgstr "🆕 Bertsio berria dago: %1$s"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:download
+msgctxt "download"
+msgid "Descargar"
+msgstr "Deskargatu"
+
+#: app/src/main/res/values/strings.xml:alarm_ringing
+msgctxt "alarm_ringing"
+msgid "¡Alarma sonando!"
+msgstr "Alarma jotzen ari da!"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:open
+msgctxt "open"
+msgid "Abrir"
+msgstr "Ireki"
+
+#. Texto con la lista vacía
+#: app/src/main/res/values/strings.xml:empty_list
+msgctxt "empty_list"
+msgid "Añade un medicamento, complemento, medición (tensión, glucemia, peso…) o hábito. Escanea la pegatina NFC que lleva pegada y elige su pauta y sus horarios. Para registrarlo basta con acercar la pegatina al móvil."
+msgstr "Gehitu botika, osagarri, neurketa (tentsioa, glukemia, pisua…) edo ohitura bat. Eskaneatu itsatsita daraman NFC pegatina eta aukeratu bere jarraibidea eta ordutegiak. Erregistratzeko, nahikoa da pegatina mugikorrera hurbiltzea."
+
+#. Vista compacta: volver a plegar. %1$s = nombre
+#: app/src/main/res/values/strings.xml:fold
+msgctxt "fold"
+msgid "▲ Plegar %1$s"
+msgstr "▲ Tolestu %1$s"
+
+#. Botón (corto)
+#: app/src/main/res/values/strings.xml:btn_reports
+msgctxt "btn_reports"
+msgid "📊 Informes"
+msgstr "📊 Txostenak"
+
+#. Botón (corto)
+#: app/src/main/res/values/strings.xml:btn_backup
+msgctxt "btn_backup"
+msgid "Copia de seguridad"
+msgstr "Babeskopia"
+
+#. Botón (corto)
+#: app/src/main/res/values/strings.xml:btn_about
+msgctxt "btn_about"
+msgid "Acerca de"
+msgstr "Honi buruz"
+
+#. Botón (corto). Mejor dejar «🌐 Idioma / Language» si cabe, para encontrarlo en otro idioma
+#: app/src/main/res/values/strings.xml:btn_language
+msgctxt "btn_language"
+msgid "🌐 Idioma"
+msgstr "🌐 Hizkuntza"
+
+#. Título del selector de idioma
+#: app/src/main/res/values/strings.xml:language_title
+msgctxt "language_title"
+msgid "Idioma"
+msgstr "Hizkuntza"
+
+#. Opción: usar el idioma del sistema
+#: app/src/main/res/values/strings.xml:lang_system
+msgctxt "lang_system"
+msgid "Idioma del móvil"
+msgstr "Mugikorraren hizkuntza"
+
+#. Nota del selector de idioma
+#: app/src/main/res/values/strings.xml:lang_note
+msgctxt "lang_note"
+msgid "Las traducciones las hacen personas voluntarias. Si ves un error, avísanos en el repositorio."
+msgstr "Itzulpenak boluntarioek egiten dituzte. Akatsen bat ikusten baduzu, jakinarazi biltegian."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:close
+msgctxt "close"
+msgid "Cerrar"
+msgstr "Itxi"
+
+#. Botón y título del diálogo
+#: app/src/main/res/values/strings.xml:cancel_dose
+msgctxt "cancel_dose"
+msgid "Cancelar toma"
+msgstr "Utzi hartzea"
+
+#. %1$s = nombre (y «de 08:00–10:00» si tiene varias tomas)
+#: app/src/main/res/values/strings.xml:skip_text
+msgctxt "skip_text"
+msgid "No sonará la alarma de %1$s hoy. Quedará registrado en el historial."
+msgstr "Gaur ez du joko %1$s alarmak. Historian geratuko da."
+
+#. Se añade al nombre cuando tiene varias tomas. %1$s = franja (empieza con espacio)
+#: app/src/main/res/values/strings.xml:skip_slot
+msgctxt "skip_slot"
+msgid " de %1$s"
+msgstr " (%1$s)"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:back
+msgctxt "back"
+msgid "Volver"
+msgstr "Itzuli"
+
+#. Estado de la toma. %1$s = hora de inicio
+#: app/src/main/res/values/strings.xml:st_pending
+msgctxt "st_pending"
+msgid "Pendiente · desde %1$s"
+msgstr "Zain · %1$s(e)tik aurrera"
+
+#. Estado. %1$s = hora fin
+#: app/src/main/res/values/strings.xml:st_due
+msgctxt "st_due"
+msgid "¡Toca ahora! Escanéala antes de las %1$s"
+msgstr "Orain da! Eskaneatu %1$s baino lehen"
+
+#. Estado. %1$s = hora
+#: app/src/main/res/values/strings.xml:st_overdue_repeat
+msgctxt "st_overdue_repeat"
+msgid "Sin tomar · la alarma volverá a sonar a las %1$s"
+msgstr "Hartu gabe · alarmak berriz joko du ordu honetan: %1$s"
+
+#. Estado
+#: app/src/main/res/values/strings.xml:st_overdue
+msgctxt "st_overdue"
+msgid "Fuera de plazo · alarma activa"
+msgstr "Epez kanpo · alarma aktibo"
+
+#. Estado. %1$s = «Tomada», «Hecho»…; %2$s = hora
+#: app/src/main/res/values/strings.xml:st_done
+msgctxt "st_done"
+msgid "✔ %1$s hoy a las %2$s"
+msgstr "✔ %1$s gaur, %2$s"
+
+#. Estado
+#: app/src/main/res/values/strings.xml:st_cancelled_today
+msgctxt "st_cancelled_today"
+msgid "Cancelada hoy"
+msgstr "Gaur bertan behera utzita"
+
+#. Estado
+#: app/src/main/res/values/strings.xml:st_missed_measure
+msgctxt "st_missed_measure"
+msgid "✖ No realizada · puedes medirte ahora"
+msgstr "✖ Egin gabe · orain neur dezakezu"
+
+#. Estado
+#: app/src/main/res/values/strings.xml:st_missed
+msgctxt "st_missed"
+msgid "✖ No realizada · si lo haces tarde, escanea la pegatina"
+msgstr "✖ Egin gabe · berandu egiten baduzu, eskaneatu pegatina"
+
+#. Estado
+#: app/src/main/res/values/strings.xml:st_inactive
+msgctxt "st_inactive"
+msgid "No cuenta hoy (su hora ya había pasado al guardarla)"
+msgstr "Gaur ez da kontuan hartzen (gordetzean bere ordua pasatuta zegoen)"
+
+#. Estado
+#: app/src/main/res/values/strings.xml:st_disabled
+msgctxt "st_disabled"
+msgid "Desactivado"
+msgstr "Desaktibatuta"
+
+#. Elemento a demanda. %1$s = hora
+#: app/src/main/res/values/strings.xml:st_today_once
+msgctxt "st_today_once"
+msgid "Hoy: 1 vez · última a las %1$s"
+msgstr "Gaur: behin · azkena: %1$s"
+
+#. Elemento a demanda. %1$d = veces; %2$s = hora
+#: app/src/main/res/values/strings.xml:st_today_n
+msgctxt "st_today_n"
+msgid "Hoy: %1$d veces · última a las %2$s"
+msgstr "Gaur: %1$d aldiz · azkena: %2$s"
+
+#. %1$s = fecha y hora
+#: app/src/main/res/values/strings.xml:st_last
+msgctxt "st_last"
+msgid "Última toma: %1$s"
+msgstr "Azken hartzea: %1$s"
+
+#: app/src/main/res/values/strings.xml:st_none
+msgctxt "st_none"
+msgid "Sin tomas registradas · escanea al tomarla"
+msgstr "Ez dago hartzerik erregistratuta · eskaneatu hartzean"
+
+#. %1$s = «mañana», «lun 3 nov»…
+#: app/src/main/res/values/strings.xml:st_not_today
+msgctxt "st_not_today"
+msgid "Hoy no toca · próxima: %1$s"
+msgstr "Gaur ez dagokio · hurrengoa: %1$s"
+
+#: app/src/main/res/values/strings.xml:st_no_more_days
+msgctxt "st_no_more_days"
+msgid "No quedan días programados"
+msgstr "Ez da programatutako egunik geratzen"
+
+#. Última medición. %1$s = valores; %2$s = fecha y hora
+#: app/src/main/res/values/strings.xml:last_reading
+msgctxt "last_reading"
+msgid "Última: %1$s · %2$s"
+msgstr "Azkena: %1$s · %2$s"
+
+#: app/src/main/res/values/strings.xml:no_readings
+msgctxt "no_readings"
+msgid "Sin mediciones todavía"
+msgstr "Oraindik ez dago neurketarik"
+
+#. %1$s = código de la pegatina
+#: app/src/main/res/values/strings.xml:tag_label
+msgctxt "tag_label"
+msgid "Etiqueta %1$s"
+msgstr "Etiketa %1$s"
+
+#. Botón (corto)
+#: app/src/main/res/values/strings.xml:add_reading
+msgctxt "add_reading"
+msgid "Añadir medición"
+msgstr "Gehitu neurketa"
+
+#: app/src/main/res/values/strings.xml:uncancel_done
+msgctxt "uncancel_done"
+msgid "Cancelación deshecha: ya puedes escanear la pegatina"
+msgstr "Ezeztapena desegin da: orain eskanea dezakezu pegatina"
+
+#. Botón. %1$s = hora
+#: app/src/main/res/values/strings.xml:uncancel_at
+msgctxt "uncancel_at"
+msgid "↩ Deshacer cancelación de %1$s"
+msgstr "↩ Desegin ezeztapena (%1$s)"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:uncancel
+msgctxt "uncancel"
+msgid "↩ Deshacer cancelación"
+msgstr "↩ Desegin ezeztapena"
+
+#. Botón. %1$s = hora
+#: app/src/main/res/values/strings.xml:cancel_dose_at
+msgctxt "cancel_dose_at"
+msgid "Cancelar toma de %1$s"
+msgstr "Utzi hartzea (%1$s)"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:edit
+msgctxt "edit"
+msgid "Editar"
+msgstr "Editatu"
+
+#. %1$s = nombre
+#: app/src/main/res/values/strings.xml:disable_q
+msgctxt "disable_q"
+msgid "¿Desactivar %1$s?"
+msgstr "%1$s desaktibatu?"
+
+#. %1$d = segundos
+#: app/src/main/res/values/strings.xml:disable_text
+msgctxt "disable_text"
+msgid ""
+"Mientras esté desactivado no habrá recordatorios ni alarma de este elemento.\n"
+"\n"
+"Si no respondes, se cancela en %1$d s."
+msgstr ""
+"Desaktibatuta dagoen bitartean, elementu honek ez du gogorarazpenik ez alarmarik izango.\n"
+"\n"
+"Erantzuten ez baduzu, %1$d s barru bertan behera geratuko da."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:disable
+msgctxt "disable"
+msgid "Desactivar"
+msgstr "Desaktibatu"
+
+#. Botón con cuenta atrás. %1$d = segundos
+#: app/src/main/res/values/strings.xml:no_countdown
+msgctxt "no_countdown"
+msgid "No (%1$d)"
+msgstr "Ez (%1$d)"
+
+#. Vista compacta (muy corto). %1$d = veces
+#: app/src/main/res/values/strings.xml:cs_today_n
+msgctxt "cs_today_n"
+msgid "Hoy: %1$d"
+msgstr "Gaur: %1$d"
+
+#. Vista compacta (muy corto)
+#: app/src/main/res/values/strings.xml:cs_on_demand
+msgctxt "cs_on_demand"
+msgid "A demanda"
+msgstr "Behar denean"
+
+#. Vista compacta (muy corto). %1$s = día
+#: app/src/main/res/values/strings.xml:cs_next
+msgctxt "cs_next"
+msgid "Próx. %1$s"
+msgstr "Hurr. %1$s"
+
+#. Vista compacta (muy corto)
+#: app/src/main/res/values/strings.xml:cs_no_dates
+msgctxt "cs_no_dates"
+msgid "Sin fechas"
+msgstr "Datarik ez"
+
+#. Vista compacta (muy corto)
+#: app/src/main/res/values/strings.xml:cs_overdue
+msgctxt "cs_overdue"
+msgid "⚠ Fuera de plazo"
+msgstr "⚠ Epez kanpo"
+
+#. Vista compacta (muy corto)
+#: app/src/main/res/values/strings.xml:cs_due
+msgctxt "cs_due"
+msgid "¡Toca ahora!"
+msgstr "Orain da!"
+
+#. Vista compacta (muy corto)
+#: app/src/main/res/values/strings.xml:cs_missed
+msgctxt "cs_missed"
+msgid "✖ No realizada"
+msgstr "✖ Egin gabe"
+
+#. Vista compacta (muy corto)
+#: app/src/main/res/values/strings.xml:cs_cancelled
+msgctxt "cs_cancelled"
+msgid "Cancelada"
+msgstr "Bertan behera"
+
+#. Vista compacta (muy corto). %1$s = hora
+#: app/src/main/res/values/strings.xml:cs_at
+msgctxt "cs_at"
+msgid "a las %1$s"
+msgstr "%1$s"
+
+#. Tipo de pauta
+#: app/src/main/res/values/strings.xml:mode_daily
+msgctxt "mode_daily"
+msgid "Cada día"
+msgstr "Egunero"
+
+#. Tipo de pauta
+#: app/src/main/res/values/strings.xml:mode_weekdays
+msgctxt "mode_weekdays"
+msgid "Días de la semana"
+msgstr "Asteko egunak"
+
+#. Tipo de pauta
+#: app/src/main/res/values/strings.xml:mode_interval
+msgctxt "mode_interval"
+msgid "Cada N días"
+msgstr "N egunetik behin"
+
+#. Tipo de pauta
+#: app/src/main/res/values/strings.xml:mode_dates
+msgctxt "mode_dates"
+msgid "Fechas concretas"
+msgstr "Data zehatzak"
+
+#. Tipo de pauta
+#: app/src/main/res/values/strings.xml:mode_on_demand
+msgctxt "mode_on_demand"
+msgid "A demanda"
+msgstr "Behar denean"
+
+#. Error al guardar
+#: app/src/main/res/values/strings.xml:err_name
+msgctxt "err_name"
+msgid "Escribe el nombre"
+msgstr "Idatzi izena"
+
+#. Error al guardar
+#: app/src/main/res/values/strings.xml:err_measures
+msgctxt "err_measures"
+msgid "Elige qué se mide"
+msgstr "Aukeratu zer neurtzen den"
+
+#. Error al guardar
+#: app/src/main/res/values/strings.xml:err_tag
+msgctxt "err_tag"
+msgid "Escanea la pegatina NFC"
+msgstr "Eskaneatu NFC pegatina"
+
+#. %1$d = minutos
+#: app/src/main/res/values/strings.xml:err_min_range
+msgctxt "err_min_range"
+msgid "Cada toma debe durar al menos %1$d minutos"
+msgstr "Hartze bakoitzak gutxienez %1$d minutu iraun behar ditu"
+
+#. %1$s y %2$s = franjas
+#: app/src/main/res/values/strings.xml:err_overlap
+msgctxt "err_overlap"
+msgid "Las tomas de %1$s y %2$s se solapan. Cambia sus horas."
+msgstr "%1$s eta %2$s hartzeak gainjartzen dira. Aldatu orduak."
+
+#: app/src/main/res/values/strings.xml:err_weekdays
+msgctxt "err_weekdays"
+msgid "Elige al menos un día de la semana"
+msgstr "Aukeratu asteko egun bat gutxienez"
+
+#: app/src/main/res/values/strings.xml:err_dates
+msgctxt "err_dates"
+msgid "Marca en el calendario al menos un día (de hoy en adelante)"
+msgstr "Markatu egun bat gutxienez egutegian (gaurtik aurrera)"
+
+#. Título del aviso
+#: app/src/main/res/values/strings.xml:shared_tag_title
+msgctxt "shared_tag_title"
+msgid "Misma pegatina, mismo momento"
+msgstr "Pegatina bera, une bera"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:review
+msgctxt "review"
+msgid "Revisar"
+msgstr "Berrikusi"
+
+#. Título del editor. %1$s = tipo en minúsculas («medicamento», «hábito»…)
+#: app/src/main/res/values/strings.xml:new_kind
+msgctxt "new_kind"
+msgid "Nuevo: %1$s"
+msgstr "Berria: %1$s"
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:sec_type
+msgctxt "sec_type"
+msgid "Tipo"
+msgstr "Mota"
+
+#. Título de sección: cómo avisa
+#: app/src/main/res/values/strings.xml:sec_notice
+msgctxt "sec_notice"
+msgid "Aviso"
+msgstr "Abisua"
+
+#. Opción
+#: app/src/main/res/values/strings.xml:alarm_and_notif
+msgctxt "alarm_and_notif"
+msgid "🔔 Alarma y notificación"
+msgstr "🔔 Alarma eta jakinarazpena"
+
+#. Opción
+#: app/src/main/res/values/strings.xml:notif_only
+msgctxt "notif_only"
+msgid "🔕 Solo notificación"
+msgstr "🔕 Jakinarazpena soilik"
+
+#: app/src/main/res/values/strings.xml:hint_alarm
+msgctxt "hint_alarm"
+msgid "Te avisa al empezar la franja y, si al acabar no lo has registrado, suena la alarma hasta que acerques la pegatina."
+msgstr "Tartea hastean abisatzen dizu eta, amaitzean erregistratu ez baduzu, alarmak jo egiten du pegatina hurbildu arte."
+
+#: app/src/main/res/values/strings.xml:hint_notif_only
+msgctxt "hint_notif_only"
+msgid "Te avisa con una notificación al empezar la franja. Si al acabar no lo has registrado, no suena nada: queda como «no realizado» y te llega otra notificación."
+msgstr "Tartea hastean jakinarazpen batekin abisatzen dizu. Amaitzean erregistratu ez baduzu, ez du ezer jotzen: «egin gabe» geratzen da eta beste jakinarazpen bat jasoko duzu."
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:sec_measures
+msgctxt "sec_measures"
+msgid "Qué se mide"
+msgstr "Zer neurtzen den"
+
+#: app/src/main/res/values/strings.xml:hint_measure_form
+msgctxt "hint_measure_form"
+msgid "Al acercar la pegatina se abre un formulario para apuntar los valores. La toma cuenta al guardarlos."
+msgstr "Pegatina hurbiltzean, balioak idazteko formulario bat irekitzen da. Gordetzean zenbatzen da hartzea."
+
+#: app/src/main/res/values/strings.xml:hint_bp_units
+msgctxt "hint_bp_units"
+msgid "ℹ La tensión se apunta en mmHg, tal como la marca el aparato: por ejemplo 120 y 80, no 12 y 8."
+msgstr "ℹ Tentsioa mmHg-tan idazten da, gailuak erakusten duen bezala: adibidez 120 eta 80, ez 12 eta 8."
+
+#. Campo
+#: app/src/main/res/values/strings.xml:name
+msgctxt "name"
+msgid "Nombre"
+msgstr "Izena"
+
+#. Ejemplo de nombre
+#: app/src/main/res/values/strings.xml:ph_medication
+msgctxt "ph_medication"
+msgid "p.ej. Ibuprofeno 600"
+msgstr "adib. Ibuprofenoa 600"
+
+#. Ejemplo de nombre
+#: app/src/main/res/values/strings.xml:ph_supplement
+msgctxt "ph_supplement"
+msgid "p.ej. Magnesio"
+msgstr "adib. Magnesioa"
+
+#. Ejemplo de nombre
+#: app/src/main/res/values/strings.xml:ph_measurement
+msgctxt "ph_measurement"
+msgid "p.ej. Tensión"
+msgstr "adib. Tentsioa"
+
+#. Ejemplo de nombre
+#: app/src/main/res/values/strings.xml:ph_habit
+msgctxt "ph_habit"
+msgid "p.ej. Lavarme los dientes"
+msgstr "adib. Hortzak garbitu"
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:sec_tag
+msgctxt "sec_tag"
+msgid "Etiqueta NFC"
+msgstr "NFC etiketa"
+
+#: app/src/main/res/values/strings.xml:tag_waiting
+msgctxt "tag_waiting"
+msgid "Acerca la pegatina al móvil…"
+msgstr "Hurbildu pegatina mugikorrera…"
+
+#. Sin pegatina asignada
+#: app/src/main/res/values/strings.xml:tag_none
+msgctxt "tag_none"
+msgid "Sin asignar"
+msgstr "Esleitu gabe"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:scan
+msgctxt "scan"
+msgid "Escanear"
+msgstr "Eskaneatu"
+
+#. Título de sección: cuándo toca
+#: app/src/main/res/values/strings.xml:sec_schedule
+msgctxt "sec_schedule"
+msgid "Pauta"
+msgstr "Jarraibidea"
+
+#: app/src/main/res/values/strings.xml:hint_daily
+msgctxt "hint_daily"
+msgid "Todos los días."
+msgstr "Egun guztietan."
+
+#. Antes del número en «Cada [2] días»
+#: app/src/main/res/values/strings.xml:every
+msgctxt "every"
+msgid "Cada"
+msgstr "Maiztasuna:"
+
+#. Después del número 2 en «Cada 2 días (alternos)»
+#: app/src/main/res/values/strings.xml:days_alternate
+msgctxt "days_alternate"
+msgid "días (alternos)"
+msgstr "egunetik behin (egun bat bai, bestea ez)"
+
+#. Después del número en «Cada 3 días»
+#: app/src/main/res/values/strings.xml:days
+msgctxt "days"
+msgid "días"
+msgstr "egunetik behin"
+
+#. %1$s = día
+#: app/src/main/res/values/strings.xml:hint_interval
+msgctxt "hint_interval"
+msgid "Toca en el calendario el día de la primera toma (ahora: %1$s)."
+msgstr "Sakatu egutegian lehen hartzearen eguna (orain: %1$s)."
+
+#. %1$d = número
+#: app/src/main/res/values/strings.xml:hint_dates
+msgctxt "hint_dates"
+msgid "Toca en el calendario los días en los que hay toma (%1$d marcados)."
+msgstr "Sakatu egutegian hartzea dagoen egunak (%1$d markatuta)."
+
+#: app/src/main/res/values/strings.xml:hint_on_demand
+msgctxt "hint_on_demand"
+msgid "Sin horario ni alarma. Cada vez que lo hagas, escanea la pegatina y quedará registrado con la hora, para llevar la cuenta."
+msgstr "Ordutegirik eta alarmarik gabe. Egiten duzun bakoitzean, eskaneatu pegatina eta orduarekin erregistratuko da, kontua eramateko."
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:sec_one_slot
+msgctxt "sec_one_slot"
+msgid "Horario de la toma"
+msgstr "Hartzearen ordutegia"
+
+#. Título de sección. %1$d = número de tomas
+#: app/src/main/res/values/strings.xml:sec_slots
+msgctxt "sec_slots"
+msgid "Tomas del día (%1$d)"
+msgstr "Eguneko hartzeak (%1$d)"
+
+#. %1$s = hora
+#: app/src/main/res/values/strings.xml:err_max_start
+msgctxt "err_max_start"
+msgid "La hora de inicio máxima es %1$s."
+msgstr "Hasteko ordu berantiarrena %1$s da."
+
+#. %1$s = hora
+#: app/src/main/res/values/strings.xml:end_adjusted
+msgctxt "end_adjusted"
+msgid "Hora de fin ajustada a las %1$s."
+msgstr "Amaiera-ordua %1$s-ra egokituta."
+
+#. Botón con hora de inicio
+#: app/src/main/res/values/strings.xml:from_time
+msgctxt "from_time"
+msgid "Desde %1$s"
+msgstr "Noiztik: %1$s"
+
+#. Botón con hora de fin
+#: app/src/main/res/values/strings.xml:to_time
+msgctxt "to_time"
+msgid "Hasta %1$s"
+msgstr "Noiz arte: %1$s"
+
+#. %1$s y %2$s = horas
+#: app/src/main/res/values/strings.xml:err_end_before
+msgctxt "err_end_before"
+msgid "La hora de fin no puede ser anterior a la de inicio (%1$s). Elige una hora a partir de las %2$s."
+msgstr "Amaiera-ordua ezin da hasierakoa (%1$s) baino lehenagokoa izan. Aukeratu ordu bat %2$s(e)tik aurrera."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:add_slot
+msgctxt "add_slot"
+msgid "+ Añadir toma"
+msgstr "+ Gehitu hartzea"
+
+#: app/src/main/res/values/strings.xml:hint_slot_notif_only
+msgctxt "hint_slot_notif_only"
+msgid "Solo notificación: no sonará ninguna alarma."
+msgstr "Jakinarazpena soilik: ez du alarmarik joko."
+
+#. %1$s = hora
+#: app/src/main/res/values/strings.xml:hint_slot_one
+msgctxt "hint_slot_one"
+msgid "Si a las %1$s no has escaneado la pegatina, sonará la alarma."
+msgstr "%1$s(e)rako pegatina eskaneatu ez baduzu, alarmak joko du."
+
+#: app/src/main/res/values/strings.xml:hint_slots_many
+msgctxt "hint_slots_many"
+msgid "Con la misma pegatina se registra la toma que esté en curso. Cada una tiene su propia alarma al acabar su franja. Las franjas no pueden solaparse."
+msgstr "Pegatina berarekin unean dagoen hartzea erregistratzen da. Bakoitzak bere alarma du bere tartea amaitzean. Tarteak ezin dira gainjarri."
+
+#: app/src/main/res/values/strings.xml:delete_again
+msgctxt "delete_again"
+msgid "Pulsa otra vez para eliminar"
+msgstr "Sakatu berriz ezabatzeko"
+
+#. Botón para borrar el elemento
+#: app/src/main/res/values/strings.xml:delete_item
+msgctxt "delete_item"
+msgid "Eliminar"
+msgstr "Ezabatu"
+
+#. %1$s = otro elemento; %2$s = día; %3$s y %4$s = franjas
+#: app/src/main/res/values/strings.xml:shared_tag_text
+msgctxt "shared_tag_text"
+msgid ""
+"«%1$s» usa la misma pegatina y también toca: %2$s (%3$s y %4$s). Al acercar la pegatina se marcarían los dos a la vez.\n"
+"\n"
+"Si son turnos distintos, revisa que sus días o sus horas no coincidan."
+msgstr ""
+"«%1$s» elementuak pegatina bera erabiltzen du eta hau ere badagokio: %2$s (%3$s eta %4$s). Pegatina hurbiltzean biak batera markatuko lirateke.\n"
+"\n"
+"Txanda desberdinak badira, egiaztatu egunak edo orduak bat ez datozela."
+
+#. Título
+#: app/src/main/res/values/strings.xml:alarm_settings
+msgctxt "alarm_settings"
+msgid "Ajustes de la alarma"
+msgstr "Alarmaren ezarpenak"
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:sec_sound
+msgctxt "sec_sound"
+msgid "Sonido"
+msgstr "Soinua"
+
+#. %1$s = nombre del sonido
+#: app/src/main/res/values/strings.xml:current_sound
+msgctxt "current_sound"
+msgid "Actual: %1$s"
+msgstr "Oraingoa: %1$s"
+
+#. Opción
+#: app/src/main/res/values/strings.xml:sound_ringtone
+msgctxt "sound_ringtone"
+msgid "Tono de alarma del móvil…"
+msgstr "Mugikorraren alarma-tonua…"
+
+#. Opción
+#: app/src/main/res/values/strings.xml:sound_file
+msgctxt "sound_file"
+msgid "Archivo de audio…"
+msgstr "Audio-fitxategia…"
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:sec_duration
+msgctxt "sec_duration"
+msgid "Duración"
+msgstr "Iraupena"
+
+#. Campo (minutos)
+#: app/src/main/res/values/strings.xml:max_ringing
+msgctxt "max_ringing"
+msgid "Tiempo máximo sonando"
+msgstr "Gehieneko jotze-denbora"
+
+#: app/src/main/res/values/strings.xml:hint_max
+msgctxt "hint_max"
+msgid "0 = suena sin límite hasta escanear la pegatina."
+msgstr "0 = mugarik gabe jotzen du pegatina eskaneatu arte."
+
+#. Campo (minutos)
+#: app/src/main/res/values/strings.xml:repeat_every
+msgctxt "repeat_every"
+msgid "Repetir cada"
+msgstr "Errepikatu tarte honetan"
+
+#. Campo: número de repeticiones
+#: app/src/main/res/values/strings.xml:times
+msgctxt "times"
+msgid "Veces"
+msgstr "Aldiz"
+
+#: app/src/main/res/values/strings.xml:hint_repeat
+msgctxt "hint_repeat"
+msgid "Si nadie la apaga, vuelve a sonar pasado ese tiempo. Al acabar las repeticiones la toma queda como «no tomada» (0 = no repetir)."
+msgstr "Inork itzaltzen ez badu, denbora hori igarotakoan berriz jotzen du. Errepikapenak amaitzean, hartzea «hartu gabe» geratzen da (0 = ez errepikatu)."
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:sec_test
+msgctxt "sec_test"
+msgid "Probar"
+msgstr "Proba"
+
+#: app/src/main/res/values/strings.xml:hint_test
+msgctxt "hint_test"
+msgid "Guarda estos ajustes y hace sonar la alarma. Se para con «Detener prueba» o acercando cualquier pegatina. No afecta a ninguna toma."
+msgstr "Ezarpen hauek gorde eta alarma jotzen du. «Gelditu proba» sakatuta edo edozein pegatina hurbilduta gelditzen da. Ez dio inolako hartzeri eragiten."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:test_alarm
+msgctxt "test_alarm"
+msgid "🔔 Probar alarma"
+msgstr "🔔 Probatu alarma"
+
+#. Título de sección (modo No molestar de Android)
+#: app/src/main/res/values/strings.xml:sec_dnd
+msgctxt "sec_dnd"
+msgid "No molestar"
+msgstr "Ez molestatu"
+
+#: app/src/main/res/values/strings.xml:dnd_ok
+msgctxt "dnd_ok"
+msgid "✔ La alarma sonará aunque esté activado No molestar."
+msgstr "✔ Alarmak joko du Ez molestatu aktibatuta egonda ere."
+
+#: app/src/main/res/values/strings.xml:dnd_hint
+msgctxt "dnd_hint"
+msgid "Para que suene aunque tengas No molestar con las alarmas bloqueadas, da acceso a MediTag."
+msgstr "Ez molestatu moduak alarmak blokeatzen dituenean ere jo dezan, eman sarbidea MediTag-i."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:dnd_allow
+msgctxt "dnd_allow"
+msgid "Permitir acceso a No molestar"
+msgstr "Baimendu Ez molestatu sarbidea"
+
+#. Motivo técnico del fallo al buscar actualizaciones. %1$d = código HTTP
+#: app/src/main/res/values/strings.xml:reason_http
+msgctxt "reason_http"
+msgid "respuesta %1$d de GitHub"
+msgstr "GitHub-en erantzuna: %1$d"
+
+#. Motivo del fallo
+#: app/src/main/res/values/strings.xml:reason_offline
+msgctxt "reason_offline"
+msgid "sin conexión"
+msgstr "konexiorik ez"
+
+#. Motivo del fallo
+#: app/src/main/res/values/strings.xml:reason_unknown
+msgctxt "reason_unknown"
+msgid "error desconocido"
+msgstr "errore ezezaguna"
+
+#: app/src/main/res/values/strings.xml:exported_summary
+msgctxt "exported_summary"
+msgid "Exportados %1$d elementos, %2$d registros del historial y %3$d mediciones"
+msgstr "Esportatuta: %1$d elementu, historiako %2$d erregistro eta %3$d neurketa"
+
+#. Título
+#: app/src/main/res/values/strings.xml:about_title
+msgctxt "about_title"
+msgid "Acerca de MediTag"
+msgstr "MediTag-i buruz"
+
+#. %1$s = número de versión
+#: app/src/main/res/values/strings.xml:version_x
+msgctxt "version_x"
+msgid "Versión %1$s"
+msgstr "%1$s bertsioa"
+
+#: app/src/main/res/values/strings.xml:about_intro
+msgctxt "about_intro"
+msgid "Te ayuda a no olvidar la medicación y a comprobar que de verdad la has tomado, con pegatinas NFC."
+msgstr "Botika ez ahazten eta benetan hartu duzula egiaztatzen laguntzen dizu, NFC pegatinekin."
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:about_features_title
+msgctxt "about_features_title"
+msgid "Qué puede hacer"
+msgstr "Zer egin dezakeen"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_1
+msgctxt "feat_1"
+msgid "💊🌿🩺✅ Medicamentos, complementos, mediciones y hábitos"
+msgstr "💊🌿🩺✅ Botikak, osagarriak, neurketak eta ohiturak"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_2
+msgctxt "feat_2"
+msgid "🏷️ Registrar acercando el móvil a la pegatina NFC"
+msgstr "🏷️ Erregistratu mugikorra NFC pegatinara hurbilduta"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_3
+msgctxt "feat_3"
+msgid "🕒 Varias tomas al día con una sola pegatina"
+msgstr "🕒 Egunean hainbat hartze pegatina bakarrarekin"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_4
+msgctxt "feat_4"
+msgid "📅 Pautas: cada día, días de la semana, cada N días, fechas concretas o a demanda"
+msgstr "📅 Jarraibideak: egunero, asteko egunak, N egunetik behin, data zehatzak edo behar denean"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_5
+msgctxt "feat_5"
+msgid "🔔 Alarma que no para hasta registrarlo; sonido, duración y repeticiones a tu gusto"
+msgstr "🔔 Erregistratu arte gelditzen ez den alarma; soinua, iraupena eta errepikapenak zure gustura"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_6
+msgctxt "feat_6"
+msgid "⚠️ Aviso de toma no realizada al coger el móvil"
+msgstr "⚠️ Egin gabeko hartzearen abisua mugikorra hartzean"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_7
+msgctxt "feat_7"
+msgid "🩺 Tensión, saturación, glucemia, peso y temperatura"
+msgstr "🩺 Tentsioa, saturazioa, glukemia, pisua eta tenperatura"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_8
+msgctxt "feat_8"
+msgid "📊 Informes para el médico en Excel o PDF con gráficas"
+msgstr "📊 Medikuarentzako txostenak Excelen edo PDFan, grafikoekin"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_9
+msgctxt "feat_9"
+msgid "📌 Anclar elementos arriba de la lista"
+msgstr "📌 Ainguratu elementuak zerrendaren goialdean"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_10
+msgctxt "feat_10"
+msgid "💾 Copia de seguridad y avisos de versiones nuevas"
+msgstr "💾 Babeskopia eta bertsio berrien abisuak"
+
+#. Lista de funciones
+#: app/src/main/res/values/strings.xml:feat_11
+msgctxt "feat_11"
+msgid "🌐 En castellano, euskera e inglés"
+msgstr "🌐 Gaztelaniaz, euskaraz eta ingelesez"
+
+#: app/src/main/res/values/strings.xml:about_license
+msgctxt "about_license"
+msgid "Software libre bajo licencia GNU GPL v3. Sin anuncios; tus datos se quedan en tu móvil."
+msgstr "Software librea, GNU GPL v3 lizentziapean. Iragarkirik gabe; zure datuak zure mugikorrean geratzen dira."
+
+#. Interruptor
+#: app/src/main/res/values/strings.xml:auto_update_switch
+msgctxt "auto_update_switch"
+msgid "Comprobar actualizaciones cada semana"
+msgstr "Egiaztatu eguneraketak astero"
+
+#. Va delante de «Última comprobación…» (termina con espacio)
+#: app/src/main/res/values/strings.xml:auto_update_on
+msgctxt "auto_update_on"
+msgid "Si hay versión nueva, te llega una notificación. "
+msgstr "Bertsio berria badago, jakinarazpen bat jasoko duzu. "
+
+#. %1$s = fecha y resultado
+#: app/src/main/res/values/strings.xml:last_check
+msgctxt "last_check"
+msgid "Última comprobación: %1$s"
+msgstr "Azken egiaztapena: %1$s"
+
+#: app/src/main/res/values/strings.xml:last_check_none
+msgctxt "last_check_none"
+msgid "todavía ninguna"
+msgstr "oraindik bat ere ez"
+
+#. Botón mientras comprueba
+#: app/src/main/res/values/strings.xml:checking
+msgctxt "checking"
+msgid "Comprobando…"
+msgstr "Egiaztatzen…"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:check_updates
+msgctxt "check_updates"
+msgid "Buscar actualizaciones"
+msgstr "Bilatu eguneraketak"
+
+#. %1$s = versión
+#: app/src/main/res/values/strings.xml:up_to_date
+msgctxt "up_to_date"
+msgid "✔ Tienes la última versión (%1$s)."
+msgstr "✔ Azken bertsioa duzu (%1$s)."
+
+#. %1$s = versión
+#: app/src/main/res/values/strings.xml:new_version
+msgctxt "new_version"
+msgid "Hay una versión nueva: %1$s"
+msgstr "Bertsio berria dago: %1$s"
+
+#: app/src/main/res/values/strings.xml:new_version_hint
+msgctxt "new_version_hint"
+msgid "Descárgala e instálala encima: no se pierde nada. Por si acaso, haz antes una copia de seguridad."
+msgstr "Deskargatu eta instalatu oraingoaren gainean: ez da ezer galtzen. Badaezpada, egin lehenago babeskopia bat."
+
+#. Botón. %1$s = versión
+#: app/src/main/res/values/strings.xml:download_x
+msgctxt "download_x"
+msgid "Descargar %1$s"
+msgstr "Deskargatu %1$s"
+
+#. %1$s = motivo
+#: app/src/main/res/values/strings.xml:check_failed
+msgctxt "check_failed"
+msgid "No se pudo comprobar (%1$s). Revisa la conexión a internet."
+msgstr "Ezin izan da egiaztatu (%1$s). Begiratu interneteko konexioa."
+
+#. Botón. El manual está en castellano
+#: app/src/main/res/values/strings.xml:manual
+msgctxt "manual"
+msgid "📖 Manual de uso (PDF)"
+msgstr "📖 Erabiltzailearen gida (PDF, gaztelaniaz)"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:source_code
+msgctxt "source_code"
+msgid "Código fuente en GitHub"
+msgstr "Iturburu-kodea GitHub-en"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:report_issue
+msgctxt "report_issue"
+msgid "Informar de un problema"
+msgstr "Jakinarazi arazo bat"
+
+#. Título
+#: app/src/main/res/values/strings.xml:backup_title
+msgctxt "backup_title"
+msgid "Copia de seguridad"
+msgstr "Babeskopia"
+
+#. Aviso breve
+#: app/src/main/res/values/strings.xml:backup_running
+msgctxt "backup_running"
+msgid "Haciendo la copia…"
+msgstr "Babeskopia egiten…"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:backup_now
+msgctxt "backup_now"
+msgid "💾 Hacer una copia ahora"
+msgstr "💾 Egin babeskopia orain"
+
+#. %1$s = fecha y hora; %2$s = resultado
+#: app/src/main/res/values/strings.xml:last_backup
+msgctxt "last_backup"
+msgid "Última copia: %1$s · %2$s"
+msgstr "Azken babeskopia: %1$s · %2$s"
+
+#: app/src/main/res/values/strings.xml:backup_intro
+msgctxt "backup_intro"
+msgid "Guarda en un archivo los elementos (con su pauta y su pegatina), el historial y las mediciones, o recupéralos desde uno."
+msgstr "Elementuak (jarraibide eta pegatinarekin), historia eta neurketak fitxategi batean gordetzen ditu, edo fitxategi batetik berreskuratzen ditu."
+
+#. Botón
+#: app/src/main/res/values/strings.xml:export_file
+msgctxt "export_file"
+msgid "Exportar a archivo…"
+msgstr "Esportatu fitxategira…"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:import_file
+msgctxt "import_file"
+msgid "Importar desde archivo…"
+msgstr "Inportatu fitxategitik…"
+
+#: app/src/main/res/values/strings.xml:import_warning
+msgctxt "import_warning"
+msgid "Importar sustituye los elementos, el historial y las mediciones actuales. El sonido de alarma elegido no se incluye."
+msgstr "Inportatzean, oraingo elementuak, historia eta neurketak ordezkatzen dira. Aukeratutako alarma-soinua ez da sartzen."
+
+#. Interruptor
+#: app/src/main/res/values/strings.xml:auto_backup
+msgctxt "auto_backup"
+msgid "Copia automática"
+msgstr "Babeskopia automatikoa"
+
+#: app/src/main/res/values/strings.xml:auto_backup_hint
+msgctxt "auto_backup_hint"
+msgid "Guarda la copia sola, cada cierto tiempo, en una carpeta que elijas: por ejemplo una carpeta de Google Drive (aparece en el selector si tienes la app de Drive), OneDrive o del propio móvil. MediTag no inicia sesión en ningún sitio."
+msgstr "Babeskopia bera bakarrik gordetzen du, aldian behin, zuk aukeratutako karpeta batean: adibidez Google Drive-ko karpeta bat (hautatzailean agertzen da Drive aplikazioa baduzu), OneDrive edo mugikorrekoa bera. MediTag ez da inon saioa hasten."
+
+#. %1$s = nombre de la carpeta
+#: app/src/main/res/values/strings.xml:folder_x
+msgctxt "folder_x"
+msgid "Carpeta: %1$s"
+msgstr "Karpeta: %1$s"
+
+#. Carpeta sin elegir
+#: app/src/main/res/values/strings.xml:folder_none
+msgctxt "folder_none"
+msgid "sin elegir"
+msgstr "aukeratu gabe"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:choose
+msgctxt "choose"
+msgid "Elegir…"
+msgstr "Aukeratu…"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:change
+msgctxt "change"
+msgid "Cambiar…"
+msgstr "Aldatu…"
+
+#. Frecuencia de la copia
+#: app/src/main/res/values/strings.xml:every_day
+msgctxt "every_day"
+msgid "Cada día"
+msgstr "Egunero"
+
+#. Frecuencia de la copia
+#: app/src/main/res/values/strings.xml:every_week
+msgctxt "every_week"
+msgid "Cada semana"
+msgstr "Astero"
+
+#. Casilla
+#: app/src/main/res/values/strings.xml:include_excel
+msgctxt "include_excel"
+msgid "Incluir también el Excel para el médico"
+msgstr "Sartu medikuarentzako Excela ere"
+
+#. Campo
+#: app/src/main/res/values/strings.xml:copies_kept
+msgctxt "copies_kept"
+msgid "Copias que se conservan"
+msgstr "Gordetzen diren kopiak"
+
+#: app/src/main/res/values/strings.xml:oldest_deleted
+msgctxt "oldest_deleted"
+msgid "Las más antiguas se borran solas."
+msgstr "Zaharrenak berez ezabatzen dira."
+
+#. Título
+#: app/src/main/res/values/strings.xml:import_q
+msgctxt "import_q"
+msgid "¿Importar copia?"
+msgstr "Babeskopia inportatu?"
+
+#. %1$s = « del 05/11/2026 10:00» o vacío; %2$d = elementos; %3$s = « (nombres)» o vacío; %4$d = registros; %5$d = mediciones
+#: app/src/main/res/values/strings.xml:import_text
+msgctxt "import_text"
+msgid ""
+"La copia%1$s contiene %2$d elementos%3$s, %4$d registros del historial y %5$d mediciones.\n"
+"\n"
+"Se sustituirán los datos actuales."
+msgstr ""
+"Babeskopiak%1$s %2$d elementu%3$s, historiako %4$d erregistro eta %5$d neurketa ditu.\n"
+"\n"
+"Oraingo datuak ordezkatu egingo dira."
+
+#. Fecha de la copia (empieza con espacio). %1$s = fecha
+#: app/src/main/res/values/strings.xml:import_of_date
+msgctxt "import_of_date"
+msgid " del %1$s"
+msgstr " (%1$s)"
+
+#. Botón
+#: app/src/main/res/values/strings.xml:import
+msgctxt "import"
+msgid "Importar"
+msgstr "Inportatu"
+
+#. Periodo del informe
+#: app/src/main/res/values/strings.xml:period_30d
+msgctxt "period_30d"
+msgid "30 días"
+msgstr "30 egun"
+
+#. Periodo del informe
+#: app/src/main/res/values/strings.xml:period_3m
+msgctxt "period_3m"
+msgid "3 meses"
+msgstr "3 hilabete"
+
+#. Periodo del informe
+#: app/src/main/res/values/strings.xml:period_12m
+msgctxt "period_12m"
+msgid "12 meses"
+msgstr "12 hilabete"
+
+#. Periodo del informe
+#: app/src/main/res/values/strings.xml:period_all
+msgctxt "period_all"
+msgid "Todo"
+msgstr "Dena"
+
+#. Grupo del informe (y nombre de hoja de Excel: máx. 31 caracteres)
+#: app/src/main/res/values/strings.xml:grp_medication
+msgctxt "grp_medication"
+msgid "Medicación"
+msgstr "Botikak"
+
+#. Grupo del informe (y nombre de hoja de Excel)
+#: app/src/main/res/values/strings.xml:grp_supplements
+msgctxt "grp_supplements"
+msgid "Complementos"
+msgstr "Osagarriak"
+
+#. Grupo del informe
+#: app/src/main/res/values/strings.xml:grp_measurements
+msgctxt "grp_measurements"
+msgid "Mediciones"
+msgstr "Neurketak"
+
+#. Grupo del informe (y nombre de hoja de Excel)
+#: app/src/main/res/values/strings.xml:grp_habits
+msgctxt "grp_habits"
+msgid "Hábitos"
+msgstr "Ohiturak"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_date
+msgctxt "col_date"
+msgid "Fecha"
+msgstr "Data"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_time
+msgctxt "col_time"
+msgid "Hora"
+msgstr "Ordua"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_event
+msgctxt "col_event"
+msgid "Evento"
+msgstr "Gertaera"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_name
+msgctxt "col_name"
+msgid "Nombre"
+msgstr "Izena"
+
+#. Columna: franja horaria
+#: app/src/main/res/values/strings.xml:col_slot
+msgctxt "col_slot"
+msgid "Toma"
+msgstr "Hartzea"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_detail
+msgctxt "col_detail"
+msgid "Detalle"
+msgstr "Xehetasuna"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_note
+msgctxt "col_note"
+msgid "Nota"
+msgstr "Oharra"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_item
+msgctxt "col_item"
+msgid "Elemento"
+msgstr "Elementua"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_sys
+msgctxt "col_sys"
+msgid "Sistólica (mmHg)"
+msgstr "Sistolikoa (mmHg)"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_dia
+msgctxt "col_dia"
+msgid "Diastólica (mmHg)"
+msgstr "Diastolikoa (mmHg)"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_pulse
+msgctxt "col_pulse"
+msgid "Pulso (lpm)"
+msgstr "Pultsua (tpm)"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_spo2
+msgctxt "col_spo2"
+msgid "SatO₂ (%)"
+msgstr "SpO₂ (%)"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_glucose
+msgctxt "col_glucose"
+msgid "Glucosa (mg/dL)"
+msgstr "Glukosa (mg/dL)"
+
+#. Columna: momento de la glucemia
+#: app/src/main/res/values/strings.xml:col_moment
+msgctxt "col_moment"
+msgid "Momento"
+msgstr "Unea"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_weight
+msgctxt "col_weight"
+msgid "Peso (kg)"
+msgstr "Pisua (kg)"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:col_temp
+msgctxt "col_temp"
+msgid "Temperatura (°C)"
+msgstr "Tenperatura (°C)"
+
+#. Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ])
+#: app/src/main/res/values/strings.xml:sh_bp
+msgctxt "sh_bp"
+msgid "Tensión"
+msgstr "Tentsioa"
+
+#. Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ])
+#: app/src/main/res/values/strings.xml:sh_spo2
+msgctxt "sh_spo2"
+msgid "Saturación"
+msgstr "Saturazioa"
+
+#. Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ])
+#: app/src/main/res/values/strings.xml:sh_glucose
+msgctxt "sh_glucose"
+msgid "Glucemia"
+msgstr "Glukemia"
+
+#. Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ])
+#: app/src/main/res/values/strings.xml:sh_weight
+msgctxt "sh_weight"
+msgid "Peso"
+msgstr "Pisua"
+
+#. Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ])
+#: app/src/main/res/values/strings.xml:sh_temp
+msgctxt "sh_temp"
+msgid "Temperatura"
+msgstr "Tenperatura"
+
+#. Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ])
+#: app/src/main/res/values/strings.xml:sh_measure_log
+msgctxt "sh_measure_log"
+msgid "Mediciones (registro)"
+msgstr "Neurketak (erregistroa)"
+
+#. Nombre de hoja de Excel (máx. 31 caracteres, sin : \ / ? * [ ])
+#: app/src/main/res/values/strings.xml:sh_empty
+msgctxt "sh_empty"
+msgid "Sin datos"
+msgstr "Daturik ez"
+
+#: app/src/main/res/values/strings.xml:no_data
+msgctxt "no_data"
+msgid "No hay datos en el periodo elegido"
+msgstr "Ez dago daturik aukeratutako aldian"
+
+#. %1$d = registros; %2$d = hojas
+#: app/src/main/res/values/strings.xml:exported_rows
+msgctxt "exported_rows"
+msgid "Exportados %1$d registros en %2$d hojas"
+msgstr "%1$d erregistro esportatuta %2$d orritan"
+
+#. Título
+#: app/src/main/res/values/strings.xml:reports_title
+msgctxt "reports_title"
+msgid "📊 Informes"
+msgstr "📊 Txostenak"
+
+#: app/src/main/res/values/strings.xml:reports_intro
+msgctxt "reports_intro"
+msgid "Crea un informe con tus tomas y mediciones para llevárselo o enviárselo a tu médico."
+msgstr "Sortu zure hartze eta neurketen txosten bat medikuari eramateko edo bidaltzeko."
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:period
+msgctxt "period"
+msgid "Periodo"
+msgstr "Aldia"
+
+#. Título de sección
+#: app/src/main/res/values/strings.xml:include
+msgctxt "include"
+msgid "Qué incluir"
+msgstr "Zer sartu"
+
+#. Descripción del botón Excel
+#: app/src/main/res/values/strings.xml:excel_sub
+msgctxt "excel_sub"
+msgid "Todos los datos, una hoja para cada cosa"
+msgstr "Datu guztiak, orri bat gauza bakoitzeko"
+
+#. Descripción del botón PDF
+#: app/src/main/res/values/strings.xml:pdf_sub
+msgctxt "pdf_sub"
+msgid "Informe con resumen, gráficas y tablas"
+msgstr "Txostena laburpen, grafiko eta taulekin"
+
+#. %1$d = número de apuntes
+#: app/src/main/res/values/strings.xml:history_n
+msgctxt "history_n"
+msgid "Historial (%1$d)"
+msgstr "Historia (%1$d)"
+
+#: app/src/main/res/values/strings.xml:history_kept
+msgctxt "history_kept"
+msgid "Se guarda el último año; las mediciones se guardan siempre."
+msgstr "Azken urtea gordetzen da; neurketak beti gordetzen dira."
+
+#: app/src/main/res/values/strings.xml:history_empty
+msgctxt "history_empty"
+msgid "Todavía no hay nada registrado."
+msgstr "Oraindik ez da ezer erregistratu."
+
+#. Título del informe PDF
+#: app/src/main/res/values/strings.xml:pdf_title
+msgctxt "pdf_title"
+msgid "Informe de seguimiento"
+msgstr "Jarraipen-txostena"
+
+#. %1$s = fecha; %2$s = hora
+#: app/src/main/res/values/strings.xml:pdf_generated
+msgctxt "pdf_generated"
+msgid "Generado con MediTag el %1$s a las %2$s"
+msgstr "MediTag-ekin sortua: %1$s, %2$s"
+
+#: app/src/main/res/values/strings.xml:pdf_period_all
+msgctxt "pdf_period_all"
+msgid "Todo el historial disponible"
+msgstr "Eskuragarri dagoen historia osoa"
+
+#. %1$s y %2$s = fechas
+#: app/src/main/res/values/strings.xml:pdf_period_range
+msgctxt "pdf_period_range"
+msgid "Del %1$s al %2$s"
+msgstr "%1$s - %2$s"
+
+#: app/src/main/res/values/strings.xml:pdf_period
+msgctxt "pdf_period"
+msgid "Periodo: %1$s"
+msgstr "Aldia: %1$s"
+
+#. %1$s = lista de grupos
+#: app/src/main/res/values/strings.xml:pdf_includes
+msgctxt "pdf_includes"
+msgid "Incluye: %1$s"
+msgstr "Barne hartzen du: %1$s"
+
+#: app/src/main/res/values/strings.xml:pdf_disclaimer
+msgctxt "pdf_disclaimer"
+msgid "Datos introducidos por el propio paciente con la app MediTag. Las tomas se registran al acercar el móvil a una pegatina NFC del envase; las mediciones las teclea el paciente a partir de su aparato. La app no interpreta los valores."
+msgstr "Pazienteak berak MediTag aplikazioarekin sartutako datuak. Hartzeak erregistratzen dira mugikorra ontziko NFC pegatina batera hurbilduta; neurketak pazienteak idazten ditu bere gailutik. Aplikazioak ez ditu balioak interpretatzen."
+
+#. Título de sección y columna
+#: app/src/main/res/values/strings.xml:pdf_compliance
+msgctxt "pdf_compliance"
+msgid "Cumplimiento"
+msgstr "Betetzea"
+
+#. Celda de la columna Cumplimiento
+#: app/src/main/res/values/strings.xml:pdf_on_demand
+msgctxt "pdf_on_demand"
+msgid "a demanda"
+msgstr "behar denean"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:pdf_col_done
+msgctxt "pdf_col_done"
+msgid "Hechas"
+msgstr "Eginak"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:pdf_col_late
+msgctxt "pdf_col_late"
+msgid "Con retraso"
+msgstr "Berandu"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:pdf_col_cancelled
+msgctxt "pdf_col_cancelled"
+msgid "Canceladas"
+msgstr "Bertan behera"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:pdf_col_missed
+msgctxt "pdf_col_missed"
+msgid "No realizadas"
+msgstr "Egin gabe"
+
+#: app/src/main/res/values/strings.xml:pdf_compliance_note
+msgctxt "pdf_compliance_note"
+msgid "Cumplimiento = hechas (incluidas con retraso) ÷ (hechas + no realizadas). Las canceladas por el paciente no cuentan como incumplimiento."
+msgstr "Betetzea = eginak (berandu eginak barne) ÷ (eginak + egin gabeak). Pazienteak bertan behera utzitakoak ez dira ez-betetzetzat hartzen."
+
+#. Título
+#: app/src/main/res/values/strings.xml:pdf_incidents
+msgctxt "pdf_incidents"
+msgid "Incidencias (no realizadas, canceladas o con retraso)"
+msgstr "Gorabeherak (egin gabe, bertan behera edo berandu)"
+
+#. Columna
+#: app/src/main/res/values/strings.xml:pdf_col_incident
+msgctxt "pdf_col_incident"
+msgid "Incidencia"
+msgstr "Gorabehera"
+
+#. %1$s, %2$s, %3$s = números
+#: app/src/main/res/values/strings.xml:pdf_stats
+msgctxt "pdf_stats"
+msgid "media %1$s, mínimo %2$s, máximo %3$s"
+msgstr "batez bestekoa %1$s, gutxienekoa %2$s, gehienekoa %3$s"
+
+#: app/src/main/res/values/strings.xml:pdf_bp_summary
+msgctxt "pdf_bp_summary"
+msgid "%1$d mediciones · media %2$s/%3$s mmHg"
+msgstr "%1$d neurketa · batez bestekoa %2$s/%3$s mmHg"
+
+#. Serie de la gráfica y columna
+#: app/src/main/res/values/strings.xml:pdf_sys
+msgctxt "pdf_sys"
+msgid "Sistólica"
+msgstr "Sistolikoa"
+
+#. Serie de la gráfica y columna
+#: app/src/main/res/values/strings.xml:pdf_dia
+msgctxt "pdf_dia"
+msgid "Diastólica"
+msgstr "Diastolikoa"
+
+#. Serie y columna
+#: app/src/main/res/values/strings.xml:pdf_pulse
+msgctxt "pdf_pulse"
+msgid "Pulso"
+msgstr "Pultsua"
+
+#. «Sistólica: media 120, mínimo… mmHg». %1$s = nombre; %2$s = estadísticas; %3$s = unidad
+#: app/src/main/res/values/strings.xml:pdf_line
+msgctxt "pdf_line"
+msgid "%1$s: %2$s %3$s"
+msgstr "%1$s: %2$s %3$s"
+
+#. %2$s = estadísticas; %% = signo de porcentaje
+#: app/src/main/res/values/strings.xml:pdf_spo2_summary
+msgctxt "pdf_spo2_summary"
+msgid "%1$d mediciones · SatO₂: %2$s %%"
+msgstr "%1$d neurketa · SpO₂ (%%): %2$s"
+
+#. %1$d = número; %2$s = estadísticas; %3$s = unidad
+#: app/src/main/res/values/strings.xml:pdf_n_readings
+msgctxt "pdf_n_readings"
+msgid "%1$d mediciones · %2$s %3$s"
+msgstr "%1$d neurketa · %2$s %3$s"
+
+#. Momento de la glucemia no indicado
+#: app/src/main/res/values/strings.xml:pdf_not_stated
+msgctxt "pdf_not_stated"
+msgid "Sin indicar"
+msgstr "Adierazi gabe"
+
+#. %1$s = momento; %2$d = número; %3$s = media
+#: app/src/main/res/values/strings.xml:pdf_gl_ctx
+msgctxt "pdf_gl_ctx"
+msgid "%1$s: %2$d · media %3$s mg/dL"
+msgstr "%1$s: %2$d · batez bestekoa %3$s mg/dL"
+
+#. %4$s = diferencia con signo
+#: app/src/main/res/values/strings.xml:pdf_weight_summary
+msgctxt "pdf_weight_summary"
+msgid "%1$d mediciones · primera %2$s kg, última %3$s kg (%4$s kg)"
+msgstr "%1$d neurketa · lehena %2$s kg, azkena %3$s kg (%4$s kg)"
+
+#: app/src/main/res/values/strings.xml:pdf_no_data
+msgctxt "pdf_no_data"
+msgid "No hay datos en el periodo elegido."
+msgstr "Ez dago daturik aukeratutako aldian."
+
+#: app/src/main/res/values/strings.xml:pdf_created_one
+msgctxt "pdf_created_one"
+msgid "Informe PDF creado (1 página)"
+msgstr "PDF txostena sortuta (orri 1)"
+
+#: app/src/main/res/values/strings.xml:pdf_created
+msgctxt "pdf_created"
+msgid "Informe PDF creado (%1$d páginas)"
+msgstr "PDF txostena sortuta (%1$d orri)"
+
+#: app/src/main/res/values/strings.xml:pdf_created_empty
+msgctxt "pdf_created_empty"
+msgid "Informe creado, pero no hay datos en el periodo elegido"
+msgstr "Txostena sortuta, baina ez dago daturik aukeratutako aldian"
+
+#. Pie de página
+#: app/src/main/res/values/strings.xml:pdf_footer
+msgctxt "pdf_footer"
+msgid "MediTag · Informe de seguimiento"
+msgstr "MediTag · Jarraipen-txostena"
+
+#. Pie de página
+#: app/src/main/res/values/strings.xml:pdf_page
+msgctxt "pdf_page"
+msgid "Página %1$d"
+msgstr "%1$d. orria"
+
+#: app/src/main/res/values/strings.xml:not_a_backup
+msgctxt "not_a_backup"
+msgid "El archivo no es una copia de MediTag"
+msgstr "Fitxategia ez da MediTag-en babeskopia bat"

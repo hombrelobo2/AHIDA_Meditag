@@ -44,7 +44,7 @@ object AutoBackup {
     fun lastResult(ctx: Context) = p(ctx).getString(K_RESULT, null)
 
     fun folderName(ctx: Context): String? = folder(ctx)?.let {
-        runCatching { DocumentFile.fromTreeUri(ctx, it)?.name }.getOrNull() ?: "Carpeta elegida"
+        runCatching { DocumentFile.fromTreeUri(ctx, it)?.name }.getOrNull() ?: Lang.wrap(ctx).getString(R.string.ab_folder_chosen)
     }
 
     fun setFolder(ctx: Context, uri: Uri) {
@@ -80,18 +80,19 @@ object AutoBackup {
 
     /** Escribe la copia (y el Excel) en la carpeta y borra las más antiguas. Devuelve el resultado legible. */
     fun run(ctx: Context): Result<String> = runCatching {
-        val dirUri = folder(ctx) ?: error("No hay carpeta elegida")
+        val c = Lang.wrap(ctx)
+        val dirUri = folder(ctx) ?: error(c.getString(R.string.ab_err_nofolder))
         val dir = DocumentFile.fromTreeUri(ctx, dirUri)
-        if (dir == null || !dir.canWrite()) error("No se puede escribir en la carpeta. Vuelve a elegirla.")
+        if (dir == null || !dir.canWrite()) error(c.getString(R.string.ab_err_write))
         val stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd_HHmm"))
 
-        val json = dir.createFile("application/json", "$PREFIX_JSON$stamp.json") ?: error("No se pudo crear el archivo")
+        val json = dir.createFile("application/json", "$PREFIX_JSON$stamp.json") ?: error(c.getString(R.string.ab_err_file))
         Backup.export(ctx, json.uri)
         var files = 1
         if (withExcel(ctx)) {
             val x = dir.createFile(
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "$PREFIX_XLSX$stamp.xlsx"
-            ) ?: error("No se pudo crear el Excel")
+            ) ?: error(c.getString(R.string.ab_err_excel))
             Export.write(ctx, x.uri, ExportOptions(0, Kind.entries.toSet()))
             files++
         }
@@ -103,11 +104,11 @@ object AutoBackup {
                 .drop(n)
                 .forEach { runCatching { it.delete() } }
         }
-        if (files == 1) "Copia guardada" else "Copia y Excel guardados"
+        c.getString(if (files == 1) R.string.ab_ok_one else R.string.ab_ok_two)
     }.also { r ->
         p(ctx).edit()
             .putLong(K_LAST, System.currentTimeMillis())
-            .putString(K_RESULT, r.fold({ "✔ $it" }, { "✖ ${it.message ?: "Error"}" }))
+            .putString(K_RESULT, r.fold({ "✔ $it" }, { "✖ ${it.message ?: Lang.wrap(ctx).getString(R.string.error)}" }))
             .apply()
     }
 }

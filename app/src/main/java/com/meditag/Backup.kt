@@ -53,6 +53,17 @@ private const val VERSION_URL = "$REPO_URL/releases/download/ultima/version.json
 
 /** Comprueba en GitHub la última versión publicada. Solo descarga un archivo pequeño; no envía datos. */
 object UpdateCheck {
+    const val OFFLINE = "offline"
+    const val UNKNOWN = "?"
+
+    /** Motivo del fallo en el idioma de la app. */
+    fun reasonText(ctx: Context, reason: String): String = when {
+        reason == OFFLINE -> ctx.getString(R.string.reason_offline)
+        reason == UNKNOWN -> ctx.getString(R.string.reason_unknown)
+        reason.startsWith("HTTP ") -> reason.removePrefix("HTTP ").toIntOrNull()?.let { ctx.getString(R.string.reason_http, it) } ?: reason
+        else -> reason
+    }
+
     sealed interface Result
     data class UpToDate(val name: String) : Result
     /** [url]: APK de esa versión, con su número en el nombre. */
@@ -74,7 +85,7 @@ object UpdateCheck {
                 if (code in 300..399 && hops++ < 5) {
                     url = java.net.URL(url, conn!!.getHeaderField("Location")); conn!!.disconnect(); continue
                 }
-                if (code != 200) return@withContext Failed("respuesta $code de GitHub")
+                if (code != 200) return@withContext Failed("HTTP $code")
                 break
             }
             val c = conn!!
@@ -85,9 +96,9 @@ object UpdateCheck {
             val apkUrl = o.optString("apkUrl").ifBlank { versionedApkUrl(remoteName) }
             if (remoteCode > BuildConfig.VERSION_CODE) Available(remoteName, apkUrl) else UpToDate(BuildConfig.VERSION_NAME)
         } catch (e: java.io.IOException) {
-            Failed("sin conexión")
+            Failed(OFFLINE)
         } catch (e: Exception) {
-            Failed(e.message ?: "error desconocido")
+            Failed(e.message ?: UNKNOWN)
         }
     }
 }
@@ -111,14 +122,14 @@ object Backup {
             .put("events", JSONArray().apply { events.forEach { put(it.toJson()) } })
             .put("readings", JSONArray().apply { readings.forEach { put(it.toJson()) } })
         ctx.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(root.toString(1).toByteArray()) }
-        return "Exportados ${MedRepo.all(ctx).size} elementos, ${events.size} registros del historial y ${readings.size} mediciones"
+        return Lang.wrap(ctx).getString(R.string.exported_summary, MedRepo.all(ctx).size, events.size, readings.size)
     }
 
     /** Lee y valida el archivo; no cambia nada hasta llamar a [apply]. Acepta copias antiguas. */
     fun read(ctx: Context, uri: Uri): Pending {
         val text = ctx.contentResolver.openInputStream(uri)!!.use { it.readBytes().toString(Charsets.UTF_8) }
         val root = JSONObject(text)
-        require(root.optString("app") == "MediTag") { "El archivo no es una copia de MediTag" }
+        require(root.optString("app") == "MediTag") { Lang.wrap(ctx).getString(R.string.not_a_backup) }
         val arr = root.getJSONArray("medications")
         val meds = (0 until arr.length()).map { Medication.fromJson(arr.getJSONObject(it)) }
         val events = root.optJSONArray("events")?.let { e -> (0 until e.length()).map { Event.fromJson(e.getJSONObject(it)) } }
@@ -153,39 +164,31 @@ fun AboutDialog(act: MainActivity, onDismiss: () -> Unit) {
     var lastCheck by remember { mutableStateOf(AutoUpdate.lastCheckText(act)) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Acerca de MediTag") },
+        title = { Text(act.getString(R.string.about_title)) },
         text = {
             Column(
                 Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Text("Versión ${BuildConfig.VERSION_NAME}", fontWeight = FontWeight.SemiBold)
-                Text("Te ayuda a no olvidar la medicación y a comprobar que de verdad la has tomado, con pegatinas NFC.")
-                Text("Qué puede hacer", fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+                Text(act.getString(R.string.version_x, BuildConfig.VERSION_NAME), fontWeight = FontWeight.SemiBold)
+                Text(act.getString(R.string.about_intro))
+                Text(act.getString(R.string.about_features_title), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
                 Text(
                     listOf(
-                        "💊🌿🩺✅ Medicamentos, complementos, mediciones y hábitos",
-                        "🏷️ Registrar acercando el móvil a la pegatina NFC",
-                        "🕒 Varias tomas al día con una sola pegatina",
-                        "📅 Pautas: cada día, días de la semana, cada N días, fechas concretas o a demanda",
-                        "🔔 Alarma que no para hasta registrarlo; sonido, duración y repeticiones a tu gusto",
-                        "⚠️ Aviso de toma no realizada al coger el móvil",
-                        "🩺 Tensión, saturación, glucemia, peso y temperatura",
-                        "📊 Informes para el médico en Excel o PDF con gráficas",
-                        "📌 Anclar elementos arriba de la lista",
-                        "💾 Copia de seguridad y avisos de versiones nuevas",
-                    ).joinToString("\n"),
+                        R.string.feat_1, R.string.feat_2, R.string.feat_3, R.string.feat_4, R.string.feat_5, R.string.feat_6,
+                        R.string.feat_7, R.string.feat_8, R.string.feat_9, R.string.feat_10, R.string.feat_11,
+                    ).joinToString("\n") { act.getString(it) },
                     style = MaterialTheme.typography.bodySmall
                 )
-                Text("Software libre bajo licencia GNU GPL v3. Sin anuncios; tus datos se quedan en tu móvil.", style = MaterialTheme.typography.bodySmall)
+                Text(act.getString(R.string.about_license), style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(4.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Comprobar actualizaciones cada semana", Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                    Text(act.getString(R.string.auto_update_switch), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                     androidx.compose.material3.Switch(checked = auto, onCheckedChange = { auto = it; AutoUpdate.setEnabled(act, it) })
                 }
                 Text(
-                    (if (auto) "Si hay versión nueva, te llega una notificación. " else "") +
-                        "Última comprobación: " + (lastCheck ?: "todavía ninguna"),
+                    (if (auto) act.getString(R.string.auto_update_on) else "") +
+                        act.getString(R.string.last_check, lastCheck ?: act.getString(R.string.last_check_none)),
                     style = MaterialTheme.typography.bodySmall
                 )
                 OutlinedButton(
@@ -198,37 +201,37 @@ fun AboutDialog(act: MainActivity, onDismiss: () -> Unit) {
                             result = r; checking = false
                         }
                     }
-                ) { Text(if (checking) "Comprobando…" else "Buscar actualizaciones") }
+                ) { Text(act.getString(if (checking) R.string.checking else R.string.check_updates)) }
                 when (val r = result) {
-                    is UpdateCheck.UpToDate -> Text("✔ Tienes la última versión (${r.name}).", color = MaterialTheme.colorScheme.primary)
+                    is UpdateCheck.UpToDate -> Text(act.getString(R.string.up_to_date, r.name), color = MaterialTheme.colorScheme.primary)
                     is UpdateCheck.Available -> {
-                        Text("Hay una versión nueva: ${r.name}", fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+                        Text(act.getString(R.string.new_version, r.name), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
                         Text(
-                            "Descárgala e instálala encima: no se pierde nada. Por si acaso, haz antes una copia de seguridad.",
+                            act.getString(R.string.new_version_hint),
                             style = MaterialTheme.typography.bodySmall
                         )
                         Button(onClick = {
                             runCatching { act.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(r.url))) }
-                        }) { Text("Descargar ${r.name}") }
+                        }) { Text(act.getString(R.string.download_x, r.name)) }
                     }
                     is UpdateCheck.Failed -> Text(
-                        "No se pudo comprobar (${r.reason}). Revisa la conexión a internet.",
+                        act.getString(R.string.check_failed, UpdateCheck.reasonText(act, r.reason)),
                         color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall
                     )
                     null -> {}
                 }
                 TextButton(onClick = {
                     runCatching { act.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(MANUAL_URL))) }
-                }) { Text("📖 Manual de uso (PDF)") }
+                }) { Text(act.getString(R.string.manual)) }
                 TextButton(onClick = {
                     runCatching { act.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(REPO_URL))) }
-                }) { Text("Código fuente en GitHub") }
+                }) { Text(act.getString(R.string.source_code)) }
                 TextButton(onClick = {
                     runCatching { act.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("$REPO_URL/issues"))) }
-                }) { Text("Informar de un problema") }
+                }) { Text(act.getString(R.string.report_issue)) }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Cerrar") } }
+        confirmButton = { TextButton(onClick = onDismiss) { Text(act.getString(R.string.close)) } }
     )
 }
 
@@ -244,7 +247,7 @@ fun BackupDialog(act: MainActivity, onDismiss: () -> Unit) {
 
     AlertDialog(
         onDismissRequest = { saveAuto(); onDismiss() },
-        title = { Text("Copia de seguridad") },
+        title = { Text(act.getString(R.string.backup_title)) },
         text = {
             Column(
                 Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()),
@@ -255,42 +258,45 @@ fun BackupDialog(act: MainActivity, onDismiss: () -> Unit) {
                     androidx.compose.material3.Button(
                         onClick = {
                             saveAuto(); AutoBackup.runNow(act)
-                            android.widget.Toast.makeText(act, "Haciendo la copia…", android.widget.Toast.LENGTH_SHORT).show()
+                            android.widget.Toast.makeText(act, act.getString(R.string.backup_running), android.widget.Toast.LENGTH_SHORT).show()
                         },
                         modifier = Modifier.fillMaxWidth()
-                    ) { Text("💾 Hacer una copia ahora") }
+                    ) { Text(act.getString(R.string.backup_now)) }
                     if (last > 0) Text(
-                        "Última copia: " + java.time.Instant.ofEpochMilli(last).atZone(java.time.ZoneId.systemDefault())
-                            .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")) +
-                            " · " + (AutoBackup.lastResult(act) ?: ""),
+                        act.getString(
+                            R.string.last_backup,
+                            java.time.Instant.ofEpochMilli(last).atZone(java.time.ZoneId.systemDefault())
+                                .format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")),
+                            AutoBackup.lastResult(act) ?: ""
+                        ),
                         style = MaterialTheme.typography.bodySmall
                     )
                     androidx.compose.material3.HorizontalDivider(Modifier.padding(vertical = 4.dp))
                 }
-                Text("Guarda en un archivo los elementos (con su pauta y su pegatina), el historial y las mediciones, o recupéralos desde uno.")
-                TextButton(onClick = { onDismiss(); act.exportBackup() }) { Text("Exportar a archivo…") }
-                TextButton(onClick = { onDismiss(); act.importBackup() }) { Text("Importar desde archivo…") }
+                Text(act.getString(R.string.backup_intro))
+                TextButton(onClick = { onDismiss(); act.exportBackup() }) { Text(act.getString(R.string.export_file)) }
+                TextButton(onClick = { onDismiss(); act.importBackup() }) { Text(act.getString(R.string.import_file)) }
                 Text(
-                    "Importar sustituye los elementos, el historial y las mediciones actuales. El sonido de alarma elegido no se incluye.",
+                    act.getString(R.string.import_warning),
                     style = MaterialTheme.typography.bodySmall
                 )
 
                 androidx.compose.material3.HorizontalDivider(Modifier.padding(vertical = 6.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Copia automática", Modifier.weight(1f), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+                    Text(act.getString(R.string.auto_backup), Modifier.weight(1f), fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
                     androidx.compose.material3.Switch(checked = auto, onCheckedChange = { auto = it; saveAuto() })
                 }
                 Text(
-                    "Guarda la copia sola, cada cierto tiempo, en una carpeta que elijas: por ejemplo una carpeta de Google Drive (aparece en el selector si tienes la app de Drive), OneDrive o del propio móvil. MediTag no inicia sesión en ningún sitio.",
+                    act.getString(R.string.auto_backup_hint),
                     style = MaterialTheme.typography.bodySmall
                 )
                 if (auto) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Carpeta: " + (folderName ?: "sin elegir"), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                        TextButton(onClick = { act.pickBackupFolder() }) { Text(if (folderName == null) "Elegir…" else "Cambiar…") }
+                        Text(act.getString(R.string.folder_x, folderName ?: act.getString(R.string.folder_none)), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                        TextButton(onClick = { act.pickBackupFolder() }) { Text(act.getString(if (folderName == null) R.string.choose else R.string.change)) }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        listOf(1 to "Cada día", 7 to "Cada semana").forEach { (d, label) ->
+                        listOf(1 to act.getString(R.string.every_day), 7 to act.getString(R.string.every_week)).forEach { (d, label) ->
                             androidx.compose.material3.FilterChip(
                                 selected = days == d, onClick = { days = d; saveAuto() }, label = { Text(label) }
                             )
@@ -298,37 +304,42 @@ fun BackupDialog(act: MainActivity, onDismiss: () -> Unit) {
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         androidx.compose.material3.Checkbox(checked = excel, onCheckedChange = { excel = it; saveAuto() })
-                        Text("Incluir también el Excel para el médico", style = MaterialTheme.typography.bodyMedium)
+                        Text(act.getString(R.string.include_excel), style = MaterialTheme.typography.bodyMedium)
                     }
                     androidx.compose.material3.OutlinedTextField(
                         value = keep, onValueChange = { v -> keep = v.filter { it.isDigit() }.take(3) },
-                        label = { Text("Copias que se conservan") }, singleLine = true,
+                        label = { Text(act.getString(R.string.copies_kept)) }, singleLine = true,
                         keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
                             keyboardType = androidx.compose.ui.text.input.KeyboardType.Number
                         ),
                         modifier = Modifier.fillMaxWidth()
                     )
-                    Text("Las más antiguas se borran solas.", style = MaterialTheme.typography.bodySmall)
+                    Text(act.getString(R.string.oldest_deleted), style = MaterialTheme.typography.bodySmall)
                 }
             }
         },
-        confirmButton = { TextButton(onClick = { saveAuto(); onDismiss() }) { Text("Cerrar") } }
+        confirmButton = { TextButton(onClick = { saveAuto(); onDismiss() }) { Text(act.getString(R.string.close)) } }
     )
 }
 
 @Composable
 fun ImportConfirmDialog(p: Backup.Pending, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("¿Importar copia?") },
+        title = { Text(ctx.getString(R.string.import_q)) },
         text = {
             Text(
-                "La copia${if (p.exportedAt.isNotBlank()) " del ${p.exportedAt}" else ""} contiene ${p.meds.size} elementos" +
-                    (if (p.meds.isNotEmpty()) " (${p.meds.joinToString { it.name }})" else "") +
-                    ", ${p.events.size} registros del historial y ${p.readings.size} mediciones.\n\nSe sustituirán los datos actuales."
+                ctx.getString(
+                    R.string.import_text,
+                    if (p.exportedAt.isNotBlank()) ctx.getString(R.string.import_of_date, p.exportedAt) else "",
+                    p.meds.size,
+                    if (p.meds.isNotEmpty()) " (${p.meds.joinToString { it.name }})" else "",
+                    p.events.size, p.readings.size
+                )
             )
         },
-        confirmButton = { TextButton(onClick = onConfirm) { Text("Importar") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancelar") } }
+        confirmButton = { TextButton(onClick = onConfirm) { Text(ctx.getString(R.string.import)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(ctx.getString(R.string.cancel)) } }
     )
 }

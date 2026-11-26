@@ -1,5 +1,6 @@
 package com.meditag
 
+import android.content.Context
 import android.app.KeyguardManager
 import android.nfc.NfcAdapter
 import android.os.Build
@@ -48,6 +49,8 @@ class AlarmActivity : ComponentActivity() {
     private var message by mutableStateOf<String?>(null)
     private val nfcWatcher = NfcWatcher(this)
 
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Lang.wrap(newBase))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (Build.VERSION.SDK_INT >= 27) {
@@ -65,7 +68,7 @@ class AlarmActivity : ComponentActivity() {
         nfcWatcher.start()
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                message = "Escanea la etiqueta del medicamento para detener la alarma"
+                message = getString(R.string.alarm_back_hint)
             }
         })
         setContent { MediTagTheme { AlarmScreen() } }
@@ -123,23 +126,23 @@ class AlarmActivity : ComponentActivity() {
                 val kinds = list.map { it.first.kind }.toSet()
                 Text(
                     when {
-                        test && list.isEmpty() -> "PRUEBA DE ALARMA"
-                        kinds.size == 1 -> kinds.first().alarmTitle
-                        else -> "¡TIENES ALGO PENDIENTE!"
+                        test && list.isEmpty() -> getString(R.string.alarm_test_title)
+                        kinds.size == 1 -> getString(kinds.first().alarmTitle)
+                        else -> getString(R.string.alarm_title_mixed)
                     },
                     color = Color.White, fontSize = 34.sp,
                     fontWeight = FontWeight.Black, textAlign = TextAlign.Center
                 )
                 list.forEach { (med, i) ->
                     Text("${med.kind.icon} ${med.name}", color = Color.Yellow, fontSize = 30.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-                    if (med.multi) Text("Toma de ${med.slots[i].label}", color = Color.White, fontSize = 18.sp, textAlign = TextAlign.Center)
+                    if (med.multi) Text(getString(R.string.slot_of, med.slots[i].label), color = Color.White, fontSize = 18.sp, textAlign = TextAlign.Center)
                 }
                 Text(
                     if (test && list.isEmpty())
-                        "Acerca cualquier pegatina para comprobar que la lectura funciona, o pulsa «Detener prueba». No se registra ninguna toma."
+                        getString(R.string.alarm_hint_test)
                     else if (list.any { it.first.isMeasurement })
-                        "Acerca la pegatina, o pulsa «Introducir valores», y guarda la medición para detener la alarma."
-                    else "Desbloquea el móvil y acerca la pegatina NFC a la parte trasera para detener la alarma.",
+                        getString(R.string.alarm_hint_measure)
+                    else getString(R.string.alarm_hint_scan),
                     color = Color.White, fontSize = 18.sp, textAlign = TextAlign.Center
                 )
                 NfcOffBanner(nfcWatcher, Color(0xFFC40000))
@@ -152,20 +155,20 @@ class AlarmActivity : ComponentActivity() {
                     onClick = { AlarmService.stop(AlarmService.TEST_ID) },
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
-                ) { Text("Detener prueba") }
+                ) { Text(getString(R.string.stop_test)) }
                 list.filter { it.first.isMeasurement }.forEach { (med, i) ->
                     Button(
                         onClick = { startActivity(MeasureActivity.intent(this@AlarmActivity, med.id, i)) },
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color(0xFFC40000))
-                    ) { Text("Introducir valores de ${med.name}") }
+                    ) { Text(getString(R.string.enter_values_of, med.name)) }
                 }
                 list.forEach { (med, i) ->
                     OutlinedButton(
                         onClick = { confirm = med to i },
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
-                    ) { Text("Cancelar toma de ${med.name}${med.slotSuffix(i)}") }
+                    ) { Text(getString(R.string.cancel_dose_of, med.name + med.slotSuffix(i))) }
                 }
             }
         }
@@ -173,14 +176,14 @@ class AlarmActivity : ComponentActivity() {
         confirm?.let { (med, i) ->
             AlertDialog(
                 onDismissRequest = { confirm = null },
-                title = { Text("¿Cancelar la toma?") },
-                text = { Text("Se saltará esta toma de ${med.name}${med.slotSuffix(i)} y quedará registrado en el historial.") },
+                title = { Text(getString(R.string.cancel_dose_q)) },
+                text = { Text(getString(R.string.cancel_dose_text, med.name + med.slotSuffix(i))) },
                 confirmButton = {
                     TextButton(onClick = { DoseManager.cancelFromAlarm(this, med, i); confirm = null }) {
-                        Text("Sí, cancelar toma")
+                        Text(getString(R.string.cancel_dose_yes))
                     }
                 },
-                dismissButton = { TextButton(onClick = { confirm = null }) { Text("No") } }
+                dismissButton = { TextButton(onClick = { confirm = null }) { Text(getString(R.string.no)) } }
             )
         }
     }

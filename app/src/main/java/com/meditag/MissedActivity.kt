@@ -1,5 +1,6 @@
 package com.meditag
 
+import android.content.Context
 import android.app.KeyguardManager
 import android.nfc.NfcAdapter
 import android.os.Build
@@ -42,6 +43,8 @@ class MissedActivity : ComponentActivity() {
     private var nfc: NfcAdapter? = null
     private var message by mutableStateOf<String?>(null)
     private val nfcWatcher = NfcWatcher(this)
+
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(Lang.wrap(newBase))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -98,22 +101,22 @@ class MissedActivity : ComponentActivity() {
                 Text("⚠", color = Color.White, fontSize = 64.sp)
                 Text(
                     when {
-                        missed.isEmpty() -> "Todo en orden"
-                        missed.map { it.first.kind }.toSet().size == 1 -> missed.first().first.kind.missedTitle
-                        else -> "Tienes cosas sin hacer"
+                        missed.isEmpty() -> getString(R.string.missed_all_ok)
+                        missed.map { it.first.kind }.toSet().size == 1 -> getString(missed.first().first.kind.missedTitle)
+                        else -> getString(R.string.missed_title_mixed)
                     },
                     color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center
                 )
                 missed.forEach { (m, i) ->
                     Text("${m.kind.icon} ${m.name}", color = Color(0xFFFFE082), fontSize = 26.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                     Text(
-                        "Toma de ${m.slots[i].label}" +
-                            if (m.repeatPending(i)) " · la alarma volverá a sonar a las ${hhmm(m.state(i).nextRepeatAt)}" else "",
+                        getString(R.string.slot_of, m.slots[i].label) +
+                            if (m.repeatPending(i)) getString(R.string.missed_rings_again, hhmm(m.state(i).nextRepeatAt)) else "",
                         color = Color.White, fontSize = 16.sp, textAlign = TextAlign.Center
                     )
                 }
                 if (missed.isNotEmpty()) Text(
-                    "Si lo haces ahora, desbloquea el móvil y acerca la pegatina para registrarlo.",
+                    getString(R.string.missed_hint),
                     color = Color.White, fontSize = 17.sp, textAlign = TextAlign.Center
                 )
                 NfcOffBanner(nfcWatcher, Color(0xFF8E1B10))
@@ -127,18 +130,18 @@ class MissedActivity : ComponentActivity() {
                         onClick = { startActivity(MeasureActivity.intent(this@MissedActivity, m.id, i)) },
                         modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFFE082), contentColor = Color(0xFF8E1B10))
-                    ) { Text("Introducir valores de ${m.name}") }
+                    ) { Text(getString(R.string.enter_values_of, m.name)) }
                 }
                 if (missed.isNotEmpty()) Button(
                     onClick = { getSystemService(KeyguardManager::class.java)?.requestDismissKeyguard(this@MissedActivity, null) },
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color(0xFF8E1B10))
-                ) { Text("Desbloquear para escanear") }
+                ) { Text(getString(R.string.unlock_to_scan)) }
                 OutlinedButton(
                     onClick = { finish() },
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
-                ) { Text("Entendido") }
+                ) { Text(getString(R.string.got_it)) }
             }
         }
     }

@@ -1,5 +1,6 @@
 package com.meditag
 
+import androidx.compose.ui.res.stringResource
 import android.app.Activity
 import android.app.KeyguardManager
 import android.content.BroadcastReceiver
@@ -78,16 +79,16 @@ fun NfcOffBanner(watcher: NfcWatcher, accent: Color) {
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Text(
-            "⚠ El NFC está apagado",
+            stringResource(R.string.nfc_off_title),
             color = accent, fontSize = 20.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center
         )
         Text(
-            "Así no se puede leer la pegatina. Actívalo para poder registrar la toma.",
+            stringResource(R.string.nfc_off_text),
             color = Color(0xFF222222), fontSize = 15.sp, textAlign = TextAlign.Center
         )
         Button(
             onClick = { watcher.openSettings() },
             colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = Color.White)
-        ) { Text("Activar NFC", fontWeight = FontWeight.Bold) }
+        ) { Text(stringResource(R.string.nfc_turn_on), fontWeight = FontWeight.Bold) }
     }
 }

@@ -40,10 +40,11 @@ object AutoUpdate {
 
     /** Apunta cuándo se comprobó por última vez y qué salió (para verlo en Acerca de). */
     fun recordCheck(ctx: Context, r: UpdateCheck.Result) {
+        val c = Lang.wrap(ctx)
         val txt = when (r) {
-            is UpdateCheck.UpToDate -> "al día (${r.name})"
-            is UpdateCheck.Available -> "hay versión nueva: ${r.name}"
-            is UpdateCheck.Failed -> "no se pudo comprobar (${r.reason})"
+            is UpdateCheck.UpToDate -> c.getString(R.string.upd_result_ok, r.name)
+            is UpdateCheck.Available -> c.getString(R.string.upd_result_new, r.name)
+            is UpdateCheck.Failed -> c.getString(R.string.upd_result_fail, UpdateCheck.reasonText(c, r.reason))
         }
         val e = MedRepo.prefs(ctx).edit().putLong(KEY_LAST, System.currentTimeMillis()).putString(KEY_LAST_RESULT, txt)
         when (r) {
@@ -93,10 +94,11 @@ object AutoUpdate {
         wm.enqueueUniquePeriodicWork(WORK, ExistingPeriodicWorkPolicy.KEEP, req)
     }
 
-    fun createChannel(ctx: Context) {
+    fun createChannel(base: Context) {
+        val ctx = Lang.wrap(base)
         ctx.getSystemService(NotificationManager::class.java).createNotificationChannel(
-            NotificationChannel(CHANNEL, "Actualizaciones", NotificationManager.IMPORTANCE_DEFAULT).apply {
-                description = "Aviso cuando hay una versión nueva de MediTag"
+            NotificationChannel(CHANNEL, ctx.getString(R.string.ch_updates), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                description = ctx.getString(R.string.ch_updates_desc)
             }
         )
     }
@@ -113,8 +115,8 @@ object AutoUpdate {
         )
         val n = NotificationCompat.Builder(ctx, CHANNEL)
             .setSmallIcon(R.drawable.ic_notif)
-            .setContentTitle("Hay una versión nueva de MediTag: $version")
-            .setContentText("Toca para descargarla e instálala encima (no se pierde nada).")
+            .setContentTitle(Lang.wrap(ctx).getString(R.string.upd_notif_title, version))
+            .setContentText(Lang.wrap(ctx).getString(R.string.upd_notif_text))
             .setContentIntent(pi)
             .setAutoCancel(true)
             .build()
